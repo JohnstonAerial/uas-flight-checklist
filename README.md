@@ -6,6 +6,8 @@ A free, mobile-friendly drone preflight checklist web app with live weather cond
 
 📘 **New here?** Start with the [How-to guides](HOW-TO.md). You can also open them in the app with the gold **Help** button at the top of the page, or the **Help & guides** link at the bottom of any tab.
 
+🆕 **Already use it?** See [What's new in v4.4.17](#whats-new-in-v4417), or scroll to *What's new* further down for earlier versions. The app also has a **What's new** link at the bottom of any tab.
+
 ☕ **Free to use.** If it helps you, you can [buy me a coffee](https://buymeacoffee.com/JohnstonAerial).
 
 ---
@@ -94,6 +96,11 @@ Drone Preflight Checklist v3.7.12 · checklist.johnstonaerial.com
 Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out, and the **Pilot**, **Drone** and **Reg. #** lines come from the tab's own Customize boxes, or from the defaults in **⚙ Settings** when those are blank. Anything you leave blank is left out of the record.
 
 ---
+
+## What's new in v4.4.17
+
+- **A one-time "New" bar after an update.** When a release adds something you might not find on your own, a thin bar under the title says what it is, with a **What's new** link and a **✕** to close it. It shows once per update on each device, never to a first-time visitor, and it isn't part of **Back up & restore**.
+- **A permanent What's new link.** The footer at the bottom of every tab now reads **Back up & restore · Help & guides · What's new · Send feedback**, so you can open the latest notes any time.
 
 ## What's new in v4.4.16
 

@@ -402,6 +402,10 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .progress-card { flex-wrap: wrap; padding: 12px 14px; gap: 10px; }
   .progress-info { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 8px; }
   .progress-info .progress-label { margin-top: 0; flex: 1 1 0; min-width: 7.5em; }
+  .newbar { display: flex; align-items: flex-start; gap: 10px; margin: 10px 12px 0; padding: 10px 6px 10px 12px; background: var(--card); border: 1px solid var(--blue); border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--text); text-align: left; }   /* 4.4.17a: one-time "New" bar after an update */
+  .newbar .nb-t { flex: 1 1 auto; min-width: 0; }
+  .newbar .nb-t a { color: var(--link); font-weight: 600; white-space: nowrap; }
+  .newbar .nb-x { flex: 0 0 auto; font: inherit; font-size: 16px; line-height: 1; min-width: 34px; min-height: 34px; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
   .pc-mini { display: flex; flex-wrap: wrap; gap: 2px 8px; justify-content: space-between; align-items: center; flex: 1 1 100%; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 2px; }
   .pc-mini .reset-inline::before { content: '\21BA\00a0'; } .pc-mini .sec-all::before { content: '\21D5\00a0'; }
   .pc-mini .reset-inline, .pc-mini .sec-all { width: auto; margin: 0; padding: 4px 2px; font-size: 13px; min-height: 36px; white-space: nowrap; text-align: center; border-radius: 0; color: var(--text-muted); background: transparent; border: 0; font-family: inherit; cursor: pointer; }
@@ -1061,7 +1065,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .tab-lbl { display: inline; }
     .tab.active { display: block; padding: 6px 0 0; font-size: 13pt; text-align: left; color: #000 !important; border: 0; }
     .progress-bar-wrap, #wx-panel, #region-card, .settings, .cust-row, .edit-note, .progress-card, .complete-banner, .flag-hint, .saved-note, .coffee-note, .foot-links,
-    .edit-bar, .toast, .item-menu, .item-link, .rec-overlay, .rec-btn, .pc-btns, .pc-mini, .add-row, .item-x, .item-ed, .cust-acts, .cust-copy, .cust-edit, .item-grip, .sec-meta, .sec-arrow, .xfer { display: none !important; }
+    .newbar, .edit-bar, .toast, .item-menu, .item-link, .rec-overlay, .rec-btn, .pc-btns, .pc-mini, .add-row, .item-x, .item-ed, .cust-acts, .cust-copy, .cust-edit, .item-grip, .sec-meta, .sec-arrow, .xfer { display: none !important; }
     .content { max-width: none; padding: 0; margin: 0; }
     .panel { padding: 0; }
     .print-fields { display: block; margin: 0 0 4px; }
@@ -1093,7 +1097,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.4.16</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.4.17</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -3544,7 +3548,7 @@ document.querySelectorAll('.panel').forEach(panelEl => {
   const note = document.createElement('div'); note.className = 'settings-note';
   note.textContent = 'Your progress and settings are saved on this device only and don\'t sync. Each browser, and each Home Screen app, keeps its own copy. To move them to another device or browser, use Back up & restore.';
   const help = document.createElement('div'); help.className = 'settings-help foot-links';
-  help.innerHTML = '<a class="foot-bak" href="#">' + BAK_IMG + ' Back up &amp; restore</a><span class="foot-sep" aria-hidden="true"> · </span><a href="https://github.com/JohnstonAerial/uas-flight-checklist#readme" target="_blank" rel="noopener">' + HELP_IMG + ' Help &amp; guides</a><span class="foot-sep" aria-hidden="true"> · </span><a class="fb-link" href="#">' + MAIL_IMG + ' Send feedback</a>';
+  help.innerHTML = '<a class="foot-bak" href="#">' + BAK_IMG + ' Back up &amp; restore</a><span class="foot-sep" aria-hidden="true"> · </span><a href="https://github.com/JohnstonAerial/uas-flight-checklist#readme" target="_blank" rel="noopener">' + HELP_IMG + ' Help &amp; guides</a><span class="foot-sep" aria-hidden="true"> · </span><a class="foot-new" href="#" target="_blank" rel="noopener" onclick="this.href = newHelpUrl()">What\u2019s new</a><span class="foot-sep" aria-hidden="true"> · </span><a class="fb-link" href="#">' + MAIL_IMG + ' Send feedback</a>';
   const fbl = help.querySelector('.fb-link');
   const fbVer = appVer();
   fbl.href = 'mailto:info@JohnstonAerial.com?subject=' + encodeURIComponent('Checklist feedback ' + fbVer) +
@@ -3680,6 +3684,27 @@ function bigTextApply() {
 }
 function bigTextSet(on) { try { if (on) localStorage.setItem(BT_KEY, '1'); else localStorage.removeItem(BT_KEY); } catch (e) {} bigTextApply(); }
 bigTextApply();
+// 4.4.17a: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own.
+var NEW_ID = '4.4.17', NEW_KEY = 'uasNewSeen';
+function newHelpUrl() { const a = document.querySelector('a.hdr-help[href*="github.com"]'); const h = a ? (a.getAttribute('href') || '') : ''; return h.replace(/#.*$/, '') + '#whats-new-in-v' + NEW_ID.replace(/\./g, ''); }
+(function () {
+  let seen = null;
+  try { seen = localStorage.getItem(NEW_KEY); } catch (e) { return; }
+  if (seen === NEW_ID) return;
+  if (seen === null) {
+    let old = false;
+    // keys only a person's own choices create (the app writes a few defaults on its own at load, so those do not count)
+    try { old = ['uasRegion', 'wxSite', 'wxRecent', 'uasDrones', 'uasTabs', 'uasCustomItems', 'uasWindLimits', 'uasPilot'].some(k => localStorage.getItem(k) !== null); } catch (e) {}
+    if (!old) { try { localStorage.setItem(NEW_KEY, NEW_ID); } catch (e) {} return; }
+  }
+  const hdr = document.querySelector('.header'); if (!hdr) return;
+  const bar = document.createElement('div'); bar.className = 'newbar'; bar.setAttribute('role', 'status');
+  bar.innerHTML = '<div class="nb-t"><b>New:</b> Text size in Settings, a pick list for batteries, SD cards and filters, and tap any hour in the forecast for details. <a href="#" target="_blank" rel="noopener">What\u2019s new \u203A</a></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
+  const done = () => { try { localStorage.setItem(NEW_KEY, NEW_ID); } catch (e) {} bar.remove(); };
+  bar.querySelector('.nb-x').onclick = done;
+  const a = bar.querySelector('a'); a.onclick = () => { a.href = newHelpUrl(); setTimeout(done, 0); };
+  hdr.after(bar);
+})();
 function trafficSet(s) { try { if (s === 'adsbx') localStorage.setItem('uasTraffic', 'adsbx'); else localStorage.removeItem('uasTraffic'); } catch (e) {} trafficApply(); }
 function pdfSetSync() {
   themeApply();
