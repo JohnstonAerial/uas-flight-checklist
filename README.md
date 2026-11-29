@@ -6,7 +6,7 @@ A free, mobile-friendly drone preflight checklist web app with live weather cond
 
 📘 **New here?** Start with the [How-to guides](HOW-TO.md). You can also open them in the app with the gold **Help** button at the top of the page, or the **Help & guides** link at the bottom of any tab.
 
-🆕 **Already use it?** See [What's new in v4.4.17](#whats-new-in-v4417), or scroll to *What's new* further down for earlier versions. The app also has a **What's new** link at the bottom of any tab.
+🆕 **Already use it?** See [What's new in v4.4.18](#whats-new-in-v4418), or scroll to *What's new* further down for earlier versions. The app also has a **What's new** link at the bottom of any tab.
 
 ☕ **Free to use.** If it helps you, you can [buy me a coffee](https://buymeacoffee.com/JohnstonAerial).
 
@@ -96,6 +96,13 @@ Drone Preflight Checklist v3.7.12 · checklist.johnstonaerial.com
 Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out, and the **Pilot**, **Drone** and **Reg. #** lines come from the tab's own Customize boxes, or from the defaults in **⚙ Settings** when those are blank. Anything you leave blank is left out of the record.
 
 ---
+
+## What's new in v4.4.18
+
+- **Settings folds open and shut.** **Display**, **Limits**, **Flight records** (formerly *Your info*) and **PDF** are now tappable headings. **Display** starts open; the others start closed with a one-line note of what is inside, such as *Drones, wind, Kp, temperature*. Your choice is remembered on that device. The gear on the Wind, Temperature and Kp tiles and **Edit drones & limits** still jump straight to Limits.
+- **Shorter drone list.** One line per drone. A drone shows numbers only where it differs from the default, otherwise *same as default*. **Use & edit** is now **Edit limits**.
+- **Fits narrow screens and Large text.** The **°F** on the Cold and Heat rows, the air traffic buttons, the **Default pilot / drone / reg. #** boxes, **Where you fly** and **Your checklist & tab** no longer run past the edge or cut off.
+- **Shorter intro.** The save and sync note sits behind a small **About saving** line. **Hide explanations** now reads **Hide setting descriptions**.
 
 ## What's new in v4.4.17
 

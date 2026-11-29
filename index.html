@@ -494,7 +494,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .rec-pdfnote button { font: inherit; color: var(--blue); background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
   .pdfset { padding: 8px 16px 12px; border-top: 1px solid var(--border); text-align: left; }
   .pdfset .pd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--text); margin: 6px 0; }
-  .pdfset .pd-seg { display: flex; border: 1px solid var(--blue); border-radius: 16px; overflow: hidden; flex-shrink: 0; }
+  .pdfset .pd-seg { display: flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--blue); border-radius: 16px; overflow: hidden; flex-shrink: 0; }
   .pdfset .pd-seg button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 34px; border: 0; background: transparent; color: var(--blue); cursor: pointer; }
   .pdfset .pd-seg button[aria-checked="true"] { background: var(--blue); color: #fff; }
   .pdfset .pd-hint { font-size: 12px; color: var(--text-muted); line-height: 1.4; margin-top: 4px; }
@@ -552,7 +552,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .body-set .keep-row > span, .body-set .region-row > span { flex: 1 1 auto; }
   .body-set .keep-row select { font-size: 15px; flex: 1 1 52%; min-width: 0; }
   .body-set .cust-row { flex-wrap: wrap; row-gap: 8px; }
-  .body-set .cust-row::before { content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2217%22 height=%2217%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 4.5h11.5l2.5 2.5v13H5z%22 fill=%22%23fff8d6%22 stroke=%22%23b79b3b%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M8 9.5h7M8 12.5h5%22 stroke=%22%23c9b25a%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M14.5 20l.5-3 6-6 2.2 2.2-6 6z%22 fill=%22%23f08a24%22 stroke=%22%23a85a10%22 stroke-width=%221.2%22/%3E%3C/svg%3E") " Your checklist & tab" attr(data-tab); font-size: 14px; white-space: nowrap; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .body-set .cust-row::before { content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2217%22 height=%2217%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 4.5h11.5l2.5 2.5v13H5z%22 fill=%22%23fff8d6%22 stroke=%22%23b79b3b%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M8 9.5h7M8 12.5h5%22 stroke=%22%23c9b25a%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M14.5 20l.5-3 6-6 2.2 2.2-6 6z%22 fill=%22%23f08a24%22 stroke=%22%23a85a10%22 stroke-width=%221.2%22/%3E%3C/svg%3E") " Your checklist & tab" attr(data-tab); font-size: 14px; white-space: normal; overflow-wrap: anywhere; flex: 1 1 12em; min-width: 0; }
   .body-set .cust-row .cust-btn { font-size: 13px; padding: 6px 12px; white-space: nowrap; flex: 0 0 auto; }
   .body-set .cust-row .cust-toggle { margin-left: auto; }
   .fn-block { padding: 8px 16px 10px; border-top: 1px solid var(--border); text-align: left; }
@@ -560,36 +560,55 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .fn-row > span { flex: 1 1 auto; }
   .fn-row input { flex: 1 1 9em; min-width: 0; font-family: ui-monospace, Menlo, monospace; font-size: 16px; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; }
   .fn-row input::placeholder { color: var(--text-light); opacity: 0.7; }
-  .ac-block { border-top: 0; padding-top: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 10px; row-gap: 8px; align-items: center; }
-  .ac-block .fn-row { display: contents; }
-  .ac-block .fn-row > span { white-space: nowrap; }
-  .ac-block .fn-row input { width: 100%; box-sizing: border-box; font-family: inherit; }
-  .ac-block .fn-hint { grid-column: 1 / -1; margin-top: 0; }
+  .ac-block { border-top: 0; padding-top: 0; }
+  .ac-block .fn-row { margin-bottom: 8px; }
+  .ac-block .fn-row > span { flex: 0 0 auto; min-width: 8.6em; white-space: nowrap; }
+  .ac-block .fn-row input { flex: 1 1 9em; width: auto; box-sizing: border-box; font-family: inherit; }
+  .ac-block .fn-hint { margin-top: 0; }
   .fn-hint { font-size: 11px; line-height: 1.4; color: var(--text-light); margin-top: 6px; overflow-wrap: anywhere; }
   .region-hint { flex: 1 1 100%; font-size: 11px; line-height: 1.4; color: var(--text-light); margin-top: -2px; }
   .panel.editing .body-set > .themeset, .panel.editing .body-set > .region-row, .panel.editing .body-set > .settings-note, .panel.editing .body-set > .keep-row:not(.region-row), .panel.editing .body-set > .wl-block, .panel.editing .body-set > .fn-block, .panel.editing .body-set > .pdfset:not(.themeset) { display: none; }
   .panel.editing .body-set .cust-row { flex-direction: column; align-items: stretch; gap: 6px; text-align: left; }
-  .panel.editing .body-set .cust-row::before { font-weight: 600; font-size: 14px; color: var(--text); }
+  .panel.editing .body-set .cust-row::before { font-weight: 600; font-size: 14px; color: var(--text); flex: 0 0 auto; }
   .panel.editing .body-set .cust-row .tab-edit { justify-content: flex-start; }
   .panel.editing .body-set .cust-row .cust-help { margin-top: 0; }
   .body-set .wl-block { max-width: none; margin: 0; padding: 8px 16px; border-top: 0; text-align: left; }
   .body-set .wl-row { flex-wrap: wrap; row-gap: 4px; justify-content: space-between; font-size: 14px; color: var(--text); margin: 0 0 4px; }
   .body-set .wl-row > span:first-child { white-space: nowrap; }
-  .wl-ctl { display: flex; align-items: center; gap: 6px; margin-left: auto; }   /* 4.4.16b: the limit boxes drop under the label when there is no room (Large text on a narrow phone) */
+  .wl-ctl { display: flex; align-items: center; gap: 6px; margin-left: auto; max-width: 100%; min-width: 0; }
+  .wl-ctl input { flex: 1 1 62px; width: 62px; min-width: 50px; padding-left: 2px; padding-right: 2px; box-sizing: border-box; }
+  .wl-ctl .tp-unit, .wl-ctl .wl-unit { flex: 0 0 auto; }   /* 4.4.16b: the limit boxes drop under the label when there is no room (Large text on a narrow phone) */
   .wl-hint { font-size: 11px; }
   .body-set .wl-block .wl-row { margin-bottom: 8px; }
   .body-set .wl-block .wl-hint { margin: 2px 0 16px; }
-  .body-set .settings-note { max-width: none; margin: 0; padding: 12px 16px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  .body-set .settings-note { max-width: none; margin: 0; padding: 8px 16px 6px; text-align: left; border-bottom: 1px solid var(--border); }
+  .settings-note summary { cursor: pointer; color: var(--link); font-size: 12px; padding: 4px 0; list-style: none; }
+  .settings-note summary::-webkit-details-marker { display: none; }
+  .settings-note summary::after { content: ' \203A'; }
+  .settings-note[open] summary::after { content: ' \2039'; }
+  .settings-note p { margin: 4px 0 6px; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
   .body-set .keep-row select, .body-set .region-row select { flex: 0 1 auto; width: auto; min-width: 0; max-width: 45%; }
-  .body-set .keep-row > span, .body-set .region-row > span { flex: 1 1 0; min-width: 0; }
+  .body-set .keep-row > span, .body-set .region-row > span { flex: 1 1 auto; min-width: 0; }
+  .body-set .region-row > span { white-space: nowrap; }
+  .body-set .region-row select { max-width: 100%; }
   .pdfset .pd-row { flex-wrap: wrap; row-gap: 6px; }
   .pdfset .pd-row > span { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
   .pdfset .pd-row .pd-seg { margin-left: auto; }
   @media (max-width: 430px) { .pdfset .pd-seg button { padding: 6px 8px; font-size: 12.5px; } }
   .body-set .region-row { row-gap: 4px; }
   .region-row .rbreak { flex: 1 1 100%; height: 0; }
-  .set-grp { padding: 12px 16px 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); border-top: 1px solid var(--border); text-align: left; }
-  .set-grp.first { border-top: 0; padding-top: 8px; }
+  .set-grp { display: flex; align-items: baseline; gap: 8px; padding: 12px 16px 8px; min-height: 22px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); border-top: 1px solid var(--border); text-align: left; }
+  .set-grp[data-gh] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .set-grp .gt { flex: 0 0 auto; }
+  .set-grp .gs { flex: 1 1 0; min-width: 0; text-align: right; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 12px; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; }
+  .set-grp .gc { flex: 0 0 auto; font-size: 22px; font-weight: 400; line-height: 0.6; transition: transform 0.2s; margin-left: auto; }
+  .set-grp .gs + .gc { margin-left: 0; }
+  .set-grp[aria-expanded="true"] .gs { display: none; }
+  .set-grp[aria-expanded="true"] .gc { margin-left: auto; }
+  .set-grp[aria-expanded="true"] .gc { transform: rotate(90deg); }
+  .body-set.c-display > [data-g="display"], .body-set.c-limits > [data-g="limits"], .body-set.c-info > [data-g="info"], .body-set.c-pdf > [data-g="pdf"] { display: none !important; }
+  .panel.editing .body-set.c-display > .cust-row { display: flex !important; }
+  .set-grp.first { border-top: 0; padding-top: 10px; }
   .set-hints { display: block; width: 100%; text-align: right; padding: 6px 16px 0; background: none; border: 0; font-family: inherit; font-size: 13px; color: var(--link); cursor: pointer; min-height: 32px; }
   .body-set.hide-hints .pd-hint, .body-set.hide-hints .wl-hint, .body-set.hide-hints .region-hint, .body-set.hide-hints .fn-hint { display: none; }
   .body-set.hide-hints .region-row.night-on .region-hint.nh { display: block; }   /* the lights reminder stays visible once night flying is on */
@@ -850,7 +869,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .dr-block { padding: 8px 16px 0; text-align: left; font-size: 14px; color: var(--text); }
   .dr-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--border); }
   .dr-item:first-child { border-top: 0; }
-  .dr-item small { display: block; color: var(--text-muted); font-size: 11.5px; }
+  .dr-item small { color: var(--text-muted); font-size: 11.5px; margin-left: 6px; }
   .dr-tag { background: #2563EB; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 10px; font-weight: 700; margin-left: 6px; }
   .dr-btn { border: 1px solid var(--link); color: var(--link); background: transparent; border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
   .dr-edit { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; }
@@ -1097,7 +1116,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.4.17</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.4.18</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -2172,11 +2191,28 @@ setKeepHours(keepHours());
 
 
 // ── Region: tailor the checklist for the USA or for flying elsewhere ──
+var FOLD_KEY = 'uasSetFold', FOLD_DEF = { display: 1, limits: 0, info: 0, pdf: 0 };   // 4.4.18: Settings groups fold open and shut; the choice is kept on this device
+function foldGet() { let o = {}; try { o = JSON.parse(localStorage.getItem(FOLD_KEY) || '{}') || {}; } catch (e) {} const r = {}; Object.keys(FOLD_DEF).forEach(k => { r[k] = o[k] != null ? (o[k] ? 1 : 0) : FOLD_DEF[k]; }); return r; }
+function foldSet(k, open, noSave) {
+  document.querySelectorAll('.body-set').forEach(b => b.classList.toggle('c-' + k, !open));
+  document.querySelectorAll('.set-grp[data-gh="' + k + '"]').forEach(h => h.setAttribute('aria-expanded', String(!!open)));
+  if (!noSave) { const o = foldGet(); o[k] = open ? 1 : 0; try { localStorage.setItem(FOLD_KEY, JSON.stringify(o)); } catch (e) {} }
+  foldSums();
+}
+function foldSums() {
+  const set = (k, t) => document.querySelectorAll('.set-grp[data-gh="' + k + '"] .gs').forEach(x => { x.textContent = t; });
+  const lv = k => { try { return (localStorage.getItem(k) || '').trim(); } catch (e) { return ''; } };
+  set('display', 'Appearance, text, region, more');
+  set('limits', 'Drones, wind, Kp, temperature');
+  set('info', 'Pilot, drone, record name');
+  set('pdf', 'Layout, paper size');
+}
+['input', 'change', 'click'].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('.body-set')) setTimeout(foldSums, 0); }, true));
 function hintsHidden() { try { return localStorage.getItem('uasHideHints') === '1'; } catch (e) { return false; } }
 function hintsSet(hide) {   // Settings explanations: shown by default; a choice to hide them is saved and included in backups
   try { if (hide) localStorage.setItem('uasHideHints', '1'); else localStorage.removeItem('uasHideHints'); } catch (e) {}
   document.querySelectorAll('.body-set, .body-bak').forEach(b => b.classList.toggle('hide-hints', hide));
-  document.querySelectorAll('.set-hints').forEach(h => { h.textContent = hide ? 'ⓘ Show explanations' : 'Hide explanations'; h.setAttribute('aria-expanded', String(!hide)); });
+  document.querySelectorAll('.set-hints').forEach(h => { h.textContent = hide ? 'ⓘ Show setting descriptions' : 'Hide setting descriptions'; h.setAttribute('aria-expanded', String(!hide)); });
 }
 function nightOn() { try { return localStorage.getItem('uasNight') === '1'; } catch (e) { return false; } }
 function nightSet(v) {
@@ -3546,7 +3582,7 @@ document.querySelectorAll('.panel').forEach(panelEl => {
   const bodySet = document.createElement('div'); bodySet.className = 'settings-body body-set';
   const bodyBak = document.createElement('div'); bodyBak.className = 'settings-body body-bak';
   const note = document.createElement('div'); note.className = 'settings-note';
-  note.textContent = 'Your progress and settings are saved on this device only and don\'t sync. Each browser, and each Home Screen app, keeps its own copy. To move them to another device or browser, use Back up & restore.';
+  note.innerHTML = '<details><summary>About saving</summary><p>Everything is saved on this device only. Each browser, and each Home Screen app, keeps its own copy. To move to another device or browser, use Back up &amp; restore.</p></details>';
   const help = document.createElement('div'); help.className = 'settings-help foot-links';
   help.innerHTML = '<a class="foot-bak" href="#">' + BAK_IMG + ' Back up &amp; restore</a><span class="foot-sep" aria-hidden="true"> · </span><a href="https://github.com/JohnstonAerial/uas-flight-checklist#readme" target="_blank" rel="noopener">' + HELP_IMG + ' Help &amp; guides</a><span class="foot-sep" aria-hidden="true"> · </span><a class="foot-new" href="#" target="_blank" rel="noopener" onclick="this.href = newHelpUrl()">What\u2019s new</a><span class="foot-sep" aria-hidden="true"> · </span><a class="fb-link" href="#">' + MAIL_IMG + ' Send feedback</a>';
   const fbl = help.querySelector('.fb-link');
@@ -3590,13 +3626,21 @@ document.querySelectorAll('.panel').forEach(panelEl => {
   tsb.innerHTML = '<div class="pd-row"><span>'+TEXT_IMG+' Text size</span><div class="pd-seg" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-ts="0">Normal</button><button type="button" role="radio" data-ts="1">Large</button></div></div>' +
     '<div class="pd-hint">Large makes the text about 20% bigger on every screen. Saved on this device. Saved PDFs and flight records use the PDF layout choice below.</div>';
   tsb.addEventListener('click', e => { const bt = e.target.closest('button[data-ts]'); if (bt) bigTextSet(bt.dataset.ts === '1'); });
-  const grp = (t, f) => { const d = document.createElement('div'); d.className = 'set-grp' + (f ? ' first' : ''); d.textContent = t; return d; };
-  const hb = document.createElement('button'); hb.type = 'button'; hb.className = 'set-hints'; hb.textContent = 'Hide explanations'; hb.setAttribute('aria-expanded', 'true');
+  const grp = (t, f, k) => {
+    const d = document.createElement('div'); d.className = 'set-grp' + (f ? ' first' : ''); d.dataset.gh = k; d.setAttribute('role', 'button'); d.tabIndex = 0;
+    d.innerHTML = '<span class="gt">' + t + '</span><span class="gs"></span><span class="gc" aria-hidden="true">›</span>';
+    d.onclick = () => foldSet(k, bodySet.classList.contains('c-' + k));
+    d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); d.click(); } };
+    return d;
+  };
+  [[thb, 'display'], [tsb, 'display'], [trb, 'display'], [reg, 'display'], [cust, 'display'], [keep, 'display'], [wl, 'limits'], [fnb, 'info'], [acb, 'info'], [pdb, 'pdf']].forEach(a => { a[0].dataset.g = a[1]; });
+  const hb = document.createElement('button'); hb.type = 'button'; hb.className = 'set-hints'; hb.textContent = 'Hide setting descriptions'; hb.setAttribute('aria-expanded', 'true');
   hb.onclick = () => hintsSet(!bodySet.classList.contains('hide-hints'));
-  if (hintsHidden()) { bodySet.classList.add('hide-hints'); hb.textContent = 'ⓘ Show explanations'; hb.setAttribute('aria-expanded', 'false'); }
+  if (hintsHidden()) { bodySet.classList.add('hide-hints'); hb.textContent = 'ⓘ Show setting descriptions'; hb.setAttribute('aria-expanded', 'false'); }
   const hb2 = hb.cloneNode(true); hb2.onclick = hb.onclick;
   if (hintsHidden()) bodyBak.classList.add('hide-hints');
-  bodySet.append(note, hb, grp('Display', true), thb, tsb, trb, reg, cust, keep, grp('Limits'), wl, grp('Your info'), fnb, acb, grp('PDF'), pdb); bodyBak.append(makeXfer()); bodyBak.querySelector('.xfer-sub').after(hb2);
+  bodySet.append(note, hb, grp('Display', true, 'display'), thb, tsb, trb, reg, cust, keep, grp('Limits', false, 'limits'), wl, grp('Flight records', false, 'info'), fnb, acb, grp('PDF', false, 'pdf'), pdb);
+  { const fo = foldGet(); Object.keys(fo).forEach(k => { if (!fo[k]) bodySet.classList.add('c-' + k); const h = bodySet.querySelector('.set-grp[data-gh="' + k + '"]'); if (h) h.setAttribute('aria-expanded', String(!!fo[k])); }); } bodyBak.append(makeXfer()); bodyBak.querySelector('.xfer-sub').after(hb2);
   wrap.append(heads, bkb, bodySet, bodyBak);
   card.before(wrap);
   const reset = card.querySelector('.reset-inline'), all = cust.querySelector('.sec-all');
@@ -3685,7 +3729,7 @@ function bigTextApply() {
 function bigTextSet(on) { try { if (on) localStorage.setItem(BT_KEY, '1'); else localStorage.removeItem(BT_KEY); } catch (e) {} bigTextApply(); }
 bigTextApply();
 // 4.4.17a: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own.
-var NEW_ID = '4.4.17', NEW_KEY = 'uasNewSeen';
+var NEW_ID = '4.4.18', NEW_KEY = 'uasNewSeen';
 function newHelpUrl() { const a = document.querySelector('a.hdr-help[href*="github.com"]'); const h = a ? (a.getAttribute('href') || '') : ''; return h.replace(/#.*$/, '') + '#whats-new-in-v' + NEW_ID.replace(/\./g, ''); }
 (function () {
   let seen = null;
@@ -3699,7 +3743,7 @@ function newHelpUrl() { const a = document.querySelector('a.hdr-help[href*="gith
   }
   const hdr = document.querySelector('.header'); if (!hdr) return;
   const bar = document.createElement('div'); bar.className = 'newbar'; bar.setAttribute('role', 'status');
-  bar.innerHTML = '<div class="nb-t"><b>New:</b> Text size in Settings, a pick list for batteries, SD cards and filters, and tap any hour in the forecast for details. <a href="#" target="_blank" rel="noopener">What\u2019s new \u203A</a></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
+  bar.innerHTML = '<div class="nb-t"><b>New:</b> Settings groups now fold open and shut. Tap Limits, Flight records or PDF to open them. <a href="#" target="_blank" rel="noopener">What\u2019s new \u203A</a></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
   const done = () => { try { localStorage.setItem(NEW_KEY, NEW_ID); } catch (e) {} bar.remove(); };
   bar.querySelector('.nb-x').onclick = done;
   const a = bar.querySelector('a'); a.onclick = () => { a.href = newHelpUrl(); setTimeout(done, 0); };
@@ -6323,7 +6367,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     document.body.appendChild(bar);
     setTimeout(() => {
       const st = document.querySelector('.panel.active .settings');
-      const g = st && [...st.querySelectorAll('.set-grp')].find(d => /^Limits$/i.test(d.textContent.trim()));
+      foldSet('limits', true, true);
+      const g = st && st.querySelector('.set-grp[data-gh="limits"]');
       if (!g) return;
       window.scrollTo(0, Math.max(0, g.getBoundingClientRect().top + window.scrollY - 64));
       g.classList.remove('lim-flash'); void g.offsetWidth; g.classList.add('lim-flash');
@@ -6340,6 +6385,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     bar.querySelector('button').onclick = () => { setView(prev === 'set' ? 'ck' : prev, true); setTimeout(() => window.scrollTo(0, y0), 30); };
     document.body.appendChild(bar);
     setTimeout(() => {
+      foldSet('display', true, true);
       const row = document.querySelector('.panel.active .body-set .keep-row:not(.region-row)');
       if (!row) return;
       window.scrollTo(0, Math.max(0, row.getBoundingClientRect().top + window.scrollY - 110));
@@ -6384,7 +6430,9 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     const w = drRaw(d, 'uasWindLimits') || {}, k = drRaw(d, 'uasKpLimits') || {}, t = drRaw(d, 'uasTempLimits') || {};
     const wv = w.w || WIND_DEF.w, gv = w.g || WIND_DEF.g, ka = k.a || KP_DEF.a, kr = k.r || KP_DEF.r;
     const tv = (key) => tpShow(t[key] != null ? t[key] : TEMP_DEF[key]);
+    const u = (isMetric() ? '°C' : '°F');
     return { wind: fmtSpeedNum(wv) + ' / ' + fmtSpeedNum(gv) + ' ' + speedUnit(),
+             parts: [['Wind ' + fmtSpeedNum(wv) + '/' + fmtSpeedNum(gv) + ' ' + speedUnit()], ['Kp ' + ka + '/' + kr], ['Cold ' + tv('ca') + '/' + tv('cr') + ' ' + u], ['Heat ' + tv('ha') + '/' + tv('hr') + ' ' + u]].map(x => x[0]),
              all: 'Wind ' + fmtSpeedNum(wv) + '/' + fmtSpeedNum(gv) + ' ' + speedUnit() + ' · Kp ' + ka + '/' + kr + ' · Cold ' + tv('ca') + '/' + tv('cr') + ' · Heat ' + tv('ha') + '/' + tv('hr') + ' ' + (isMetric() ? '°C' : '°F') };
   }
   function afterChange() {
@@ -6393,6 +6441,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     if (typeof bkMark === 'function') bkMark();
   }
   function select(id) { const o = drData(); o.sel = id; if (o.list.length) drSaveData(o); afterChange(); }
+  window.limSummary = function () { const a = drActive(), p = sums(a).parts; return p[0] + ' · ' + p[1] + (a ? ' · ' + nm(a) : ''); };
   window.drSync = function () {
     const o = drData(), act = drActive();
     const row = document.getElementById('dr-row'), pill = document.getElementById('dr-pill'), menu = document.getElementById('dr-menu');
@@ -6410,7 +6459,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       all.forEach(d => {
         const isSel = (d ? d.id : 'default') === o.sel;
         const it = document.createElement('div'); it.className = 'dr-item';
-        it.innerHTML = '<span><b>' + esc(nm(d)) + '</b>' + (isSel ? '<span class="dr-tag">in use</span>' : '') + '<small>' + esc(sums(d).all) + '</small></span>' + (isSel ? '' : '<button type="button" class="dr-btn">Use &amp; edit</button>');
+        const base = sums(null).parts, mine = sums(d).parts, diff = d ? mine.filter((x, i) => x !== base[i]) : [];
+        it.innerHTML = '<span><b>' + esc(nm(d)) + '</b>' + (isSel ? '<span class="dr-tag">in use</span>' : '') + '<small>' + esc(d ? (diff.length ? diff.join(' · ') : 'same as default') : 'standard limits') + '</small></span>' + (isSel ? '' : '<button type="button" class="dr-btn">Edit limits</button>');
         const bt = it.querySelector('button'); if (bt) bt.onclick = () => select(d ? d.id : 'default');
         list.appendChild(it);
       });
@@ -6419,6 +6469,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       if (act && inp !== document.activeElement) inp.value = act.name || '';
       b.querySelector('.dr-for').innerHTML = 'Limits for <b>' + esc(nm(act)) + '</b>' + (act ? '' : ' (the standard set)') + ':';
     });
+    try { foldSums(); } catch (e) {}
   };
   function menuFill() {
     const o = drData(), menu = document.getElementById('dr-menu'); menu.innerHTML = '';
@@ -6441,6 +6492,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   document.querySelectorAll('.wl-block').forEach(wl => {
     const b = document.createElement('div'); b.className = 'dr-block';
     b.innerHTML = '<div class="dr-list"></div><div class="dr-edit" hidden><input type="text" class="dr-name" maxlength="40" aria-label="Drone name" placeholder="Drone name"><button type="button" class="dr-del">Delete this drone</button></div><div style="margin-top:8px"><button type="button" class="dr-btn dr-add">' + DRONE_IMG + ' Add a drone</button></div><div class="dr-for"></div>';
+    b.dataset.g = 'limits';
     wl.before(b);
     b.querySelector('.dr-name').addEventListener('input', ev => {
       const o = drData(), d = o.list.find(x => x.id === o.sel); if (!d) return;
