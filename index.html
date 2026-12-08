@@ -1213,7 +1213,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.5.0</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.5.1</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -3833,7 +3833,7 @@ function bigTextApply() {
 }
 function bigTextSet(on) { try { if (on) localStorage.setItem(BT_KEY, '1'); else localStorage.removeItem(BT_KEY); } catch (e) {} bigTextApply(); }
 bigTextApply();
-// 4.4.17a: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own.
+// 4.4.17a: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own. RELEASE RULES: (1) A fix release never changes NEW_ID, the bar text or the README 'What's new' heading; only the version number and cache version change. (2) Put fix notes in a 'Fixed in x.y.z' list at the bottom of the existing What's new section, so the bar's link still lands on the feature story. (3) Change NEW_ID only for a new feature; if a device may not have seen the earlier news yet, the bar text names both (for example 'New: Shot Cards, and ...'), never just the latest.
 var NEW_ID = '4.5.0', NEW_KEY = 'uasNewSeen';
 function newHelpUrl() { const a = document.querySelector('a.hdr-help[href*="github.com"]'); const h = a ? (a.getAttribute('href') || '') : ''; return h.replace(/#.*$/, '') + '#whats-new-in-v' + NEW_ID.replace(/\./g, ''); }
 (function () {
@@ -6831,7 +6831,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     b1.appendChild(field('Short description (optional)', d.intro, true, function (v) { d.intro = v; }));
     b1.appendChild(field('Tags, separated by commas (optional)', d.tags, false, function (v) { d.tags = v; }));
     var rl = el('label', 'shot-ed-ref'), rc = el('input'); rc.type = 'checkbox'; rc.checked = !!d.ref; rc.onchange = function () { d.ref = rc.checked; };
-    rl.appendChild(rc); rl.appendChild(el('span', null, 'Reference card: open every section and skip the progress bar. Use it for notes you look up, not steps you tick off.')); b1.appendChild(rl);
+    rl.appendChild(rc); rl.appendChild(el('span', null, 'Reference card: skip the progress bar. Use it for notes you look up, not steps you tick off.')); b1.appendChild(rl);
     var b2 = el('div', 'shot-card shot-ed-box'); ed.appendChild(b2);
     b2.appendChild(el('b', null, 'Quick settings'));
     b2.appendChild(el('div', 'shot-ed-hint', 'Big tiles at the top of the card, such as ISO and 100. Up to 8.'));
@@ -6983,7 +6983,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     c.sections.forEach(function (s, si) {
       var d = el('details', 'shot-det'), sm = el('summary'), n = s.items.filter(function (i) { return i.t === 'step' || i.t === 'note'; }).length;
       var hh = el('span', null, s.h || 'Overview'); if (n) hh.appendChild(el('span', 'shot-cnt', n + (n === 1 ? ' item' : ' items'))); sm.appendChild(hh); d.appendChild(sm);
-      if (c.ref || !s.h || /rules|set once|^camera|^start|safety|overview|phases/i.test(s.h)) d.open = true;
+      if (!c.ref && (!s.h || /rules|set once|^camera|^start|safety|overview|phases/i.test(s.h))) d.open = true;   // reference cards start collapsed
       s.items.forEach(function (it, ii) {
         if (it.t === 'chips') { var ch = el('div', 'shot-chips'); it.v.forEach(function (v) { ch.appendChild(el('span', null, v)); }); d.appendChild(ch); return; }
         if (it.t === 'note') { d.appendChild(el('div', 'shot-ref', it.v)); return; }
@@ -6993,6 +6993,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       });
       wrap.appendChild(d);
     });
+    if (c.ref && c.sections.length > 1) {   // reference cards: one tap opens or closes every section
+      var ex = el('div', 'shot-row'), eb2 = el('button', 'shot-link', 'Expand all'); eb2.type = 'button';
+      eb2.onclick = function () { var ds = wrap.querySelectorAll('details.shot-det'), open = !ds[0].open; for (var i = 0; i < ds.length; i++) ds[i].open = open; eb2.textContent = open ? 'Collapse all' : 'Expand all'; };
+      ex.appendChild(eb2); wrap.insertBefore(ex, wrap.querySelector('details.shot-det'));
+    }
     un.onclick = function () { done.clear(); delete ticks[c.id]; jset(TKEY, ticks); boxes.forEach(function (b) { b.checked = false; }); upd(); };
     upd();
   }

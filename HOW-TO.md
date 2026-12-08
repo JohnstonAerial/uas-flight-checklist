@@ -190,7 +190,7 @@ A **shot card** is a short checklist for one kind of shot, like a sunset timelap
 2. Add a short description and tags (tags make buttons you can filter by).
 3. Under **Quick settings** add up to eight big tiles, like *ISO* and *100*.
 4. Add sections. In each one, **Add a step** (has a check box), **Add a note** (plain text, no check box) or **Add a chip row** (small tags separated by commas, up to 12 letters each).
-5. Tick **Reference card** if it is for looking things up, not ticking off. It opens every section and hides the progress bar.
+5. Tick **Reference card** if it is for looking things up, not ticking off. It hides the progress bar.
 6. Tap **Save card**.
 
 **Use a card.** Tap it, open a section and tick the steps as you go. A bar shows how many are done. **Uncheck all** clears them. Your ticks stay on that device.
