@@ -1,0 +1,169 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "follow-tracking-generic",
+ "title": "Follow and Tracking (any drone)",
+ "intro": "Following a car, boat, bike or person with the drone's tracking modes. Know your mode, keep your path clear, and stay ready to take over. Run the preflight checklist first.",
+ "tags": [
+  "Video",
+  "Cinematic"
+ ],
+ "settings": [
+  [
+   "Frame rate",
+   "24–30 fps"
+  ],
+  [
+   "Shutter",
+   "2× frame rate"
+  ],
+  [
+   "Mode",
+   "Side or behind"
+  ],
+  [
+   "Speed",
+   "Slow, steady"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Know the modes",
+   "items": [
+    {
+     "t": "step",
+     "v": "Names differ between drones. Common ones: follow or trace (drone stays behind or in front), parallel (drone flies alongside), and spotlight (drone stays put and only the camera tracks)."
+    },
+    {
+     "t": "step",
+     "v": "Side or parallel is the safest and best looking. Behind is next best."
+    },
+    {
+     "t": "step",
+     "v": "Leading from the front means flying backward. Use it only on a clear path, because obstacle sensors do not cover everything."
+    },
+    {
+     "t": "step",
+     "v": "Spotlight is good when the subject moves through an area with obstacles. The drone does not chase."
+    }
+   ]
+  },
+  {
+   "h": "Rules and safety",
+   "items": [
+    {
+     "t": "step",
+     "v": "Do not fly over moving vehicles on public roads, and do not fly over people. Fly beside or behind, not above lanes or crowds."
+    },
+    {
+     "t": "step",
+     "v": "Ask permission from the subject. Tell them what the drone will do and agree on signals."
+    },
+    {
+     "t": "step",
+     "v": "Do not distract drivers. Keep the drone off the road and out of their view."
+    },
+    {
+     "t": "step",
+     "v": "Keep the drone in sight. A fast subject can outrun your range, so plan a short route."
+    },
+    {
+     "t": "step",
+     "v": "Do not rely on obstacle avoidance while tracking. Sensors miss thin wires, branches and glass."
+    }
+   ]
+  },
+  {
+   "h": "Plan the route",
+   "items": [
+    {
+     "t": "step",
+     "v": "Walk or drive the route first. Note trees, wires, poles, signs and bridges. Plan for the drone to stay above them."
+    },
+    {
+     "t": "step",
+     "v": "Set return-to-home height above the tallest obstacle and a maximum altitude you are comfortable with."
+    },
+    {
+     "t": "step",
+     "v": "Pick the lighting. Side or back light makes subjects stand out."
+    },
+    {
+     "t": "step",
+     "v": "Choose a start point and an end point so the clip has a clear beginning and finish."
+    },
+    {
+     "t": "step",
+     "v": "Brief the driver, rider or boat operator. Ask for steady speed and no sudden turns."
+    }
+   ]
+  },
+  {
+   "h": "Camera settings",
+   "items": [
+    {
+     "t": "step",
+     "v": "4K at 24 or 30 fps. Use 60 fps if you may want slow motion."
+    },
+    {
+     "t": "step",
+     "v": "Shutter about double the frame rate, using ND filters in bright light."
+    },
+    {
+     "t": "step",
+     "v": "Exposure locked or manual, white balance fixed, ISO lowest."
+    },
+    {
+     "t": "step",
+     "v": "Gimbal speed low so tilts start and stop smoothly."
+    }
+   ]
+  },
+  {
+   "h": "The shot",
+   "items": [
+    {
+     "t": "step",
+     "v": "Draw the subject box on the person or vehicle, not on the background. Pick a subject with good contrast against the scene."
+    },
+    {
+     "t": "step",
+     "v": "Avoid places with look-alike subjects. Tracking can jump to another car or person."
+    },
+    {
+     "t": "step",
+     "v": "Do a slow practice pass with no recording to see how the drone behaves."
+    },
+    {
+     "t": "step",
+     "v": "Start recording before you start tracking. Hold still for 5 seconds at the start and at the end."
+    },
+    {
+     "t": "step",
+     "v": "Keep your thumb near the stick so you can take over. If tracking is lost, the drone may stop or drift, so be ready."
+    },
+    {
+     "t": "step",
+     "v": "Vary the shot between takes: side profile, behind, a rising reveal, or a slow orbit while following."
+    }
+   ]
+  },
+  {
+   "h": "After each take",
+   "items": [
+    {
+     "t": "step",
+     "v": "Play it back. Check focus, subject framing and shake. Reshoot now if it is off."
+    },
+    {
+     "t": "step",
+     "v": "Check the battery. Tracking uses more power than hovering."
+    },
+    {
+     "t": "step",
+     "v": "In the edit, add a speed ramp or a light stabilization if the path was bumpy."
+    }
+   ]
+  }
+ ]
+}

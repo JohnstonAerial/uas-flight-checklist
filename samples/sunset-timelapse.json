@@ -1,0 +1,148 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "sunset-timelapse-generic",
+ "title": "Sunset Timelapse (any drone)",
+ "intro": "A starting point for a sunset timelapse with any drone that can shoot interval photos. Edit it, delete steps you do not need, and make it yours. Run the preflight checklist first.",
+ "tags": [
+  "Timelapse",
+  "Sunset"
+ ],
+ "settings": [
+  [
+   "Interval",
+   "2–5 s"
+  ],
+  [
+   "ISO",
+   "100"
+  ],
+  [
+   "White balance",
+   "Manual"
+  ],
+  [
+   "Focus",
+   "Locked"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Before you go",
+   "items": [
+    {
+     "t": "step",
+     "v": "Check the sunset time and plan to be in the air 30 minutes before it."
+    },
+    {
+     "t": "step",
+     "v": "Bring a spare battery if you plan a long run."
+    },
+    {
+     "t": "step",
+     "v": "Flying in the 30 minutes after sunset (civil twilight) needs anti-collision lights visible from 3 miles. Check the rules where you fly."
+    }
+   ]
+  },
+  {
+   "h": "Camera settings",
+   "items": [
+    {
+     "t": "step",
+     "v": "Photo interval mode. Shoot RAW if your drone offers it."
+    },
+    {
+     "t": "step",
+     "v": "Interval: pick one that is longer than your shutter time. Typical choices are below."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "2 s",
+      "3 s",
+      "5 s"
+     ]
+    },
+    {
+     "t": "step",
+     "v": "ISO as low as you can. Raise it only late, when the light is almost gone."
+    },
+    {
+     "t": "step",
+     "v": "White balance on a fixed value, not Auto. Auto will shift colour from frame to frame."
+    },
+    {
+     "t": "step",
+     "v": "Focus on the horizon, then lock it. Do not leave it on auto focus."
+    },
+    {
+     "t": "step",
+     "v": "Aperture fixed if your drone lets you set it."
+    }
+   ]
+  },
+  {
+   "h": "Exposure plan",
+   "items": [
+    {
+     "t": "step",
+     "v": "Start a little dark so the bright sky keeps its detail. You can lift shadows later."
+    },
+    {
+     "t": "step",
+     "v": "As the light fades, brighten in small steps every few minutes. Change shutter first, then ISO."
+    },
+    {
+     "t": "step",
+     "v": "Keep the shutter time shorter than the interval."
+    },
+    {
+     "t": "step",
+     "v": "Check the histogram and a test frame before you commit to a long run."
+    }
+   ]
+  },
+  {
+   "h": "In the air",
+   "items": [
+    {
+     "t": "step",
+     "v": "Climb to your height and hold a steady hover. Wait for the drone to settle."
+    },
+    {
+     "t": "step",
+     "v": "Level the gimbal and place the horizon on a third, not in the middle."
+    },
+    {
+     "t": "step",
+     "v": "Take a test frame and zoom in to check focus."
+    },
+    {
+     "t": "step",
+     "v": "Start the interval run and note the time and the frame count."
+    },
+    {
+     "t": "step",
+     "v": "Every 5 to 10 minutes: battery, wind, frame count, and drift from your frame."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Count the frames. At 24 frames per second, 240 frames make 10 seconds of video."
+    },
+    {
+     "t": "step",
+     "v": "Copy the files off the card and back them up before you format it."
+    },
+    {
+     "t": "step",
+     "v": "Keep the RAW files. Fix flicker and exposure steps in post."
+    }
+   ]
+  }
+ ]
+}

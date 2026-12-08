@@ -1,10 +1,11 @@
 # How to use the Drone Preflight Checklist
 
-Short guides for nine things people ask about: finding your way around the three tabs, backing up and restoring your setup, saving different setups ("profiles"), using the app with no signal, saving a record of your preflight, picking which battery, card or filter you used, printing the checklist, using it outside the USA, and checking TFRs and NOTAMs (USA only).
+Short guides for ten things people ask about: finding your way around the three tabs, backing up and restoring your setup, saving different setups ("profiles"), using shot cards, using the app with no signal, saving a record of your preflight, picking which battery, card or filter you used, printing the checklist, using it outside the USA, and checking TFRs and NOTAMs (USA only).
 
 - [Find your way around](#find-your-way-around)
 - [Back up and restore your setup](#back-up-and-restore-your-setup)
 - [Make your own profiles](#make-your-own-profiles)
+- [Use shot cards](#use-shot-cards)
 - [Use it with no signal](#use-it-with-no-signal)
 - [Save a flight record](#save-a-flight-record)
 - [Pick a battery, card or filter](#pick-a-battery-card-or-filter)
@@ -19,7 +20,7 @@ Short guides for nine things people ask about: finding your way around the three
 The app has three main buttons at the very top, in the blue bar under the title: **Conditions**, **Checklist** and **Settings**. They stay at the same place on every screen, so you can flip between them without them moving under your thumb. Just under them is a row that switches between the parts of the screen you are in.
 
 - **Conditions** (*Weather & airspace*) is where it opens: the preflight weather card, the airspace and TFR buttons, and the place you're checking. The row under the buttons has **Weather** and **Airspace**; tap **Airspace** to jump to the airspace buttons and **Weather** to go back up.
-- **Checklist** (*Checks & log*) is your checklist. The row under the buttons shows your tabs (General, Mapping and Commercial, and your own). **✎ Customize** is beside the percentage at the top. **Print**, **PDF** and **Save flight record** are in a card at the bottom, and the blue **↓ Log the flight** button under your tabs jumps you there.
+- **Checklist** (*Checks & log*) is your checklist. The row under the buttons shows your tabs (General, Mapping and Commercial, and your own). **✎ Customize** is beside the percentage at the top. **Print**, **PDF** and **Save flight record** are in a card at the bottom, and the blue **↓ Log the flight** button under your tabs jumps you there. The last button in that row, **Shot Cards**, opens your shot cards (see *Use shot cards* below).
 - **Settings** (*Back up*, or *Back up & restore* on a wider screen) has a two-part row under the buttons: **Preferences** and **Back up & restore**. A small red dot on the button means a backup is due. The **Back up & restore** link in the footer of every tab takes you straight to the backup half.
 
 **Make the text bigger.** Open **Settings → Preferences** and, under **Appearance**, set **Text size** to **Large**. Everything in the app gets about 20% bigger, and the app remembers it on that device. Set it back to **Normal** the same way. It is included in **Back up & restore**. Saved PDFs and flight records are not affected; they use **PDF layout** in the same Settings screen.
@@ -58,6 +59,7 @@ Your checklist setup is stored on your device. If you get a new phone, clear you
 
 - Your tab names and icons, which tabs and items are hidden, the items you added, and the order you set
 - Your units, your region (USA or another country) and your saved places
+- Your shot cards, if you have any (not the boxes you ticked on them)
 - Optionally, your current progress (the boxes you've ticked), which only restores if it hasn't expired (see Good to know)
 
 It does not include saved flight records. Those are separate files that you keep yourself.
@@ -171,6 +173,53 @@ I did the same thing for my other kinds of work: one backup file each for Genera
 - **Untick "Include current progress"** when you save a profile. Otherwise it also saves which boxes you had ticked.
 - **Where files go and moving between devices:** see [Back up and restore your setup](#back-up-and-restore-your-setup). Put your profile files somewhere you'll find them, such as a cloud folder.
 - **Your files are yours.** They're plain text files that stay on your device or wherever you put them. Nothing is sent to the website.
+
+---
+
+## Use shot cards
+
+A **shot card** is a short checklist for one kind of shot, like a sunset timelapse or fireworks. Your preflight checklist covers the flight itself (airspace, wind, battery). A card covers only what is special about the shot, so run the checklist first and then open the card.
+
+**Open them.** Tap **Checklist**, then **Shot Cards**, the last button in the row under the three main buttons.
+
+**Add a sample.** Tap **Samples**, tick the cards you want and tap **Add**. The five samples work with any drone: Sunset Timelapse, Cinematic Video Basics, Follow and Tracking, Aerial Panoramas and Fireworks. Cards you already have are greyed out. With no signal only the built-in Sunset Timelapse sample is listed.
+
+**Make your own.** Tap **New card**.
+
+1. Give it a title. Put the drone in brackets if the card is only for one, like *QuickShots (Mavic 4 Pro)*; the bracket shows as a small line under the title.
+2. Add a short description and tags (tags make buttons you can filter by).
+3. Under **Quick settings** add up to eight big tiles, like *ISO* and *100*.
+4. Add sections. In each one, **Add a step** (has a check box), **Add a note** (plain text, no check box) or **Add a chip row** (small tags separated by commas, up to 12 letters each).
+5. Tick **Reference card** if it is for looking things up, not ticking off. It opens every section and hides the progress bar.
+6. Tap **Save card**.
+
+**Use a card.** Tap it, open a section and tick the steps as you go. A bar shows how many are done. **Uncheck all** clears them. Your ticks stay on that device.
+
+**Change or remove.** Open a card and tap **Edit** or **Remove**. Removing a card only removes it from this device.
+
+**Move cards between devices, or share one.** On the Shot Cards tab, **Export cards** saves all your cards as one .json file, and **Import cards…** reads one or more .json files. A card with the same id as one you already have replaces it, so you can fix a card in one place and import it again. A file can be up to 2 MB and you can keep up to 300 cards. The same buttons are in **Settings → Back up & restore** under *Shot cards*.
+
+**Your backup includes them.** **Save file**, **Copy code** and **Share** include your shot cards. **Restore** adds or updates cards and never deletes any you already have. Your ticks are not included.
+
+**A card file looks like this** (you can write one in any text editor):
+
+```
+{"format":"shotcard","v":1,"id":"my-card","title":"My card (Any drone)",
+ "intro":"One line about the shot.","tags":["Night"],
+ "settings":[["ISO","100"]],
+ "sections":[{"h":"Camera","items":[
+   {"t":"step","v":"Lock focus on the horizon."},
+   {"t":"note","v":"A plain line with no check box."},
+   {"t":"chips","v":["2 s","3 s","5 s"]}]}]}
+```
+
+Add `"ref":true` next to `"title"` for a reference card.
+
+**Good to know**
+
+- **Cards stay on your device**, in that browser only. Back up to keep them safe.
+- **Search looks inside the cards**, not just titles, so a word that appears in many steps matches many cards.
+- **Samples are starting points.** Edit them to fit your drone and the rules where you fly.
 
 ---
 

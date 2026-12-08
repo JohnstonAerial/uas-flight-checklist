@@ -6,7 +6,7 @@ A free, mobile-friendly drone preflight checklist web app with live weather cond
 
 📘 **New here?** Start with the [How-to guides](HOW-TO.md). You can also open them in the app with the gold **Help** button at the top of the page, or the **Help & guides** link at the bottom of any tab.
 
-🆕 **Already use it?** See [What's new in v4.4.18](#whats-new-in-v4418), or scroll to *What's new* further down for earlier versions. The app also has a **What's new** link at the bottom of any tab.
+🆕 **Already use it?** See [What's new in v4.5.0](#whats-new-in-v450), or scroll to *What's new* further down for earlier versions. The app also has a **What's new** link at the bottom of any tab.
 
 ☕ **Free to use.** If it helps you, you can [buy me a coffee](https://buymeacoffee.com/JohnstonAerial).
 
@@ -96,6 +96,16 @@ Drone Preflight Checklist v3.7.12 · checklist.johnstonaerial.com
 Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out, and the **Pilot**, **Drone** and **Reg. #** lines come from the tab's own Customize boxes, or from the defaults in **⚙ Settings** when those are blank. Anything you leave blank is left out of the record.
 
 ---
+
+## What's new in v4.5.0
+
+- **A Shot Cards tab.** It sits in the row under **Checklist**. A shot card is a short checklist for one kind of shot, such as a sunset timelapse, fireworks or an aerial panorama. Your preflight checklist covers the flight. A card covers only what is special about the shot: camera settings, exposure, framing and what to do afterward.
+- **Start from a sample.** Tap **Samples**, tick the ones you want and tap **Add**. There are five for any drone: **Sunset Timelapse**, **Cinematic Video Basics**, **Follow and Tracking**, **Aerial Panoramas** and **Fireworks**. Edit them to fit your drone and your local rules.
+- **Make your own.** Tap **New card** to write a title, a short description, tags, up to eight quick settings (like *ISO 100*) and your own sections. A section can hold steps you tick off, notes with no check box, and rows of short chips such as *2 s, 3 s, 5 s*. Tick **Reference card** for a card you only look things up in, such as which lenses a mode offers. It opens every section and skips the progress bar.
+- **Import and export cards.** **Import cards…** and **Export cards** are on the Shot Cards tab and in **Settings → Back up & restore**. A card is a small .json file, so you can share one with another pilot. A card with the same id updates in place.
+- **Cards are in your backup.** **Save file**, **Copy code** and **Share** now include your shot cards. **Restore** adds or updates cards and never removes any. Your ticks are not included.
+- **Cards stay on your device.** Nothing is sent anywhere, and the samples are fetched from this site only when you open **Samples**.
+- **A one-time New bar** points to the new tab for people who already use the app.
 
 ## What's new in v4.4.18
 

@@ -1,0 +1,168 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "fireworks-generic",
+ "title": "Fireworks (any drone)",
+ "intro": "Aerial fireworks stills or video from a safe distance. Distance and position come before the shot. Run the preflight checklist first.",
+ "tags": [
+  "Night",
+  "Places"
+ ],
+ "settings": [
+  [
+   "Shutter",
+   "1–4 s (stills)"
+  ],
+  [
+   "ISO",
+   "100"
+  ],
+  [
+   "Focus",
+   "Infinity"
+  ],
+  [
+   "Position",
+   "Upwind, far"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules and distance first",
+   "items": [
+    {
+     "t": "step",
+     "v": "Get permission from the event organizer and the display company. Many shows have their own flight restrictions, and some are inside a TFR."
+    },
+    {
+     "t": "step",
+     "v": "Never fly over the crowd or the launch area. Fireworks fall back down as burning debris, and shells can burst well above the ground."
+    },
+    {
+     "t": "step",
+     "v": "Ask the display company how big the shells are and how far they keep people back. Stay outside that distance and out of the fallout zone."
+    },
+    {
+     "t": "step",
+     "v": "Night flight needs an anti-collision light visible from 3 miles and current night training."
+    },
+    {
+     "t": "step",
+     "v": "Keep the drone in sight by its lights. Do not fly in the burst zone to get a closer look."
+    }
+   ]
+  },
+  {
+   "h": "Position",
+   "items": [
+    {
+     "t": "step",
+     "v": "Launch and fly from the upwind side, so smoke drifts away from you. Smoke ruins frames and coats the lens."
+    },
+    {
+     "t": "step",
+     "v": "Stay at a modest height with the bursts rising in front of the drone, not above it."
+    },
+    {
+     "t": "step",
+     "v": "Include something on the ground, such as a skyline, water or a landmark, so the bursts have scale."
+    },
+    {
+     "t": "step",
+     "v": "Scout the spot in daylight. Note wires and trees you will fly near in the dark."
+    }
+   ]
+  },
+  {
+   "h": "Camera: stills",
+   "items": [
+    {
+     "t": "step",
+     "v": "Manual mode, RAW if you can. ISO as low as it goes."
+    },
+    {
+     "t": "step",
+     "v": "Aperture mid-range if you can set it (about f/5.6 to f/8). If the aperture is fixed and wide, use an ND filter to allow a long shutter."
+    },
+    {
+     "t": "step",
+     "v": "Shutter 1 to 4 seconds. Longer paints more trail from each burst, shorter keeps them crisp. Starting points are below."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "Burst 2–4 s",
+      "Finale 1 s"
+     ]
+    },
+    {
+     "t": "step",
+     "v": "Focus on a distant light before the show starts, then lock it. Do not leave it on auto focus."
+    },
+    {
+     "t": "step",
+     "v": "White balance fixed, around 4000 to 5000K."
+    },
+    {
+     "t": "step",
+     "v": "Hover as still as you can. A long shutter shows every wobble, so wait for a calm moment."
+    },
+    {
+     "t": "step",
+     "v": "Take a test frame at the first bursts and check the histogram. Bright bursts clip quickly, so lower exposure if they look white."
+    }
+   ]
+  },
+  {
+   "h": "Camera: video",
+   "items": [
+    {
+     "t": "step",
+     "v": "4K at 24 or 30 fps, with the shutter at about double the frame rate."
+    },
+    {
+     "t": "step",
+     "v": "ISO 400 to 800 to start. Fireworks are bright, so you usually need less than you think."
+    },
+    {
+     "t": "step",
+     "v": "Start recording a little before the show and keep going through the finale. Cut it down later."
+    }
+   ]
+  },
+  {
+   "h": "During the show",
+   "items": [
+    {
+     "t": "step",
+     "v": "Shoot the build-up bursts first. Save battery for the finale, which is the most active part."
+    },
+    {
+     "t": "step",
+     "v": "Do not chase bursts with the gimbal. Frame once, hold it, and shoot."
+    },
+    {
+     "t": "step",
+     "v": "Watch wind direction. If smoke starts drifting toward you, change position safely."
+    }
+   ]
+  },
+  {
+   "h": "After the show",
+   "items": [
+    {
+     "t": "step",
+     "v": "Choose frames with a full burst and a clean sky."
+    },
+    {
+     "t": "step",
+     "v": "Pull highlights down, lift shadows a little, and reduce noise."
+    },
+    {
+     "t": "step",
+     "v": "You can blend several frames with a lighten blend to get many bursts in one image. If you combine them, say so when you sell or post it."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "cinematic-video-basics-generic",
+ "title": "Cinematic Video Basics (any drone)",
+ "intro": "Smooth, film-style video with any drone that shoots 4K. Pick three to five shots, set the camera once, and fly slow. Run the preflight checklist first.",
+ "tags": [
+  "Video",
+  "Cinematic"
+ ],
+ "settings": [
+  [
+   "Frame rate",
+   "24 fps"
+  ],
+  [
+   "Shutter",
+   "1/48 (at 24p)"
+  ],
+  [
+   "ISO",
+   "Lowest"
+  ],
+  [
+   "White balance",
+   "Manual"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Before you go",
+   "items": [
+    {
+     "t": "step",
+     "v": "Write a short shot list: three to five shots, and the subject of each one."
+    },
+    {
+     "t": "step",
+     "v": "Pick the time of day for the light. Low sun from the side or behind the drone looks best. Midday sun looks flat."
+    },
+    {
+     "t": "step",
+     "v": "Pack your ND filters."
+    }
+   ]
+  },
+  {
+   "h": "Camera settings (set once)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Record in 4K. Pick one frame rate for the whole project and keep it the same for every clip."
+    },
+    {
+     "t": "step",
+     "v": "24 fps is the film look. 30 fps looks smoother and more like TV. Use 60 fps only if you plan to slow it down."
+    },
+    {
+     "t": "step",
+     "v": "Shutter speed: about double the frame rate. This keeps motion blur natural. Pairs are below."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "24 → 1/48",
+      "30 → 1/60",
+      "60 → 1/120"
+     ]
+    },
+    {
+     "t": "step",
+     "v": "In bright light, use an ND filter to reach that shutter speed. Do not close the shutter faster to fix brightness. Pick a stronger ND instead."
+    },
+    {
+     "t": "step",
+     "v": "ISO as low as it goes."
+    },
+    {
+     "t": "step",
+     "v": "White balance on a fixed value, not Auto. Auto shifts colour during the shot."
+    },
+    {
+     "t": "step",
+     "v": "Exposure on manual, or lock it for each shot. Do not let it change mid-clip."
+    },
+    {
+     "t": "step",
+     "v": "Normal colour is fine for quick jobs. Use a flat or log profile only if you will colour grade the footage."
+    },
+    {
+     "t": "step",
+     "v": "Check the histogram or zebras so the bright sky is not blown out."
+    }
+   ]
+  },
+  {
+   "h": "Flight settings",
+   "items": [
+    {
+     "t": "step",
+     "v": "Use the drone's slow or cinematic mode if it has one. Slow stick movements, never sharp ones."
+    },
+    {
+     "t": "step",
+     "v": "Set the gimbal speed low so tilts and turns start and stop smoothly."
+    },
+    {
+     "t": "step",
+     "v": "Level the horizon. Place it on a third of the frame, not in the middle."
+    },
+    {
+     "t": "step",
+     "v": "Set return-to-home height above the tallest thing nearby."
+    }
+   ]
+  },
+  {
+   "h": "The shots",
+   "items": [
+    {
+     "t": "step",
+     "v": "Reveal: start low or behind something, then rise or fly forward until the subject comes into view."
+    },
+    {
+     "t": "step",
+     "v": "Orbit: circle the subject at a steady distance and height, keeping it in the same place in the frame. Go slowly."
+    },
+    {
+     "t": "step",
+     "v": "Push-in or pull-back: a straight line toward or away from the subject at a steady speed."
+    },
+    {
+     "t": "step",
+     "v": "Fly-over: pass over the subject and tilt the camera down as you go."
+    },
+    {
+     "t": "step",
+     "v": "Side tracking: fly parallel to a moving subject, such as a car or boat, at the same speed."
+    },
+    {
+     "t": "step",
+     "v": "Do one practice pass without recording to check the path and obstacles. Then record."
+    },
+    {
+     "t": "step",
+     "v": "One move per clip. Hold still for 5 seconds at the start and at the end so you have room to edit."
+    }
+   ]
+  },
+  {
+   "h": "Safe flying",
+   "items": [
+    {
+     "t": "step",
+     "v": "Do not rely on the screen alone. Obstacle sensors do not see everything, and they work worse in low light."
+    },
+    {
+     "t": "step",
+     "v": "Do not fly over people. Keep a safe distance from anyone who has not agreed to be filmed."
+    }
+   ]
+  },
+  {
+   "h": "After each clip",
+   "items": [
+    {
+     "t": "step",
+     "v": "Play it back on the screen. Check focus, exposure and shake. Reshoot now if it is off."
+    },
+    {
+     "t": "step",
+     "v": "Take a second pass of the best shots, and a few extra close-up angles to cut away to."
+    },
+    {
+     "t": "step",
+     "v": "Copy the files off the card and back them up before you format it."
+    }
+   ]
+  }
+ ]
+}

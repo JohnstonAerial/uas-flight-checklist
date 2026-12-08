@@ -1,0 +1,59 @@
+{
+ "v": 1,
+ "samples": [
+  {
+   "file": "sunset-timelapse.json",
+   "id": "sunset-timelapse-generic",
+   "title": "Sunset Timelapse (any drone)",
+   "blurb": "Interval photos of the sun going down, with an exposure plan for the fading light.",
+   "tags": [
+    "Timelapse",
+    "Sunset"
+   ],
+   "steps": 21
+  },
+  {
+   "file": "cinematic-video-basics.json",
+   "id": "cinematic-video-basics-generic",
+   "title": "Cinematic Video Basics (any drone)",
+   "blurb": "Film-style video: frame rate, shutter, ND filters and the core shots.",
+   "tags": [
+    "Video",
+    "Cinematic"
+   ],
+   "steps": 28
+  },
+  {
+   "file": "follow-tracking.json",
+   "id": "follow-tracking-generic",
+   "title": "Follow and Tracking (any drone)",
+   "blurb": "Following a car, boat, bike or person with the drone's tracking modes.",
+   "tags": [
+    "Video",
+    "Cinematic"
+   ],
+   "steps": 27
+  },
+  {
+   "file": "aerial-panoramas.json",
+   "id": "aerial-panoramas-generic",
+   "title": "Aerial Panoramas (any drone)",
+   "blurb": "Wide, vertical and 360 panoramas that stitch cleanly.",
+   "tags": [
+    "Stills"
+   ],
+   "steps": 39
+  },
+  {
+   "file": "fireworks.json",
+   "id": "fireworks-generic",
+   "title": "Fireworks (any drone)",
+   "blurb": "Stills or video from a safe distance, upwind of the smoke.",
+   "tags": [
+    "Night",
+    "Places"
+   ],
+   "steps": 25
+  }
+ ]
+}
