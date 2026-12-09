@@ -1,0 +1,192 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "fog-and-inversion-generic",
+ "title": "Fog and Inversion (any drone)",
+ "intro": "Valley fog, river mist or low cloud sitting below you, usually at sunrise. Visibility rules come first. Run the preflight checklist first.",
+ "tags": [
+  "Sky and water",
+  "Timelapse"
+ ],
+ "settings": [
+  [
+   "Aperture",
+   "f/2.8–f/4"
+  ],
+  [
+   "Shutter",
+   "1/50–1/100"
+  ],
+  [
+   "Interval",
+   "3–5 s"
+  ],
+  [
+   "WB",
+   "Fixed, about 5000K"
+  ],
+  [
+   "Focus",
+   "Manual, far"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules first",
+   "items": [
+    {
+     "t": "step",
+     "v": "Fog hurts visibility. Fly only where you can keep the drone in sight and meet the visibility minimums (3 statute miles under Part 107). If you cannot see the drone, do not fly."
+    },
+    {
+     "t": "step",
+     "v": "Stay above the fog only if you can still see the drone, and plan a return path. Do not launch from inside dense fog."
+    },
+    {
+     "t": "step",
+     "v": "Fog can burn off or shift quickly. Check the forecast and the dew point, and have a conservative abort plan."
+    },
+    {
+     "t": "step",
+     "v": "If you start before civil twilight, night rules apply: anti-collision light and current night training."
+    },
+    {
+     "t": "step",
+     "v": "Cold and damp drain batteries and fog the lens. Keep batteries warm."
+    }
+   ]
+  },
+  {
+   "h": "When it works best",
+   "items": [
+    {
+     "t": "step",
+     "v": "Calm, clear nights with a small gap between temperature and dew point."
+    },
+    {
+     "t": "step",
+     "v": "Cool, still mornings in autumn. Low ground and river valleys fog first."
+    },
+    {
+     "t": "step",
+     "v": "You launch from higher ground, above the layer, and the fog sits below you."
+    }
+   ]
+  },
+  {
+   "h": "Camera (manual)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Aperture f/2.8 to f/4, ISO low, shutter fixed at 1/50 to 1/100, white balance manual, RAW if offered."
+    },
+    {
+     "t": "step",
+     "v": "Focus manually, at infinity or on a distant ridge. Autofocus struggles on fog."
+    }
+   ]
+  },
+  {
+   "h": "Why the histogram misleads",
+   "items": [
+    {
+     "t": "step",
+     "v": "Fog is bright, flat and low in contrast. The histogram bunches in the middle and right, and a bright fog bank can look clipped when it is not."
+    },
+    {
+     "t": "step",
+     "v": "Expose so the brightest fog and any sun glow stay just under the right edge, then add contrast in post. Check one test frame."
+    },
+    {
+     "t": "step",
+     "v": "A little underexposure keeps fog from washing to white. RAW recovers it."
+    }
+   ]
+  },
+  {
+   "h": "ND filters",
+   "items": [
+    {
+     "t": "step",
+     "v": "Fog scatters light, so you often need less ND than on a clear sunrise. Start low and add ND as the sun clears the fog."
+    },
+    {
+     "t": "step",
+     "v": "When the sun burns through, the scene gets bright fast. Expect quick ND changes, and note the frame numbers."
+    }
+   ]
+  },
+  {
+   "h": "Interval settings",
+   "items": [
+    {
+     "t": "step",
+     "v": "Stationary drone."
+    },
+    {
+     "t": "step",
+     "v": "Interval 3 to 5 seconds. Fog drifts slowly, and a longer interval shows the flow."
+    },
+    {
+     "t": "step",
+     "v": "Plan 20 to 40 minutes, from first light through the burn-off."
+    }
+   ]
+  },
+  {
+   "h": "Framing",
+   "items": [
+    {
+     "t": "step",
+     "v": "Compose with peaks, treetops, towers or a ridgeline rising out of the fog, so the fog has something to flow around."
+    },
+    {
+     "t": "step",
+     "v": "Side or low sun gives depth and light rays."
+    },
+    {
+     "t": "step",
+     "v": "Keep the drone stationary so the fog's movement is the only thing that changes."
+    }
+   ]
+  },
+  {
+   "h": "Lens",
+   "items": [
+    {
+     "t": "step",
+     "v": "Condensation and dew build up fast. Wipe the lens before launch and check a test frame. Let the drone acclimate to the temperature first."
+    },
+    {
+     "t": "step",
+     "v": "Skip any soft-focus or mist filter. The scene is already soft."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Edit one middle frame, then add mild contrast and dehaze."
+    },
+    {
+     "t": "step",
+     "v": "Deflicker, but keep it light. The brightness change as the fog lifts is part of the story."
+    },
+    {
+     "t": "step",
+     "v": "Trim the dark head, and stabilize if needed."
+    },
+    {
+     "t": "step",
+     "v": "Fog is short-lived. Check the forecast the night before, and have a backup spot if it does not form."
+    }
+   ]
+  }
+ ]
+}

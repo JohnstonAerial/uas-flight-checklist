@@ -1,0 +1,163 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "progress-timelapse-generic",
+ "title": "Progress Timelapse (days, weeks or months)",
+ "intro": "Construction, property, land or the seasons. One frame per visit, from the same view every time. Run the preflight checklist first.",
+ "tags": [
+  "Repeat visits",
+  "Places"
+ ],
+ "settings": [
+  [
+   "Aperture",
+   "f/2.8–f/4"
+  ],
+  [
+   "ISO",
+   "100"
+  ],
+  [
+   "Shutter",
+   "1/100"
+  ],
+  [
+   "WB",
+   "Fixed, about 5500K"
+  ],
+  [
+   "Focus",
+   "Manual, site center"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules and permission",
+   "items": [
+    {
+     "t": "step",
+     "v": "Get the client's or site owner's written permission, plus site access and safety rules. Stay clear of workers, equipment and moving vehicles. No flying over people."
+    },
+    {
+     "t": "step",
+     "v": "Confirm insurance and contract terms for ongoing client work."
+    }
+   ]
+  },
+  {
+   "h": "Build the shot once (visit 1)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Write this down, or save it as a note for the site: launch point (pin or GPS) and a photo of the exact spot; altitude, heading and gimbal angle; the camera and lens (use the same one every visit)."
+    },
+    {
+     "t": "step",
+     "v": "Also note the settings (aperture, shutter, ISO, white balance, format), a reference photo from the hover point, and the time of day and light."
+    },
+    {
+     "t": "step",
+     "v": "If your app can save and replay waypoints, use that for the repeat position. Otherwise use the written notes and the reference photo."
+    }
+   ]
+  },
+  {
+   "h": "Camera (manual)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Aperture f/2.8 or f/4, ISO low, white balance manual (about 5500K for daylight)."
+    },
+    {
+     "t": "step",
+     "v": "Shutter fixed (about 1/100). Use ND to hold it as the light changes."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW or RAW plus JPEG. Take a burst of 5 to 10 stills each visit, and pick the sharpest and best exposed."
+    },
+    {
+     "t": "step",
+     "v": "Focus manual, fixed on the site's center."
+    }
+   ]
+  },
+  {
+   "h": "Each visit",
+   "items": [
+    {
+     "t": "step",
+     "v": "Same time of day (within about an hour), so shadows match. Same weather type if you can, sun or overcast."
+    },
+    {
+     "t": "step",
+     "v": "Fly to the saved spot, then match the reference photo by overlaying it on the live view or flipping between them."
+    },
+    {
+     "t": "step",
+     "v": "Shoot the burst, plus a 10 to 15 second clip for context."
+    },
+    {
+     "t": "step",
+     "v": "Save to one folder per visit, named by date with the site name."
+    }
+   ]
+  },
+  {
+   "h": "Frequency",
+   "items": [
+    {
+     "t": "step",
+     "v": "Weekly or every two weeks is typical for construction. Daily is overkill unless the work is fast."
+    },
+    {
+     "t": "step",
+     "v": "Add extra visits for milestones such as foundation, framing and roof."
+    }
+   ]
+  },
+  {
+   "h": "Building the video",
+   "items": [
+    {
+     "t": "step",
+     "v": "One frame per visit is a very short clip. 12 weekly visits at 30 fps is under a second, so use 4 to 8 fps, or hold each frame for a few frames."
+    },
+    {
+     "t": "step",
+     "v": "For a milestone, you can also run a full-day stationary timelapse and blend it in."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Align every frame, so the site does not wobble between visits."
+    },
+    {
+     "t": "step",
+     "v": "Match exposure and white balance across frames."
+    },
+    {
+     "t": "step",
+     "v": "Add a date overlay for clients."
+    }
+   ]
+  },
+  {
+   "h": "Backup",
+   "items": [
+    {
+     "t": "step",
+     "v": "Back up each visit's folder the same day. If a card or drive fails, you cannot re-shoot a past date."
+    }
+   ]
+  }
+ ]
+}

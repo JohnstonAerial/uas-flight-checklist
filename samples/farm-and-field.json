@@ -1,0 +1,182 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "farm-and-field-generic",
+ "title": "Farm and Field Timelapse (growth, planting, harvest)",
+ "intro": "Two jobs: a season-long growth sequence, and a short timelapse of field work. Landowner permission and obstacles come first. Run the preflight checklist first.",
+ "tags": [
+  "Repeat visits",
+  "Places"
+ ],
+ "settings": [
+  [
+   "Aperture",
+   "f/4"
+  ],
+  [
+   "ISO",
+   "100"
+  ],
+  [
+   "Shutter",
+   "1/100"
+  ],
+  [
+   "Interval",
+   "2–3 s (field work)"
+  ],
+  [
+   "WB",
+   "Fixed, about 5500K"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules first",
+   "items": [
+    {
+     "t": "step",
+     "v": "Get written permission from the landowner or farm manager, and agree on where you can launch and land."
+    },
+    {
+     "t": "step",
+     "v": "Rural areas often have low-altitude traffic such as crop dusters. Look for NOTAMs and stay alert."
+    },
+    {
+     "t": "step",
+     "v": "Power lines, irrigation pivots and guy wires are hard to see. Scout first, and stay well above them."
+    },
+    {
+     "t": "step",
+     "v": "Do not fly over tractors, combines, trucks or people. Fly beside the field, and tell the operators when you are up."
+    },
+    {
+     "t": "step",
+     "v": "Drones can spook animals. Keep your distance and altitude, and stay away from cattle, horses and poultry houses."
+    },
+    {
+     "t": "step",
+     "v": "If it is paid work, confirm the scope, usage rights and insurance in writing."
+    }
+   ]
+  },
+  {
+   "h": "Job 1: growth over a season",
+   "items": [
+    {
+     "t": "step",
+     "v": "Use the repeat-visit approach: same position each visit, a burst of stills, align in post."
+    },
+    {
+     "t": "step",
+     "v": "Schedule: every 1 to 2 weeks during fast growth, from planting to harvest."
+    },
+    {
+     "t": "step",
+     "v": "Same time of day each visit. Morning and late afternoon give long shadows that show crop rows and height."
+    },
+    {
+     "t": "step",
+     "v": "A top-down angle shows row patterns and canopy closing. An angled view (30 to 45 degrees) shows height and field edges."
+    },
+    {
+     "t": "step",
+     "v": "Fix white balance around 5500K so greens stay consistent across visits."
+    },
+    {
+     "t": "step",
+     "v": "A polarizer helps here. It cuts leaf glare and deepens green, but it costs 1 to 2 stops, so lower your ND a step or two."
+    }
+   ]
+  },
+  {
+   "h": "Job 2: field work (planting, mowing, harvest)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Stationary drone, or record video if it is a long operation."
+    },
+    {
+     "t": "step",
+     "v": "Interval 2 to 3 seconds for machines moving across the field. A harvest pass or planting run is steady, so you see the pattern being drawn."
+    },
+    {
+     "t": "step",
+     "v": "Altitude: high enough to see the whole field, and out of the machinery's path."
+    },
+    {
+     "t": "step",
+     "v": "Shutter 1/100 or faster, fixed. Use ND to hold it in bright sun."
+    },
+    {
+     "t": "step",
+     "v": "Duration: match the operation. A single field can take 20 to 60 minutes, so check your battery and plan a battery swap with matched framing."
+    }
+   ]
+  },
+  {
+   "h": "Camera (manual)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Aperture f/4, ISO low, shutter fixed, white balance manual, RAW if offered."
+    },
+    {
+     "t": "step",
+     "v": "Focus manual, on the field's midline or a distant tree line."
+    }
+   ]
+  },
+  {
+   "h": "Framing",
+   "items": [
+    {
+     "t": "step",
+     "v": "Use a landmark such as a barn, road, tree line, fence or pond. It anchors the view and shows scale."
+    },
+    {
+     "t": "step",
+     "v": "Show the pattern. Mowing stripes, planting rows and harvest passes are the visual payoff."
+    }
+   ]
+  },
+  {
+   "h": "Dust and heat",
+   "items": [
+    {
+     "t": "step",
+     "v": "Dust from harvest hurts the lens and can limit visibility. Wipe the lens before takeoff and between flights."
+    },
+    {
+     "t": "step",
+     "v": "Heat haze in summer softens distant shots. Morning is cleaner."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Align frames to a fixed landmark, and keep the color consistent. Match exposure only."
+    },
+    {
+     "t": "step",
+     "v": "Deflicker, and stabilize for wind drift."
+    },
+    {
+     "t": "step",
+     "v": "Add date labels for growth sequences."
+    },
+    {
+     "t": "step",
+     "v": "Back up each visit the same day."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "golden-hour-moon-generic",
+ "title": "Daytime and Golden Hour Moon (any drone)",
+ "intro": "A moon timelapse in daylight or at moonrise, with a zoom lens. Run the preflight checklist first.",
+ "tags": [
+  "Sky and water",
+  "Timelapse"
+ ],
+ "settings": [
+  [
+   "Lens",
+   "Longest zoom"
+  ],
+  [
+   "ISO",
+   "100–160"
+  ],
+  [
+   "Shutter",
+   "1/100 or faster"
+  ],
+  [
+   "Interval",
+   "2–5 s"
+  ],
+  [
+   "Focus",
+   "Manual"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "When it works best",
+   "items": [
+    {
+     "t": "step",
+     "v": "A quarter moon at midday with thin or scattered clouds. The moon stands out against the sky, and a polarizer can darken the sky further at 90 degrees from the sun, which is where a quarter moon sits."
+    },
+    {
+     "t": "step",
+     "v": "A golden hour moonrise, with a full or near-full moon rising as the sun sets. The moon is lowest and warmest then, with the most to frame it against."
+    },
+    {
+     "t": "step",
+     "v": "Skip a thin crescent in full sun. It is too faint against the sky."
+    }
+   ]
+  },
+  {
+   "h": "Camera",
+   "items": [
+    {
+     "t": "step",
+     "v": "Use the longest zoom your drone has. On a wide lens the moon is a tiny dot."
+    },
+    {
+     "t": "step",
+     "v": "Manual mode. Fix shutter, aperture and ISO. White balance manual."
+    },
+    {
+     "t": "step",
+     "v": "ISO low for midday. At golden hour use the same approach as the sunset card."
+    },
+    {
+     "t": "step",
+     "v": "Shutter 1/100 or faster. The moon has fine detail, and a faster shutter keeps it crisp."
+    },
+    {
+     "t": "step",
+     "v": "Focus manual, set on the moon's edge or on a distant object. Autofocus can hunt on a bright disc against the sky."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW if offered."
+    }
+   ]
+  },
+  {
+   "h": "ND starting point",
+   "items": [
+    {
+     "t": "step",
+     "v": "Meter on the moon's disc, not the sky. Clip the moon and the detail is gone."
+    },
+    {
+     "t": "step",
+     "v": "Midday: start with moderate ND at 1/100, then adjust by the histogram."
+    },
+    {
+     "t": "step",
+     "v": "Golden hour: start with less ND and step it down as the light fades."
+    },
+    {
+     "t": "step",
+     "v": "A polarizer costs 1 to 2 stops, so use one or two steps less ND if you use it."
+    }
+   ]
+  },
+  {
+   "h": "Interval photos",
+   "items": [
+    {
+     "t": "step",
+     "v": "Use your drone's interval photo mode (often called Timed Shot or Interval) with the drone stationary. Some drones remove the longest zoom in their hyperlapse modes, so check that yours still works in the mode you pick."
+    },
+    {
+     "t": "step",
+     "v": "Interval 2 to 5 seconds. Some drones need fast storage for the shortest intervals."
+    },
+    {
+     "t": "step",
+     "v": "Interval photos save stills, not a video. Build the timelapse from the frames afterward."
+    },
+    {
+     "t": "step",
+     "v": "The moon drifts across the sky about 15 degrees an hour. At long zoom it can leave the frame in under an hour, so frame it off to one side where it will drift into the middle, or plan for 30 to 45 minutes."
+    },
+    {
+     "t": "step",
+     "v": "Clouds pass in front. That is usually a good thing. Watch the histogram, because passing clouds change how the moon looks and can fool the exposure."
+    }
+   ]
+  },
+  {
+   "h": "Wind",
+   "items": [
+    {
+     "t": "step",
+     "v": "Long zoom magnifies wobble. Wait for a calm day, and check for drift every few minutes."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Edit one middle frame, then copy its settings to the sequence. Deflicker, and stabilize if the frame shifts."
+    },
+    {
+     "t": "step",
+     "v": "A slight crop in post can reposition the moon if it ends up off center."
+    }
+   ]
+  }
+ ]
+}

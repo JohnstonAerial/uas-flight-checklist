@@ -1,0 +1,157 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "city-traffic-night-generic",
+ "title": "City and Traffic at Night (any drone)",
+ "intro": "Interval photos of city lights and traffic after dark, with a crisp look or light trails. Run the preflight checklist first.",
+ "tags": [
+  "Night",
+  "Places"
+ ],
+ "settings": [
+  [
+   "Aperture",
+   "Wide open"
+  ],
+  [
+   "ISO",
+   "800–1600"
+  ],
+  [
+   "Shutter",
+   "1/50–1/100"
+  ],
+  [
+   "Interval",
+   "3–5 s"
+  ],
+  [
+   "WB",
+   "3200–4000K"
+  ],
+  [
+   "Focus",
+   "Manual, lit building"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules first",
+   "items": [
+    {
+     "t": "step",
+     "v": "Night flight needs an anti-collision light visible from 3 miles and current night training."
+    },
+    {
+     "t": "step",
+     "v": "Do not fly over people or moving vehicles. Shoot from the side or from an angle where traffic stays off your flight path, or from well back. Roads below your drone with moving cars are a problem."
+    },
+    {
+     "t": "step",
+     "v": "Scout the area in daylight first."
+    }
+   ]
+  },
+  {
+   "h": "Camera (manual)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Aperture wide open or close to it."
+    },
+    {
+     "t": "step",
+     "v": "ISO 800 to 1600 (1600 is a sensible ceiling)."
+    },
+    {
+     "t": "step",
+     "v": "White balance manual, 3200 to 4000 K for streetlights."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW if offered. It handles noisy shadows best."
+    },
+    {
+     "t": "step",
+     "v": "Focus manual, set on a distant lit building, not on the sky."
+    }
+   ]
+  },
+  {
+   "h": "Filters",
+   "items": [
+    {
+     "t": "step",
+     "v": "ND: off. At night you need all the light."
+    },
+    {
+     "t": "step",
+     "v": "A light pollution reduction filter is optional. It cuts the orange cast from sodium streetlights. Test with and without."
+    },
+    {
+     "t": "step",
+     "v": "A soft-focus or mist filter is optional. It gives glow around lights but also softens detail. Test first."
+    },
+    {
+     "t": "step",
+     "v": "Skip polarizers and ND filters. They only cost light."
+    }
+   ]
+  },
+  {
+   "h": "Two looks",
+   "items": [
+    {
+     "t": "step",
+     "v": "Crisp city (default): shutter 1/50 to 1/100 at ISO up to 1600. Lights stay as points and car trails are short."
+    },
+    {
+     "t": "step",
+     "v": "Light trails: shutter 1/2 to 1 second. This needs low ISO and a drone that is dead still. Keep the interval longer than the shutter (3 to 5 seconds) so each frame has its own streaks."
+    },
+    {
+     "t": "step",
+     "v": "Wait until blue hour or later for trails. At dusk the long shutter overexposes. If you start in bright blue hour light, use strong ND for the slow shutter, then step it down as it gets dark."
+    }
+   ]
+  },
+  {
+   "h": "Interval settings",
+   "items": [
+    {
+     "t": "step",
+     "v": "Stationary for traffic, or a slow move for a push-in."
+    },
+    {
+     "t": "step",
+     "v": "Interval 3 to 5 seconds."
+    },
+    {
+     "t": "step",
+     "v": "Duration: 10 to 15 minutes for a 10 second clip at 30 fps (about 300 frames)."
+    },
+    {
+     "t": "step",
+     "v": "Altitude: higher shows traffic patterns better and keeps you clear of the vehicles."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Run noise reduction before you stabilize or grade."
+    },
+    {
+     "t": "step",
+     "v": "Deflicker, because streetlights and signals flicker."
+    },
+    {
+     "t": "step",
+     "v": "Pull the highlights down a little to keep bright signs and lights from blowing out."
+    }
+   ]
+  }
+ ]
+}

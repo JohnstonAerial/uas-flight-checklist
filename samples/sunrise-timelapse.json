@@ -1,0 +1,233 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "sunrise-timelapse-generic",
+ "title": "Sunrise Timelapse (any drone)",
+ "intro": "Interval photos from the dark before dawn to steady light after sunrise. The light is rising, so the exposure steps run the other way from a sunset. Run the preflight checklist first.",
+ "tags": [
+  "Timelapse",
+  "Sunrise"
+ ],
+ "settings": [
+  [
+   "Interval",
+   "3 s"
+  ],
+  [
+   "Aperture",
+   "Wide, fixed"
+  ],
+  [
+   "ISO",
+   "100–160 (up to 1600 at the start)"
+  ],
+  [
+   "Shutter",
+   "Fixed, about 1/50"
+  ],
+  [
+   "WB",
+   "Fixed, about 5000K"
+  ],
+  [
+   "Focus",
+   "Manual, far"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules and prep",
+   "items": [
+    {
+     "t": "step",
+     "v": "Starting before civil twilight is night flight. Night flight needs an anti-collision light visible from 3 miles and current night training."
+    },
+    {
+     "t": "step",
+     "v": "Scout the spot in daylight. Know your obstacles and your landing spot."
+    },
+    {
+     "t": "step",
+     "v": "Cold mornings drain batteries. Keep them warm until launch, and expect shorter flight time."
+    },
+    {
+     "t": "step",
+     "v": "Wipe the lens before takeoff. Dew and frost fool the histogram."
+    },
+    {
+     "t": "step",
+     "v": "Check the sunrise time and the sky forecast. Clear to scattered cloud gives the best color."
+    }
+   ]
+  },
+  {
+   "h": "Set once (manual)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Stationary drone, or a slow move."
+    },
+    {
+     "t": "step",
+     "v": "Interval about 3 seconds."
+    },
+    {
+     "t": "step",
+     "v": "Shutter fixed at about 1/50. It works in the dark and, with strong ND, in bright light."
+    },
+    {
+     "t": "step",
+     "v": "Aperture fixed. White balance manual, about 5000K."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW if offered."
+    },
+    {
+     "t": "step",
+     "v": "Focus manual, on a distant lit object or the horizon. Set it before the light is gone."
+    }
+   ]
+  },
+  {
+   "h": "Timeline",
+   "items": [
+    {
+     "t": "step",
+     "v": "Start about 45 minutes before sunrise, in the dark."
+    },
+    {
+     "t": "step",
+     "v": "End 20 to 30 minutes after sunrise, when the sun is clear of the horizon and the light is steady."
+    },
+    {
+     "t": "step",
+     "v": "Total is roughly an hour or more, so check your battery plan and return reserve."
+    }
+   ]
+  },
+  {
+   "h": "Phase 1: pre-dawn (dark)",
+   "items": [
+    {
+     "t": "step",
+     "v": "ND at its lowest, and ISO high (800 to 1600 at the start)."
+    },
+    {
+     "t": "step",
+     "v": "Do not step anything. Let the light build and ISO fall on its own."
+    }
+   ]
+  },
+  {
+   "h": "Phase 2: first light",
+   "items": [
+    {
+     "t": "step",
+     "v": "ISO drops as the sky glows. Keep ND at its lowest until ISO reaches the bottom of your working range, about 160."
+    }
+   ]
+  },
+  {
+   "h": "Phase 3: stepping up (the sunset rule, reversed)",
+   "items": [
+    {
+     "t": "step",
+     "v": "ISO window: lowest ISO up to about 160."
+    },
+    {
+     "t": "step",
+     "v": "When ISO falls to its lowest, raise ND one step. ISO goes back up toward 160."
+    },
+    {
+     "t": "step",
+     "v": "Step in flight, with no landing."
+    },
+    {
+     "t": "step",
+     "v": "If highlights clip, go up a step sooner than the ISO rule says."
+    }
+   ]
+  },
+  {
+   "h": "Sun in frame",
+   "items": [
+    {
+     "t": "step",
+     "v": "The speed of change peaks as the sun clears the horizon, so expect steps every minute or two."
+    },
+    {
+     "t": "step",
+     "v": "Watch the histogram, not just ISO. A sun disc and its glow clip fast."
+    },
+    {
+     "t": "step",
+     "v": "If it still clips at your strongest ND, the sun is too bright for that setup. Reframe so the sun is out of the shot, or stop."
+    }
+   ]
+  },
+  {
+   "h": "Rules",
+   "items": [
+    {
+     "t": "step",
+     "v": "Never change the shutter or aperture to compensate."
+    },
+    {
+     "t": "step",
+     "v": "Note the frame number at each ND step."
+    },
+    {
+     "t": "step",
+     "v": "Check the horizon and the first frames in the first few minutes, so a bad setting does not ruin the whole run."
+    }
+   ]
+  },
+  {
+   "h": "Battery swap (long runs)",
+   "items": [
+    {
+     "t": "step",
+     "v": "This run is an hour or more, so one battery may not cover it. Land before the battery gets low, with enough left to return and land safely."
+    },
+    {
+     "t": "step",
+     "v": "Best time to swap: after the sun is up, when there is light to land and relaunch."
+    },
+    {
+     "t": "step",
+     "v": "Before you land, note the last frame number, ND step and ISO. Take a reference photo from the hover point."
+    },
+    {
+     "t": "step",
+     "v": "After the swap, relaunch to the same altitude, heading, gimbal angle and framing. Set ND to the step the last frame used, then keep stepping up. Change nothing else."
+    },
+    {
+     "t": "step",
+     "v": "With only one battery, shoot the part that matters most: first light through sunrise, when the steps come fastest."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Edit one frame from about halfway through, not the first, and copy its settings to the sequence."
+    },
+    {
+     "t": "step",
+     "v": "Deflicker, and denoise the dark early frames."
+    },
+    {
+     "t": "step",
+     "v": "Trim the dark head. The dark start is usually 10 to 15 percent of the run."
+    },
+    {
+     "t": "step",
+     "v": "If the sun is in your frame, test this once before a client shoot. ISO and ND timing change quickly after the sun appears."
+    }
+   ]
+  }
+ ]
+}

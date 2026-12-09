@@ -1,0 +1,175 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "daytime-clouds-and-sky-generic",
+ "title": "Daytime Clouds and Sky (any drone)",
+ "intro": "Fast cumulus, rolling cloud shadows or a front moving in. Brightness changes in seconds, so the exposure stays fixed. Run the preflight checklist first.",
+ "tags": [
+  "Sky and water",
+  "Timelapse"
+ ],
+ "settings": [
+  [
+   "Aperture",
+   "f/2.8–f/5.6"
+  ],
+  [
+   "ISO",
+   "100"
+  ],
+  [
+   "Shutter",
+   "1/100–1/200"
+  ],
+  [
+   "Interval",
+   "1–3 s"
+  ],
+  [
+   "WB",
+   "Fixed, about 5500K"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Why this one is different",
+   "items": [
+    {
+     "t": "step",
+     "v": "Brightness changes every time a cloud crosses the sun, in seconds. Stepping ND or ISO to chase it does not work."
+    },
+    {
+     "t": "step",
+     "v": "The goal is one fixed exposure that holds the highlights in the bright parts, and lets the shadows go darker."
+    }
+   ]
+  },
+  {
+   "h": "Rules first",
+   "items": [
+    {
+     "t": "step",
+     "v": "Check wind at altitude. Building cumulus and fronts mean gusts and possible storms."
+    },
+    {
+     "t": "step",
+     "v": "No flying near active storms, lightning or rain. Land early."
+    }
+   ]
+  },
+  {
+   "h": "Camera (manual, everything fixed)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Aperture f/2.8 to f/5.6 (smaller gives crisper clouds), ISO at its lowest, white balance manual around 5500K."
+    },
+    {
+     "t": "step",
+     "v": "Shutter 1/100 to 1/200 for crisp clouds. 1/50 gives a slightly softer look."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW if offered, so you can pull detail from the shadows."
+    },
+    {
+     "t": "step",
+     "v": "Focus manual, at infinity or on the horizon."
+    }
+   ]
+  },
+  {
+   "h": "ND: set it and leave it",
+   "items": [
+    {
+     "t": "step",
+     "v": "Meter on the brightest area, such as a sunlit cloud edge or open sky. Check the histogram so the brightest clouds just touch the right edge without clipping."
+    },
+    {
+     "t": "step",
+     "v": "Pick one ND strength for that exposure and do not change it."
+    },
+    {
+     "t": "step",
+     "v": "Do not chase each cloud shadow. The brightness swings are part of the look."
+    },
+    {
+     "t": "step",
+     "v": "If the day changes slowly, such as a morning that brightens, allow one or two ND steps and note the frame numbers."
+    }
+   ]
+  },
+  {
+   "h": "Interval settings",
+   "items": [
+    {
+     "t": "step",
+     "v": "Stationary drone."
+    },
+    {
+     "t": "step",
+     "v": "Interval 1 to 3 seconds for fast cumulus, 3 to 5 for slow cloud."
+    },
+    {
+     "t": "step",
+     "v": "10 to 20 minutes of flying covers a good run. Clouds move faster than you would think, so shorter runs still work."
+    }
+   ]
+  },
+  {
+   "h": "Framing",
+   "items": [
+    {
+     "t": "step",
+     "v": "Include land, water or a building for scale, so the cloud motion reads. Sky alone looks flat."
+    },
+    {
+     "t": "step",
+     "v": "Shoot toward moving cloud or across the cloud path. Clouds crossing the frame look better than clouds coming straight at you."
+    },
+    {
+     "t": "step",
+     "v": "Look for cloud shadows moving across the ground. A hill, field or lake shows them well."
+    },
+    {
+     "t": "step",
+     "v": "Midday works, but early or late sun adds texture to the clouds."
+    }
+   ]
+  },
+  {
+   "h": "Wind",
+   "items": [
+    {
+     "t": "step",
+     "v": "Gusty conditions make clouds, but they also wobble the drone. Hold a stable hover with some margin and check for drift every few minutes."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Edit one middle frame, then adjust highlights and shadows mildly."
+    },
+    {
+     "t": "step",
+     "v": "Deflicker is optional. Over-correcting removes the cloud shadow motion that makes the shot work. Try a light setting, or skip it."
+    },
+    {
+     "t": "step",
+     "v": "Add contrast and clarity for cloud texture, and a slight color boost to the sky."
+    },
+    {
+     "t": "step",
+     "v": "Compare the clip with deflicker on and off. For clouds, off is often better."
+    }
+   ]
+  }
+ ]
+}

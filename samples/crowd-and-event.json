@@ -1,0 +1,179 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "crowd-and-event-generic",
+ "title": "Crowd and Event Timelapse (any drone)",
+ "intro": "Festival, parade, park or event. Keeping the drone off the crowd is the main constraint. Run the preflight checklist first.",
+ "tags": [
+  "Places",
+  "Timelapse"
+ ],
+ "settings": [
+  [
+   "Aperture",
+   "f/2.8–f/4"
+  ],
+  [
+   "ISO",
+   "100"
+  ],
+  [
+   "Shutter",
+   "1/100 (crisp)"
+  ],
+  [
+   "Interval",
+   "1–2 s"
+  ],
+  [
+   "Focus",
+   "Manual, crowd center"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules first (the main constraint)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Flying over people who are not part of your operation is not allowed unless your drone and operation meet the FAA's specific requirements. If you are not sure you do, keep the drone and its flight path beside the crowd, never over it. Hold a standoff so a failure could not land on anyone."
+    },
+    {
+     "t": "step",
+     "v": "Stadiums and large events often have a TFR, so check for one."
+    },
+    {
+     "t": "step",
+     "v": "Get permission from the event organizer and the park or city. Many events and parks have their own drone rules or permits."
+    },
+    {
+     "t": "step",
+     "v": "Launch and land away from the crowd, and use a visual observer if you can."
+    },
+    {
+     "t": "step",
+     "v": "If it is paid work, check your insurance and contract. This is not legal advice, so confirm with the organizer or FAA guidance."
+    }
+   ]
+  },
+  {
+   "h": "Camera (manual)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Aperture f/2.8 to f/4, ISO low in daytime, white balance manual, RAW if offered."
+    },
+    {
+     "t": "step",
+     "v": "Focus manual, on the center of the crowd area."
+    }
+   ]
+  },
+  {
+   "h": "Two looks",
+   "items": [
+    {
+     "t": "step",
+     "v": "Crisp crowd, people as tiny moving dots: shutter 1/100 or faster, with ND to match."
+    },
+    {
+     "t": "step",
+     "v": "Ghost flow, soft blurred streams of people: shutter 1/4 to 1/2 second with strong ND. The interval has to be longer than the shutter (2 to 3 seconds). Moving people turn into trails while buildings and the set stay sharp. Test one frame first."
+    }
+   ]
+  },
+  {
+   "h": "Interval settings",
+   "items": [
+    {
+     "t": "step",
+     "v": "Static crowd or festival floor: stationary, interval 1 to 2 seconds, 5 to 10 minutes for a 10 second clip."
+    },
+    {
+     "t": "step",
+     "v": "Parade: stationary, since the parade moves through the frame, interval 1 to 2 seconds. For a long parade, record video and speed it up with frame blending."
+    },
+    {
+     "t": "step",
+     "v": "A park through the day: interval 3 to 5 seconds, and step your ND as the light changes."
+    },
+    {
+     "t": "step",
+     "v": "Evening event: switch to night settings as the light fades."
+    }
+   ]
+  },
+  {
+   "h": "Framing",
+   "items": [
+    {
+     "t": "step",
+     "v": "High and angled shows crowd patterns and flow. Straight down is dramatic, but it is usually over people, so only do it where it is allowed."
+    },
+    {
+     "t": "step",
+     "v": "Frame in a landmark, stage, entrance or road to give the movement a reason."
+    },
+    {
+     "t": "step",
+     "v": "Mark where the crowd arrives and thins. The build-up and the clearing are often the best part."
+    }
+   ]
+  },
+  {
+   "h": "Privacy",
+   "items": [
+    {
+     "t": "step",
+     "v": "Stay wide. Do not zoom in on identifiable people. Crowds from altitude are generally fine for public events, but check any client or organizer rules before you publish."
+    }
+   ]
+  },
+  {
+   "h": "Battery swap (long runs)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Plan the swap before you launch. A park-through-the-day or long event run is longer than one battery. Land before the battery gets low, with enough left to return and land safely."
+    },
+    {
+     "t": "step",
+     "v": "Launch, land and swap away from the crowd, and hold your standoff on the relaunch too."
+    },
+    {
+     "t": "step",
+     "v": "Before you land, note the last frame number and your settings. Take a reference photo from the hover point."
+    },
+    {
+     "t": "step",
+     "v": "After the swap, relaunch to the same altitude, heading, gimbal angle and framing. Flip between the reference photo and the live view to match it."
+    },
+    {
+     "t": "step",
+     "v": "With only one battery, shoot the part that matters most: when the crowd builds and when it clears."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Deflicker, and stabilize if wind shook the frame."
+    },
+    {
+     "t": "step",
+     "v": "A slight speed ramp can emphasize the busiest stretch."
+    },
+    {
+     "t": "step",
+     "v": "Align the frames after the swap and match exposure at the swap frame."
+    }
+   ]
+  }
+ ]
+}

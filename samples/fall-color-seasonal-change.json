@@ -1,0 +1,176 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "fall-color-seasonal-change-generic",
+ "title": "Fall Color and Seasonal Change (any drone)",
+ "intro": "Repeat visits over weeks or months to show the change. The shot has to match every time, so you record the settings and position on the first visit. Run the preflight checklist first.",
+ "tags": [
+  "Repeat visits",
+  "Places"
+ ],
+ "settings": [
+  [
+   "Aperture",
+   "f/4"
+  ],
+  [
+   "ISO",
+   "100"
+  ],
+  [
+   "Shutter",
+   "1/100"
+  ],
+  [
+   "WB",
+   "Fixed, about 5500K"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Idea",
+   "items": [
+    {
+     "t": "step",
+     "v": "This is a progress card with a nature subject. One frame per visit, same position and settings each time, built into a short video."
+    }
+   ]
+  },
+  {
+   "h": "Rules",
+   "items": [
+    {
+     "t": "step",
+     "v": "Get permission for the land (private owner, park or preserve rules). Many parks and preserves limit drone use."
+    },
+    {
+     "t": "step",
+     "v": "Keep clear of people and vehicles. Pick a launch spot you can reach each time."
+    }
+   ]
+  },
+  {
+   "h": "Build the shot once (visit 1)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Record this for every visit: launch point (pin and photo), altitude, heading, gimbal angle and lens."
+    },
+    {
+     "t": "step",
+     "v": "Also record the settings (aperture, shutter, ISO, white balance, format), a reference photo from the hover point, and the time of day and light."
+    },
+    {
+     "t": "step",
+     "v": "If your app can save a waypoint, use it. Otherwise use the notes and the reference photo."
+    }
+   ]
+  },
+  {
+   "h": "Camera (manual)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Aperture f/4, ISO low, shutter fixed (1/100 or faster), white balance fixed (not auto, which would shift the color between visits), RAW if offered."
+    },
+    {
+     "t": "step",
+     "v": "Use ND to hold the shutter as the light varies."
+    },
+    {
+     "t": "step",
+     "v": "Take a burst of 5 to 10 stills each visit, plus a 10 to 15 second clip."
+    }
+   ]
+  },
+  {
+   "h": "When to shoot",
+   "items": [
+    {
+     "t": "step",
+     "v": "Same time of day each visit, within about an hour. Low sun, in the morning or late afternoon, brings out color and texture."
+    },
+    {
+     "t": "step",
+     "v": "Same light if you can. Sun against overcast changes the look of the color and breaks the sequence."
+    },
+    {
+     "t": "step",
+     "v": "Plan around the weather. Wet leaves and wind change the color and the drift."
+    },
+    {
+     "t": "step",
+     "v": "Avoid shooting just after a windstorm that strips the leaves."
+    }
+   ]
+  },
+  {
+   "h": "Schedule (adjust for your area)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Start before the color begins, and look up when your area's color usually starts."
+    },
+    {
+     "t": "step",
+     "v": "Visit every 3 to 7 days. Changes come in fast bursts, so use shorter gaps near the peak."
+    },
+    {
+     "t": "step",
+     "v": "Plan 8 to 12 visits through leaf drop, and add a final bare-tree frame."
+    },
+    {
+     "t": "step",
+     "v": "For a full year, shoot once a month at the same time and view."
+    }
+   ]
+  },
+  {
+   "h": "Building the video",
+   "items": [
+    {
+     "t": "step",
+     "v": "One frame per visit is short. 10 visits at 4 fps is 2.5 seconds, so use 2 to 4 fps, or hold each frame."
+    },
+    {
+     "t": "step",
+     "v": "Add a date label to each frame, so viewers read the progression."
+    },
+    {
+     "t": "step",
+     "v": "Optionally blend in a short single-day timelapse of the peak color."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Align every frame to a fixed landmark such as a tower, rock or ridge."
+    },
+    {
+     "t": "step",
+     "v": "Do not auto-match color. The color change is the point. Match exposure only, not white balance or saturation."
+    },
+    {
+     "t": "step",
+     "v": "Copy the same settings across the sequence for a consistent look, and adjust only where exposure is off."
+    }
+   ]
+  },
+  {
+   "h": "Backup",
+   "items": [
+    {
+     "t": "step",
+     "v": "Back up each visit the same day. You cannot re-shoot a past week."
+    }
+   ]
+  }
+ ]
+}

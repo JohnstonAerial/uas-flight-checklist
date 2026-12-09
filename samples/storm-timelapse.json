@@ -1,0 +1,137 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "storm-timelapse-generic",
+ "title": "Storm Timelapse (any drone)",
+ "intro": "Building storms, shelf clouds and clearing skies, shot from the safe side of the edge. Safety comes first, and the exposure plan is built for dark, fast light. Run the preflight checklist first.",
+ "tags": [
+  "Sky and water",
+  "Timelapse"
+ ],
+ "settings": [
+  [
+   "Aperture",
+   "Fixed"
+  ],
+  [
+   "ISO",
+   "100–400"
+  ],
+  [
+   "Shutter",
+   "1/50–1/100"
+  ],
+  [
+   "Interval",
+   "1–3 s"
+  ],
+  [
+   "Focus",
+   "Manual, far"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Safety first",
+   "items": [
+    {
+     "t": "step",
+     "v": "No flying with lightning nearby, in rain, or in strong or gusty wind. Shoot before the storm arrives or after it passes. A clearing storm is a great subject."
+    },
+    {
+     "t": "step",
+     "v": "Keep the weather minimums: 3 statute miles of visibility, 500 ft below and 2,000 ft horizontally from clouds."
+    },
+    {
+     "t": "step",
+     "v": "Check wind at your altitude, not just on the ground. Gusts ahead of a storm can exceed what your drone can hold."
+    },
+    {
+     "t": "step",
+     "v": "Land early. A storm front can move faster than it looks."
+    }
+   ]
+  },
+  {
+   "h": "ND: usually off or low",
+   "items": [
+    {
+     "t": "step",
+     "v": "Dark storm light often needs no ND. Start with no filter or a weak one."
+    },
+    {
+     "t": "step",
+     "v": "Add ND only when the sun breaks through or the sky turns bright. Treat ND as a response to sun gaps, not a fixed setting."
+    },
+    {
+     "t": "step",
+     "v": "Let ISO move inside a wider window than usual, since the light is dark: lowest ISO up to about 400."
+    },
+    {
+     "t": "step",
+     "v": "If ISO sits above your ceiling with no ND on, accept it or stop. Do not open the shutter past your limit."
+    }
+   ]
+  },
+  {
+   "h": "Camera",
+   "items": [
+    {
+     "t": "step",
+     "v": "Manual mode. Shutter fixed: 1/50 to 1/100 for crisp, 1/30 for smoother cloud blur. Aperture fixed. White balance manual."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW stills at an interval, or record video if you plan to turn it into a timelapse afterward."
+    }
+   ]
+  },
+  {
+   "h": "Two ways to shoot",
+   "items": [
+    {
+     "t": "step",
+     "v": "Interval photos from a stationary drone: interval 1 to 3 seconds, because storm clouds move fast."
+    },
+    {
+     "t": "step",
+     "v": "Or record video and speed it up afterward with frame blending. This works well for fast clouds and storm structure. Stabilize first if wind shook the footage."
+    }
+   ]
+  },
+  {
+   "h": "Lens and rain",
+   "items": [
+    {
+     "t": "step",
+     "v": "Wipe the lens before takeoff. One drop ruins the whole sequence."
+    },
+    {
+     "t": "step",
+     "v": "Skip soft-focus or mist filters. They soften the dark detail."
+    },
+    {
+     "t": "step",
+     "v": "A polarizer can add contrast to cloud texture, but it costs 1 to 2 stops, which matters in dark light."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Deflicker is important here, since the brightness will jump around."
+    },
+    {
+     "t": "step",
+     "v": "Consider keeping some of the flicker if lightning flashes are part of the shot. Check each one."
+    }
+   ]
+  }
+ ]
+}

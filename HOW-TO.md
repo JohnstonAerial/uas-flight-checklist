@@ -182,7 +182,7 @@ A **shot card** is a short checklist for one kind of shot, like a sunset timelap
 
 **Open them.** Tap **Checklist**, then **Shot Cards**, the last button in the row under the three main buttons.
 
-**Add a sample.** Tap **Samples**, tick the cards you want and tap **Add**. The five samples work with any drone: Sunset Timelapse, Cinematic Video Basics, Follow and Tracking, Aerial Panoramas and Fireworks. Cards you already have are greyed out. With no signal only the built-in Sunset Timelapse sample is listed.
+**Add a sample.** Tap **Samples**, tick the cards you want and tap **Add**. The 22 samples work with any drone. They cover sunrise and sunset timelapses, moving hyperlapse, night and day moon, fog, storms, clouds, water, city lights and traffic, night long exposure, crowds and events, farm and field, progress and seasonal repeat visits, cinematic video, follow and tracking, panoramas and fireworks, plus a Timelapse and Exposure Quick Reference (a reference card with no check boxes). Cards you already have are greyed out. With no signal only the built-in Sunset Timelapse sample is listed.
 
 **Make your own.** Tap **New card**.
 

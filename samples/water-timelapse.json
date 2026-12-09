@@ -1,0 +1,188 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "water-timelapse-generic",
+ "title": "Water Timelapse (river, lake, coast, tides)",
+ "intro": "Daytime water shots, where ND filters slow the shutter to smooth the surface. Run the preflight checklist first.",
+ "tags": [
+  "Sky and water",
+  "Timelapse"
+ ],
+ "settings": [
+  [
+   "Aperture",
+   "f/4–f/8"
+  ],
+  [
+   "ISO",
+   "100"
+  ],
+  [
+   "Shutter",
+   "1/4–1/2 s (smooth)"
+  ],
+  [
+   "Interval",
+   "3–5 s"
+  ],
+  [
+   "Focus",
+   "Manual, shoreline"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules first",
+   "items": [
+    {
+     "t": "step",
+     "v": "Wind is worse over open water and the coast."
+    },
+    {
+     "t": "step",
+     "v": "Keep a landing option and a return path. Over water a failure means a lost drone, so fly over land where you can, or close to shore."
+    },
+    {
+     "t": "step",
+     "v": "No flying over swimmers, boats or fishermen. Stay clear of people and moving vessels."
+    },
+    {
+     "t": "step",
+     "v": "If you are at the coast, check tide times and water access."
+    }
+   ]
+  },
+  {
+   "h": "Two looks",
+   "items": [
+    {
+     "t": "step",
+     "v": "Smooth water (silky): a long shutter, 1/4 to 1 second, so ripples and waves blur into glass."
+    },
+    {
+     "t": "step",
+     "v": "Textured water (crisp): a fast shutter, 1/100 or faster, where you see wave detail and sparkle. This one needs little or no ND."
+    }
+   ]
+  },
+  {
+   "h": "Camera for smooth water (manual)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Aperture f/4 to f/8. A smaller opening lets you use a longer shutter without more ND."
+    },
+    {
+     "t": "step",
+     "v": "ISO at its lowest, white balance manual, RAW if offered."
+    },
+    {
+     "t": "step",
+     "v": "Shutter 1/4 to 1/2 second. The interval must be longer than the shutter, so use 3 to 5 seconds."
+    },
+    {
+     "t": "step",
+     "v": "Focus manually, on the shoreline or a distant object."
+    }
+   ]
+  },
+  {
+   "h": "ND for a long shutter",
+   "items": [
+    {
+     "t": "step",
+     "v": "You need strong ND. In full sun a 1/2 second shutter takes far more ND than most built-in or variable ND gives, so you may need a physical ND filter on top."
+    },
+    {
+     "t": "step",
+     "v": "Meter on the brightest part, such as sun glints or white water. Add ND until the highlights stay under the right edge."
+    },
+    {
+     "t": "step",
+     "v": "A polarizer can cut glare on the water, but it costs a stop or two."
+    }
+   ]
+  },
+  {
+   "h": "The drone must be still",
+   "items": [
+    {
+     "t": "step",
+     "v": "A long shutter shows every wobble. Wait for a calm day and a stable hover, or use a shorter shutter (1/8 to 1/4) as a compromise."
+    },
+    {
+     "t": "step",
+     "v": "Check a test frame first. If the shoreline looks blurred, it is drone motion, and the water setting is not to blame."
+    }
+   ]
+  },
+  {
+   "h": "Interval settings",
+   "items": [
+    {
+     "t": "step",
+     "v": "Stationary drone."
+    },
+    {
+     "t": "step",
+     "v": "Interval 3 to 5 seconds. Tides need much longer."
+    },
+    {
+     "t": "step",
+     "v": "Waves and a river: 10 to 15 minutes is enough."
+    },
+    {
+     "t": "step",
+     "v": "Tide in or out: 1 to 2 hours is not practical on one battery. Plan a battery swap with the same framing, or choose a fast tide window and keep the shot to 30 to 45 minutes. Note the frame number at the swap."
+    }
+   ]
+  },
+  {
+   "h": "Framing",
+   "items": [
+    {
+     "t": "step",
+     "v": "Include a fixed reference such as rocks, a pier, a shoreline or a bridge, so the water motion has something to contrast with."
+    },
+    {
+     "t": "step",
+     "v": "A high angle shows wave patterns and tidal flats. A lower angle shows reflections."
+    },
+    {
+     "t": "step",
+     "v": "Golden hour gives good light. At that point step your ND for the fading light and lower the shutter as needed."
+    }
+   ]
+  },
+  {
+   "h": "Glare and reflections",
+   "items": [
+    {
+     "t": "step",
+     "v": "Midday sun on water clips the highlights. A polarizer helps, and so does a lower angle away from the sun."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Edit one middle frame and copy its settings to the sequence. Deflicker, and stabilize if the shoreline wobbles."
+    },
+    {
+     "t": "step",
+     "v": "Pull highlights down a little for sun glints, and add a touch of clarity to the shoreline."
+    },
+    {
+     "t": "step",
+     "v": "Test a single frame at 1/2 s before you start the run. If the water is not as smooth as you want, change one thing: the shutter or the ND."
+    }
+   ]
+  }
+ ]
+}

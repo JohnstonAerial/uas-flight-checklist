@@ -1,0 +1,202 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "moving-hyperlapse-generic",
+ "title": "Moving Hyperlapse (any drone)",
+ "intro": "The drone travels while it takes interval photos, so smooth movement is the whole job. Works with a drone's built-in hyperlapse modes or with your own flight and interval photos. Run the preflight checklist first.",
+ "tags": [
+  "Hyperlapse",
+  "Timelapse"
+ ],
+ "settings": [
+  [
+   "Interval",
+   "2–5 s"
+  ],
+  [
+   "Shutter",
+   "1/50–1/100"
+  ],
+  [
+   "ISO",
+   "100–160"
+  ],
+  [
+   "Focus",
+   "Manual, far"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules and path",
+   "items": [
+    {
+     "t": "step",
+     "v": "Pick an obstacle-free path. Fly the route once as a normal flight first, and watch for wires, trees and poles."
+    },
+    {
+     "t": "step",
+     "v": "Keep clear of people and moving vehicles, and leave margin for wind drift."
+    },
+    {
+     "t": "step",
+     "v": "Check your battery against the run length, with a return reserve. A hyperlapse is a long, slow flight."
+    },
+    {
+     "t": "step",
+     "v": "Avoid gusty days. A moving hyperlapse magnifies every bit of drift."
+    }
+   ]
+  },
+  {
+   "h": "Choose the mode",
+   "items": [
+    {
+     "t": "step",
+     "v": "Straight or gently curved path: the simplest and most flexible. Lock the gimbal and let the drone move."
+    },
+    {
+     "t": "step",
+     "v": "Waypoints: set points and the drone repeats the path. Good for repeating a move, or a push-in you want to match later."
+    },
+    {
+     "t": "step",
+     "v": "Circle: orbit a subject. Pick a distant subject and a large radius, and choose clockwise or counterclockwise."
+    },
+    {
+     "t": "step",
+     "v": "Fixed heading: fly along a line while the camera looks where you point. Good along a skyline, road or shoreline."
+    },
+    {
+     "t": "step",
+     "v": "Your drone may offer only some of these, and some drones limit which lenses work in hyperlapse. Check yours before the shoot."
+    }
+   ]
+  },
+  {
+   "h": "Camera",
+   "items": [
+    {
+     "t": "step",
+     "v": "Everything manual and fixed: aperture, shutter, white balance and focus. Auto settings change from frame to frame and show up as flicker."
+    },
+    {
+     "t": "step",
+     "v": "ISO as low as the light allows. In changing light, let ISO move inside a range you set."
+    },
+    {
+     "t": "step",
+     "v": "Shutter 1/50 to 1/100 keeps a little motion blur, which looks smoother when played back."
+    },
+    {
+     "t": "step",
+     "v": "Focus manually on a distant subject. Do not leave it on autofocus."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW if your drone offers it, so you can fix exposure across the whole sequence."
+    },
+    {
+     "t": "step",
+     "v": "If you use an ND filter, put it on before the first frame. Changing it mid-run makes a brightness jump."
+    }
+   ]
+  },
+  {
+   "h": "The movement math",
+   "items": [
+    {
+     "t": "step",
+     "v": "Distance per frame = speed × interval. At 1 m/s and a 3 s interval, you move 3 m between frames."
+    },
+    {
+     "t": "step",
+     "v": "Keep each frame's movement small compared with the distance to the subject. Fly slow and keep subjects far. Close subjects jump between frames."
+    },
+    {
+     "t": "step",
+     "v": "Frames = clip length × frame rate. A 10 second clip at 30 fps is 300 frames. At a 3 s interval, that is 15 minutes of flying."
+    },
+    {
+     "t": "step",
+     "v": "A longer interval makes bigger jumps at the same speed. Use about 2 s for fast scenes and 3 to 5 s for slow ones."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "Fast 2 s",
+      "Medium 3 s",
+      "Slow 5 s"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Speed and path",
+   "items": [
+    {
+     "t": "step",
+     "v": "Slow and steady. A smooth line beats a fast, wobbly one."
+    },
+    {
+     "t": "step",
+     "v": "Stay at the low end of the speed range for close subjects."
+    },
+    {
+     "t": "step",
+     "v": "Put something in the foreground, such as a road, a river or a building edge, to show the motion. Keep it far enough away not to jerk."
+    },
+    {
+     "t": "step",
+     "v": "End the move with a held position or a clean stop, so you can trim the ends."
+    }
+   ]
+  },
+  {
+   "h": "Framing",
+   "items": [
+    {
+     "t": "step",
+     "v": "Pick a subject that holds the frame while you move: a landmark, a skyline or a bridge. The subject is what the viewer follows."
+    },
+    {
+     "t": "step",
+     "v": "Level horizon, and a locked gimbal unless the mode controls it."
+    },
+    {
+     "t": "step",
+     "v": "Frame with room to spare. You will crop a little when you stabilize."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Check a few frames at full size for sharpness and exposure before you pack up."
+    },
+    {
+     "t": "step",
+     "v": "Edit one middle frame, then copy those settings to the whole sequence. Turn on deflicker if your software has it."
+    },
+    {
+     "t": "step",
+     "v": "Build the clip from the frames, then stabilize it before you crop to a vertical or square shape. Cropping first magnifies the drift."
+    },
+    {
+     "t": "step",
+     "v": "Trim the first and last frames, where the drone speeds up and slows down."
+    },
+    {
+     "t": "step",
+     "v": "Do a short practice run on a path you know before a real shoot, and see how much drift you get at your usual speed and interval."
+    }
+   ]
+  }
+ ]
+}

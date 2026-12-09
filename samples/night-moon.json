@@ -1,0 +1,190 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "night-moon-generic",
+ "title": "Night Moon (any drone)",
+ "intro": "The moon on its own or over a landscape, with any drone that has a zoom lens. A wide lens makes the moon a tiny dot. Run the preflight checklist first.",
+ "tags": [
+  "Night",
+  "Sky and water"
+ ],
+ "settings": [
+  [
+   "ISO",
+   "100"
+  ],
+  [
+   "Shutter",
+   "1/60–1/1000"
+  ],
+  [
+   "Lens",
+   "Longest zoom"
+  ],
+  [
+   "Focus",
+   "Locked"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Plan it",
+   "items": [
+    {
+     "t": "step",
+     "v": "Pick the phase. Full moon is bright and flat. A quarter or crescent shows crater detail along the shadow line."
+    },
+    {
+     "t": "step",
+     "v": "Use a moon app for moonrise time and where it comes up on the horizon. Plan where you will stand and where the moon will be."
+    },
+    {
+     "t": "step",
+     "v": "Best moonrise for a landscape shot: a full moon rising near sunset. The sky and the ground are close in brightness, so one frame can work."
+    },
+    {
+     "t": "step",
+     "v": "Check the cloud and haze forecast. Thin haze dulls the moon, and cloud hides it."
+    },
+    {
+     "t": "step",
+     "v": "Scout the spot in daylight. Note the foreground, poles, wires and trees you will fly near in the dark."
+    },
+    {
+     "t": "step",
+     "v": "Night flight needs an anti-collision light visible from 3 miles and current night training."
+    }
+   ]
+  },
+  {
+   "h": "Camera settings",
+   "items": [
+    {
+     "t": "step",
+     "v": "Use the longest zoom your drone has. At wide angle the moon is only a few pixels."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW if your drone offers it."
+    },
+    {
+     "t": "step",
+     "v": "ISO as low as it goes."
+    },
+    {
+     "t": "step",
+     "v": "Expose for the moon, not the dark sky. The moon is a bright object, so the shutter is fast. Starting points are below, for a wide aperture of about f/2.8 to f/4."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "Full 1/1000",
+      "Half 1/250",
+      "Thin 1/60"
+     ]
+    },
+    {
+     "t": "step",
+     "v": "Take a test frame and zoom in. You should see craters, not a white blob. If it is blown out, use a faster shutter."
+    },
+    {
+     "t": "step",
+     "v": "White balance on a fixed value, not Auto."
+    }
+   ]
+  },
+  {
+   "h": "Focus and framing",
+   "items": [
+    {
+     "t": "step",
+     "v": "Focus on the moon and lock it. If your drone has manual focus, set it to infinity, then fine-tune while zoomed in on the moon's edge."
+    },
+    {
+     "t": "step",
+     "v": "If the drone only has tap to focus, tap the moon, then check that it stays sharp."
+    },
+    {
+     "t": "step",
+     "v": "Hover as still as you can. At long zoom every wobble is magnified, so keep the shutter at 1/250 or faster."
+    },
+    {
+     "t": "step",
+     "v": "Frame the moon off center with room around it."
+    },
+    {
+     "t": "step",
+     "v": "Wipe the lens before takeoff. Dew or a smudge makes glare and ghosts around the moon."
+    }
+   ]
+  },
+  {
+   "h": "Moon over a landscape",
+   "items": [
+    {
+     "t": "step",
+     "v": "Easiest: shoot at blue hour, just after sunset, when the sky and ground are close in brightness."
+    },
+    {
+     "t": "step",
+     "v": "In full dark, one frame cannot hold both the bright moon and the dark ground. Take two: a fast one for the moon and a slower one for the ground. Hover still for both."
+    },
+    {
+     "t": "step",
+     "v": "Or shoot the moon at long zoom and the landscape separately, then combine them in post. If you composite, say so when you sell or post it."
+    }
+   ]
+  },
+  {
+   "h": "Moon timelapse (optional)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Use your drone's interval photo mode (often called Timed Shot or Interval) at long zoom, with fixed settings. 2 to 5 seconds is a good start."
+    },
+    {
+     "t": "step",
+     "v": "Some drones remove the longest zoom in their video hyperlapse modes. Check that your longest zoom still works in the mode you pick."
+    },
+    {
+     "t": "step",
+     "v": "The moon moves about its own width every two minutes. Start with it near the edge it is moving away from so it crosses the frame."
+    },
+    {
+     "t": "step",
+     "v": "Check the frame every few minutes and nudge the gimbal if the moon is about to leave."
+    }
+   ]
+  },
+  {
+   "h": "Safe flying",
+   "items": [
+    {
+     "t": "step",
+     "v": "Do not rely on the screen alone. Obstacle sensors are weaker in the dark, and long zoom hides what is around you."
+    },
+    {
+     "t": "step",
+     "v": "Do not chase the moon. Pick your spot and hold position."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Shoot a burst of 20 to 50 frames of the moon, then stack them in post. Stacking cuts noise and sharpens detail."
+    },
+    {
+     "t": "step",
+     "v": "Edit: pull highlights down, lift contrast on the craters, and keep the sky dark."
+    },
+    {
+     "t": "step",
+     "v": "Check for sharpness at full size before you delete anything."
+    }
+   ]
+  }
+ ]
+}

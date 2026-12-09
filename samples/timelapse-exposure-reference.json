@@ -1,0 +1,204 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "timelapse-exposure-reference",
+ "ref": true,
+ "title": "Timelapse and Exposure Quick Reference (any drone)",
+ "intro": "Numbers to look up in the field, not a checklist. Tap a section to open it, or tap Expand all. Starting points only, so check the histogram on a test frame.",
+ "tags": [
+  "Reference",
+  "Timelapse"
+ ],
+ "settings": [
+  [
+   "Clip",
+   "10 s at 30 fps = 300 frames"
+  ],
+  [
+   "Stops",
+   "Each ND step halves the light"
+  ],
+  [
+   "Moon",
+   "About 15° an hour"
+  ],
+  [
+   "Rule",
+   "Change one thing at a time"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Interval and clip length",
+   "items": [
+    {
+     "t": "note",
+     "v": "Frames you need = clip length in seconds × frames per second. A 10 second clip is 240 frames at 24 fps, 300 at 30 fps and 600 at 60 fps."
+    },
+    {
+     "t": "note",
+     "v": "Shooting time = frames × interval. For a 300 frame clip:"
+    },
+    {
+     "t": "chips",
+     "v": [
+      "2 s = 10 min",
+      "3 s = 15 min",
+      "5 s = 25 min",
+      "10 s=50 min"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "The interval has to be longer than your shutter time, and longer than your camera needs to save a photo. If frames are missing, lengthen the interval."
+    },
+    {
+     "t": "note",
+     "v": "Longer intervals make bigger jumps between frames. Use 1 to 3 seconds for fast clouds, traffic and crowds, and 3 to 5 for slow cloud, fog and light changes."
+    }
+   ]
+  },
+  {
+   "h": "Movement per frame (moving hyperlapse)",
+   "items": [
+    {
+     "t": "note",
+     "v": "Distance between frames = drone speed × interval. At 1 m/s (about 2.2 mph) that is 2 m per frame at a 2 s interval, 3 m at 3 s, and 5 m at 5 s."
+    },
+    {
+     "t": "note",
+     "v": "Keep each frame's movement small compared with the distance to your subject. Fly slow and keep subjects far. Close subjects jump between frames."
+    },
+    {
+     "t": "note",
+     "v": "Flying time for a hyperlapse is the same as the shooting time above, so check your battery before you start."
+    }
+   ]
+  },
+  {
+   "h": "Shutter speed",
+   "items": [
+    {
+     "t": "note",
+     "v": "For video, a shutter of about 1 divided by twice your frame rate looks natural: 1/48 at 24 fps, 1/60 at 30 fps, 1/120 at 60 fps. That is the 180 degree rule."
+    },
+    {
+     "t": "note",
+     "v": "For interval photos, 1/50 to 1/100 keeps a little motion blur, which plays back smoothly. Use 1/100 or faster for crisp clouds, the moon and crowds."
+    },
+    {
+     "t": "note",
+     "v": "Slow shutters (1/4 to 1 second) smooth water and blur moving people. They need strong ND in daylight, and the drone has to be perfectly still."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "Natural 1/60",
+      "Crisp 1/100+",
+      "Silky 1/4 s"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "ND and shutter in daylight",
+   "items": [
+    {
+     "t": "note",
+     "v": "Each stop of ND halves the light. ND2 is 1 stop, ND4 is 2, ND8 is 3, ND16 is 4, ND32 is 5, ND64 is 6, ND128 is 7, ND256 is 8, ND512 is 9 and ND1000 is about 10."
+    },
+    {
+     "t": "note",
+     "v": "Bright sun at ISO 100 and f/16 needs about 1/100. Each wider aperture step lets in twice the light, so you need one more stop of ND to keep the same shutter."
+    },
+    {
+     "t": "note",
+     "v": "To hold about 1/100 in bright sun at ISO 100: f/8 needs about 2 stops (ND4), f/4 about 4 stops (ND16), and f/2.8 about 5 stops (ND32)."
+    },
+    {
+     "t": "note",
+     "v": "Slower shutters need more ND. Going from 1/100 to 1/50 is one stop less, and from 1/100 to 1/4 is about 4.6 stops more."
+    },
+    {
+     "t": "note",
+     "v": "Your drone may use a built-in or variable ND. The numbers above still apply, but check what your app calls each step."
+    }
+   ]
+  },
+  {
+   "h": "When the light changes fastest",
+   "items": [
+    {
+     "t": "note",
+     "v": "Sunset and sunrise: the light changes fastest in the last stretch before sunset and the first stretch after sunrise. Expect to step your ND or ISO every minute or two as the sun clears or meets the horizon."
+    },
+    {
+     "t": "note",
+     "v": "Golden hour is slower, but it still needs a step every several minutes."
+    },
+    {
+     "t": "note",
+     "v": "Fixed settings: aperture, shutter, white balance and focus stay put. Only ND and ISO change. Note the frame number each time you change one."
+    },
+    {
+     "t": "note",
+     "v": "Clouds change the light in seconds, so for cloud timelapses set ND once and leave it."
+    },
+    {
+     "t": "note",
+     "v": "If ISO is already at its limit and ND cannot go lower, accept the noise or stop. Do not change the shutter or aperture to catch up."
+    }
+   ]
+  },
+  {
+   "h": "Moon and sun movement",
+   "items": [
+    {
+     "t": "note",
+     "v": "The sun and moon move across the sky about 15 degrees an hour, or about a quarter of a degree a minute."
+    },
+    {
+     "t": "note",
+     "v": "The moon is about half a degree wide, so it moves its own width about every 2 minutes. At long zoom it can leave the frame in under an hour."
+    },
+    {
+     "t": "note",
+     "v": "Frame the moon off to one side with room to drift, or plan for 30 to 45 minutes and nudge the gimbal."
+    },
+    {
+     "t": "note",
+     "v": "A quarter moon sits about 90 degrees from the sun, which is where a polarizer darkens the sky most."
+    }
+   ]
+  },
+  {
+   "h": "Night and weather limits (US Part 107)",
+   "items": [
+    {
+     "t": "note",
+     "v": "These are US numbers, and they change, so check the current FAA rules and your local rules. This is not legal advice."
+    },
+    {
+     "t": "note",
+     "v": "Visibility: at least 3 statute miles. Stay at least 500 ft below and 2,000 ft horizontally from clouds."
+    },
+    {
+     "t": "note",
+     "v": "Altitude: up to 400 ft above ground level, or within 400 ft of a structure."
+    },
+    {
+     "t": "note",
+     "v": "Night and twilight: you need an anti-collision light visible from 3 statute miles, plus current night training. Starting before civil twilight, about 30 minutes before sunrise, counts as night."
+    },
+    {
+     "t": "note",
+     "v": "Keep the drone in sight, and do not fly over people or moving vehicles unless your drone and operation meet the FAA's requirements."
+    },
+    {
+     "t": "note",
+     "v": "Obstacle sensing is much weaker in the dark. Scout in daylight and set your return height above the tallest thing nearby."
+    }
+   ]
+  }
+ ]
+}

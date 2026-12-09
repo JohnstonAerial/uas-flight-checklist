@@ -1,0 +1,181 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "night-long-exposure-generic",
+ "title": "Night Long Exposure (city lights, roads, skyline)",
+ "intro": "Single long-exposure stills of lights and traffic. No ND is needed at night. The shutter does the work, and the drone has to hold still for it. Run the preflight checklist first.",
+ "tags": [
+  "Night",
+  "Places"
+ ],
+ "settings": [
+  [
+   "Aperture",
+   "f/5"
+  ],
+  [
+   "ISO",
+   "100–450"
+  ],
+  [
+   "Shutter",
+   "5 s"
+  ],
+  [
+   "WB",
+   "4000–5000K"
+  ],
+  [
+   "Focus",
+   "Manual, far light"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules first",
+   "items": [
+    {
+     "t": "step",
+     "v": "Night flight needs an anti-collision light visible from 3 miles and current night training."
+    },
+    {
+     "t": "step",
+     "v": "Fly higher than everything around you. Obstacle sensing is much weaker in the dark. Walk the area in daylight first and note poles, wires and towers."
+    },
+    {
+     "t": "step",
+     "v": "Keep the drone in sight by its lights. Do not rely on the screen alone."
+    },
+    {
+     "t": "step",
+     "v": "Keep a landing spot and a return path, and set your return height above the tallest thing nearby."
+    },
+    {
+     "t": "step",
+     "v": "No flying over people or moving cars. Stay clear of roads with traffic."
+    }
+   ]
+  },
+  {
+   "h": "Camera (manual)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Pick the photo mode that allows the longest shutter and the widest ISO range. Check your drone's modes."
+    },
+    {
+     "t": "step",
+     "v": "Aperture f/5 (f/4 to f/8). Small openings make starbursts on lights. Past f/8 the picture softens."
+    },
+    {
+     "t": "step",
+     "v": "Shutter 5 s to start. Try 2 s for sharper street detail, and 8 to 16 s for smoother car trails if your drone allows it."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "2 s sharp",
+      "5 s start",
+      "8–16 s trails"
+     ]
+    },
+    {
+     "t": "step",
+     "v": "ISO low for bright city. Go up to about 450 for dimmer scenes. Above 800 you will see noise."
+    },
+    {
+     "t": "step",
+     "v": "White balance manual, 4000 to 5000 K to start. Fix it in post."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW if offered."
+    },
+    {
+     "t": "step",
+     "v": "Focus manually on a distant light. Autofocus hunts at night. Zoom in on a test frame to check."
+    },
+    {
+     "t": "step",
+     "v": "Meter for the lights, not the dark sky. Pull exposure down until the brightest lights are not blown out. Check the histogram, not the screen."
+    }
+   ]
+  },
+  {
+   "h": "Simulated long exposure",
+   "items": [
+    {
+     "t": "step",
+     "v": "Some drones list exposures over a couple of seconds as \"simulated long exposure\" and may blend frames. Test it once, and check whether moving cars and water blur the way you expect."
+    }
+   ]
+  },
+  {
+   "h": "The drone must be still",
+   "items": [
+    {
+     "t": "step",
+     "v": "A 5 s shutter shows every wobble. Wait for a calm moment. Gusts over about 15 mph will blur it."
+    },
+    {
+     "t": "step",
+     "v": "Let the drone settle for a few seconds after you stop the sticks."
+    },
+    {
+     "t": "step",
+     "v": "Take 3 to 5 frames at each spot and keep the sharpest."
+    },
+    {
+     "t": "step",
+     "v": "Check a test frame. If lights are doubled or smeared in a line, that is drone motion, not the settings."
+    }
+   ]
+  },
+  {
+   "h": "Framing",
+   "items": [
+    {
+     "t": "step",
+     "v": "Include a fixed reference such as a building, bridge or tower, so the moving lights have something to contrast with."
+    },
+    {
+     "t": "step",
+     "v": "Roads and rivers make good leading lines. Moving car lights streak during the exposure."
+    },
+    {
+     "t": "step",
+     "v": "A higher angle shows light patterns. A lower angle shows reflections off wet roads."
+    },
+    {
+     "t": "step",
+     "v": "Best time is blue hour, when the sky still has color and the lights are on. Full dark gives the most contrast but a flat black sky."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Pull highlights down for blown lights, lift shadows, remove chromatic aberration and add a little noise reduction."
+    },
+    {
+     "t": "step",
+     "v": "Blend a short and a long exposure of the same frame if the lights clip and the dark areas are muddy."
+    },
+    {
+     "t": "step",
+     "v": "Straighten the horizon, and crop out the drone's own lights if any show."
+    },
+    {
+     "t": "step",
+     "v": "Test a single frame at 5 s before you shoot the set. If it is too dark, raise ISO first. If it is blurred, shorten the shutter and raise ISO. Change one thing at a time."
+    }
+   ]
+  }
+ ]
+}

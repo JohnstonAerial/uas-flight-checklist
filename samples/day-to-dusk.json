@@ -1,0 +1,194 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "day-to-dusk-generic",
+ "title": "Day to Dusk (property or building)",
+ "intro": "One continuous run from daylight into evening, with the lights coming on. The deliverable is a fixed shot of a building. Run the preflight checklist first.",
+ "tags": [
+  "Night",
+  "Places"
+ ],
+ "settings": [
+  [
+   "Interval",
+   "3 s"
+  ],
+  [
+   "Aperture",
+   "f/2.8–f/4"
+  ],
+  [
+   "ISO",
+   "100–160, then up"
+  ],
+  [
+   "Shutter",
+   "1/50–1/100"
+  ],
+  [
+   "WB",
+   "Fixed, about 5000K"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Rules first",
+   "items": [
+    {
+     "t": "step",
+     "v": "Get the owner's written permission. Night flight needs an anti-collision light visible from 3 miles and current night training."
+    },
+    {
+     "t": "step",
+     "v": "Keep the flight path off the street, off people and off moving cars. Pick a spot where a failure lands on the property or on clear ground."
+    },
+    {
+     "t": "step",
+     "v": "Scout in daylight. Know your obstacles, your return path and where you will land in the dark."
+    }
+   ]
+  },
+  {
+   "h": "Plan",
+   "items": [
+    {
+     "t": "step",
+     "v": "Start 45 to 60 minutes before sunset, with the building evenly lit."
+    },
+    {
+     "t": "step",
+     "v": "End 20 to 30 minutes after sunset, when the sky is deep blue and the lights are the brightest part of the frame."
+    },
+    {
+     "t": "step",
+     "v": "That is about 75 to 90 minutes. One battery will not cover it, so plan a swap (below)."
+    },
+    {
+     "t": "step",
+     "v": "Ask the owner to turn on all interior and exterior lights before you start, and leave them on."
+    },
+    {
+     "t": "step",
+     "v": "Best on a clear or lightly clouded evening. Heavy cloud flattens the color."
+    }
+   ]
+  },
+  {
+   "h": "Camera (manual, everything fixed except ND)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Aperture f/2.8 to f/4."
+    },
+    {
+     "t": "step",
+     "v": "ISO at its lowest to start, with a ceiling of about 160 while you can still step ND."
+    },
+    {
+     "t": "step",
+     "v": "Shutter 1/50 to 1/100, fixed. Interval about 3 seconds."
+    },
+    {
+     "t": "step",
+     "v": "White balance manual, around 5000K."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW so the exposure change is recoverable."
+    },
+    {
+     "t": "step",
+     "v": "Focus manual, set on the building."
+    }
+   ]
+  },
+  {
+   "h": "ND stepping",
+   "items": [
+    {
+     "t": "step",
+     "v": "Start with strong ND in bright sun and step it down each time ISO hits the top of your range."
+    },
+    {
+     "t": "step",
+     "v": "When ND is as low as it goes, ISO is the only lever. Let it rise toward 400, then 800. The building's lights give you room."
+    },
+    {
+     "t": "step",
+     "v": "Stop at ISO 800, or 1600 at most."
+    }
+   ]
+  },
+  {
+   "h": "Battery swap",
+   "items": [
+    {
+     "t": "step",
+     "v": "Land before the battery gets low, with margin to return and land safely."
+    },
+    {
+     "t": "step",
+     "v": "Relaunch to the same position: same altitude, heading, gimbal angle and framing."
+    },
+    {
+     "t": "step",
+     "v": "Note the frame number at the swap so you can match exposure and align in post."
+    },
+    {
+     "t": "step",
+     "v": "A matched reference photo from the first flight makes the second launch much easier."
+    },
+    {
+     "t": "step",
+     "v": "With only one battery, shoot the part that matters most: sunset to 20 minutes after."
+    }
+   ]
+  },
+  {
+   "h": "Framing",
+   "items": [
+    {
+     "t": "step",
+     "v": "Fixed composition, with the building in the middle third and room for the sky."
+    },
+    {
+     "t": "step",
+     "v": "A slight angle (10 to 20 degrees) shows depth. Do not fly so low that your path is over a street."
+    },
+    {
+     "t": "step",
+     "v": "Keep the drone stationary for the cleanest result. A slow push-in adds a variable, and a battery swap breaks it."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Edit one frame from the middle of the run, around blue hour, and copy its settings to the sequence."
+    },
+    {
+     "t": "step",
+     "v": "Deflicker, and align the frames after the battery swap."
+    },
+    {
+     "t": "step",
+     "v": "Brighten the lit windows and bring the sky down a little. That is usually the whole look."
+    },
+    {
+     "t": "step",
+     "v": "Trim the dark head and tail, and denoise the late frames before you stabilize."
+    },
+    {
+     "t": "step",
+     "v": "Before you do this for a client, run a practice dusk at your own place and check the swap alignment."
+    }
+   ]
+  }
+ ]
+}

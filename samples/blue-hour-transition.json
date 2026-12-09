@@ -1,0 +1,212 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "blue-hour-transition-generic",
+ "title": "Blue Hour Transition (any drone)",
+ "intro": "A fixed shot that runs from golden hour through blue hour into night, as the city lights come on. Exposure is the hard part. Run the preflight checklist first.",
+ "tags": [
+  "Night",
+  "Timelapse"
+ ],
+ "settings": [
+  [
+   "Interval",
+   "3 s"
+  ],
+  [
+   "Aperture",
+   "Wide, fixed"
+  ],
+  [
+   "ISO",
+   "100–160, then up"
+  ],
+  [
+   "Shutter",
+   "1/100 to start"
+  ],
+  [
+   "WB",
+   "Fixed, about 5000K"
+  ],
+  [
+   "Format",
+   "RAW if offered"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "The three phases",
+   "items": [
+    {
+     "t": "step",
+     "v": "Golden hour: the sun is on the horizon."
+    },
+    {
+     "t": "step",
+     "v": "Blue hour: the sky glows and the city lights come on."
+    },
+    {
+     "t": "step",
+     "v": "Night: the lights dominate the frame."
+    }
+   ]
+  },
+  {
+   "h": "Set once (manual)",
+   "items": [
+    {
+     "t": "step",
+     "v": "Shoot interval photos from a fixed hover, not a moving path. Interval about 3 seconds."
+    },
+    {
+     "t": "step",
+     "v": "Aperture wide open or close to it, and fixed."
+    },
+    {
+     "t": "step",
+     "v": "White balance manual, around 5000K. Go warmer or cooler in post, since one setting has to cover a big color shift."
+    },
+    {
+     "t": "step",
+     "v": "Shoot RAW if your drone offers it. You need the room to absorb the exposure change."
+    },
+    {
+     "t": "step",
+     "v": "ISO range: floor at its lowest, ceiling about 160 while you still have ND steps to give."
+    },
+    {
+     "t": "step",
+     "v": "Shutter: start around 1/100 and keep it fixed. See the shutter rule below."
+    }
+   ]
+  },
+  {
+   "h": "Phase 1: golden hour",
+   "items": [
+    {
+     "t": "step",
+     "v": "Start with strong ND and step it down one step each time ISO reaches the top of your range. Use the sunset card's approach if you have it."
+    },
+    {
+     "t": "step",
+     "v": "A drone with a variable or built-in ND steps it in the app. Otherwise swap physical filters, and note the frame number each time."
+    }
+   ]
+  },
+  {
+   "h": "Phase 2: blue hour",
+   "items": [
+    {
+     "t": "step",
+     "v": "Keep stepping the ND down as the sky darkens."
+    },
+    {
+     "t": "step",
+     "v": "When you reach your lowest ND (or bare glass), you are at the handoff. The sky still lights the scene, but the city lights are on."
+    }
+   ]
+  },
+  {
+   "h": "Phase 3: night",
+   "items": [
+    {
+     "t": "step",
+     "v": "ND can't go lower, so ISO is now the only lever. Let it rise."
+    },
+    {
+     "t": "step",
+     "v": "Raise your ceiling to about 800, and to 1600 at most if the noise is acceptable."
+    },
+    {
+     "t": "step",
+     "v": "Optional: open the shutter one step, such as 1/100 to 1/50, for a stop of light. Do it once only, and note the frame number."
+    },
+    {
+     "t": "step",
+     "v": "Stop at your ISO limit and trim any dark tail."
+    }
+   ]
+  },
+  {
+   "h": "Shutter rule",
+   "items": [
+    {
+     "t": "step",
+     "v": "Keep the shutter fixed through phases 1 and 2."
+    },
+    {
+     "t": "step",
+     "v": "At the handoff you can make one shutter change to gain a stop or two. One step is much less visible than a jump in ISO."
+    }
+   ]
+  },
+  {
+   "h": "Keep in mind",
+   "items": [
+    {
+     "t": "step",
+     "v": "White balance is fixed, so the sky goes from orange to blue to black. That is the look you want."
+    },
+    {
+     "t": "step",
+     "v": "Streetlights come on gradually, so mixed color temperatures are normal in blue hour."
+    },
+    {
+     "t": "step",
+     "v": "Night flight needs an anti-collision light visible from 3 miles and current night training. Do not fly over moving traffic."
+    }
+   ]
+  },
+  {
+   "h": "Battery swap (long runs)",
+   "items": [
+    {
+     "t": "step",
+     "v": "This run is usually longer than one battery. Plan the swap before you launch, and land with enough left to return and land safely."
+    },
+    {
+     "t": "step",
+     "v": "Best time to swap: golden hour or early blue hour, while there is still light to land and relaunch."
+    },
+    {
+     "t": "step",
+     "v": "Before you land, note the last frame number and your ND, ISO and shutter. Take a reference photo from the hover point."
+    },
+    {
+     "t": "step",
+     "v": "After the swap, relaunch to the same altitude, heading, gimbal angle and framing. Flip between the reference photo and the live view to match it."
+    },
+    {
+     "t": "step",
+     "v": "Set ND, ISO and shutter to what the last frame used, then keep stepping. Change nothing else."
+    },
+    {
+     "t": "step",
+     "v": "With only one battery, shoot the part that matters most: the handoff, with the sky still blue and the lights coming on."
+    }
+   ]
+  },
+  {
+   "h": "After the flight",
+   "items": [
+    {
+     "t": "step",
+     "v": "Edit one middle frame, around blue hour, and copy its settings to the whole sequence."
+    },
+    {
+     "t": "step",
+     "v": "Turn on deflicker, and denoise the late frames before you stabilize."
+    },
+    {
+     "t": "step",
+     "v": "Trim the dark head or tail. If the exposure steps show, dissolve or ramp across them."
+    },
+    {
+     "t": "step",
+     "v": "If the color looks too uneven, a color correction keyframe at the handoff will smooth it."
+    }
+   ]
+  }
+ ]
+}

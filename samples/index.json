@@ -54,6 +54,193 @@
     "Places"
    ],
    "steps": 25
+  },
+  {
+   "file": "night-moon.json",
+   "id": "night-moon-generic",
+   "title": "Night Moon (any drone)",
+   "blurb": "The moon alone or over a landscape: long zoom, fast shutter, locked focus.",
+   "tags": [
+    "Night",
+    "Sky and water"
+   ],
+   "steps": 29
+  },
+  {
+   "file": "moving-hyperlapse.json",
+   "id": "moving-hyperlapse-generic",
+   "title": "Moving Hyperlapse (any drone)",
+   "blurb": "Interval photos while the drone travels: path, interval math and smooth movement.",
+   "tags": [
+    "Hyperlapse",
+    "Timelapse"
+   ],
+   "steps": 31
+  },
+  {
+   "file": "blue-hour-transition.json",
+   "id": "blue-hour-transition-generic",
+   "title": "Blue Hour Transition (any drone)",
+   "blurb": "Golden hour into night with a fixed exposure plan and a battery swap.",
+   "tags": [
+    "Night",
+    "Timelapse"
+   ],
+   "steps": 32
+  },
+  {
+   "file": "day-to-dusk.json",
+   "id": "day-to-dusk-generic",
+   "title": "Day to Dusk (property or building)",
+   "blurb": "A property or building from daylight to lit evening, with a battery swap.",
+   "tags": [
+    "Night",
+    "Places"
+   ],
+   "steps": 30
+  },
+  {
+   "file": "fog-and-inversion.json",
+   "id": "fog-and-inversion-generic",
+   "title": "Fog and Inversion (any drone)",
+   "blurb": "Valley fog and low cloud at sunrise, with visibility rules first.",
+   "tags": [
+    "Sky and water",
+    "Timelapse"
+   ],
+   "steps": 27
+  },
+  {
+   "file": "daytime-clouds-and-sky.json",
+   "id": "daytime-clouds-and-sky-generic",
+   "title": "Daytime Clouds and Sky (any drone)",
+   "blurb": "Fast cloud and shadow timelapses on one fixed exposure.",
+   "tags": [
+    "Sky and water",
+    "Timelapse"
+   ],
+   "steps": 24
+  },
+  {
+   "file": "fall-color-seasonal-change.json",
+   "id": "fall-color-seasonal-change-generic",
+   "title": "Fall Color and Seasonal Change (any drone)",
+   "blurb": "Repeat visits that show fall color or any seasonal change.",
+   "tags": [
+    "Repeat visits",
+    "Places"
+   ],
+   "steps": 24
+  },
+  {
+   "file": "water-timelapse.json",
+   "id": "water-timelapse-generic",
+   "title": "Water Timelapse (river, lake, coast, tides)",
+   "blurb": "Silky or crisp water: river, lake, coast and tides.",
+   "tags": [
+    "Sky and water",
+    "Timelapse"
+   ],
+   "steps": 26
+  },
+  {
+   "file": "night-long-exposure.json",
+   "id": "night-long-exposure-generic",
+   "title": "Night Long Exposure (city lights, roads, skyline)",
+   "blurb": "City lights and car trails in single long-exposure stills.",
+   "tags": [
+    "Night",
+    "Places"
+   ],
+   "steps": 26
+  },
+  {
+   "file": "storm-timelapse.json",
+   "id": "storm-timelapse-generic",
+   "title": "Storm Timelapse (any drone)",
+   "blurb": "Fast, dark skies before or after a storm, with safety rules first.",
+   "tags": [
+    "Sky and water",
+    "Timelapse"
+   ],
+   "steps": 17
+  },
+  {
+   "file": "progress-timelapse.json",
+   "id": "progress-timelapse-generic",
+   "title": "Progress Timelapse (days, weeks or months)",
+   "blurb": "One frame per visit from the same spot, for construction, land or seasons.",
+   "tags": [
+    "Repeat visits",
+    "Places"
+   ],
+   "steps": 21
+  },
+  {
+   "file": "farm-and-field.json",
+   "id": "farm-and-field-generic",
+   "title": "Farm and Field Timelapse (growth, planting, harvest)",
+   "blurb": "Season-long crop growth and short timelapses of planting and harvest.",
+   "tags": [
+    "Repeat visits",
+    "Places"
+   ],
+   "steps": 27
+  },
+  {
+   "file": "crowd-and-event.json",
+   "id": "crowd-and-event-generic",
+   "title": "Crowd and Event Timelapse (any drone)",
+   "blurb": "Festivals, parades and parks, shot beside the crowd and never over it.",
+   "tags": [
+    "Places",
+    "Timelapse"
+   ],
+   "steps": 25
+  },
+  {
+   "file": "city-traffic-night.json",
+   "id": "city-traffic-night-generic",
+   "title": "City and Traffic at Night (any drone)",
+   "blurb": "City lights and traffic after dark, crisp or as light trails.",
+   "tags": [
+    "Night",
+    "Places"
+   ],
+   "steps": 22
+  },
+  {
+   "file": "golden-hour-moon.json",
+   "id": "golden-hour-moon-generic",
+   "title": "Daytime and Golden Hour Moon (any drone)",
+   "blurb": "A moon timelapse in daylight or at moonrise, using long zoom.",
+   "tags": [
+    "Sky and water",
+    "Timelapse"
+   ],
+   "steps": 21
+  },
+  {
+   "file": "sunrise-timelapse.json",
+   "id": "sunrise-timelapse-generic",
+   "title": "Sunrise Timelapse (any drone)",
+   "blurb": "Dark to daylight, with ND steps that run the opposite way from a sunset.",
+   "tags": [
+    "Timelapse",
+    "Sunrise"
+   ],
+   "steps": 36
+  },
+  {
+   "file": "timelapse-exposure-reference.json",
+   "id": "timelapse-exposure-reference",
+   "title": "Timelapse and Exposure Quick Reference (any drone)",
+   "blurb": "A look-up card: interval and clip math, ND and shutter, moon speed and weather limits. No check boxes.",
+   "tags": [
+    "Reference",
+    "Timelapse"
+   ],
+   "steps": 0
   }
  ]
 }
