@@ -97,6 +97,12 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 
 ---
 
+## What's new in v4.5.2
+
+- **Your own minimum cloud ceiling.** **Settings → Limits** has a new **Minimum ceiling** row, in feet AGL (meters if you use metric). When the airport's reported ceiling is below your number, the **Cloud Ceiling** tile turns amber and adds *Below your … minimum*. Leave it blank for the standard rules. It never hides the cannot-fly line. Useful for a stricter personal limit, and for pilots outside the USA with their own local rules. There is a small ⚙ on the Cloud Ceiling tile that opens it.
+- **Kp warning is now the same for every drone.** Kp depends on the sky, not the aircraft, so **Kp warning** and **Minimum ceiling** now sit together under **Same for every drone**. Wind, Cold and Heat stay per drone. If you had set a different Kp for a particular drone, that number is no longer used; the Default Kp value applies to all drones.
+- Your minimum ceiling is in your backup.
+
 ## What's new in v4.5.0
 
 - **A Shot Cards tab.** It sits in the row under **Checklist**. A shot card is a short checklist for one kind of shot, such as a sunset timelapse, fireworks or an aerial panorama. Your preflight checklist covers the flight. A card covers only what is special about the shot: camera settings, exposure, framing and what to do afterward.

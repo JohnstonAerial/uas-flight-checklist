@@ -579,6 +579,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wl-ctl input { flex: 1 1 62px; width: 62px; min-width: 50px; padding-left: 2px; padding-right: 2px; box-sizing: border-box; }
   .wl-ctl .tp-unit, .wl-ctl .wl-unit { flex: 0 0 auto; }   /* 4.4.16b: the limit boxes drop under the label when there is no room (Large text on a narrow phone) */
   .wl-hint { font-size: 11px; }
+  .wl-gh { font-size: 12px; font-weight: 600; color: var(--text-muted); margin: 0 0 6px; padding-top: 4px; border-top: 1px solid var(--border); text-transform: none; }
+  .body-set .wl-global { padding-top: 0; }
   .body-set .wl-block .wl-row { margin-bottom: 8px; }
   .body-set .wl-block .wl-hint { margin: 2px 0 16px; }
   .body-set .settings-note { max-width: none; margin: 0; padding: 8px 16px 6px; text-align: left; border-bottom: 1px solid var(--border); }
@@ -883,7 +885,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .dr-ico { height: 1.15em; width: auto; vertical-align: -0.22em; }
   .wx-gear { float: right; width: 26px; height: 26px; margin: -5px -5px 0 4px; padding: 0; border: none; border-radius: 50%; background: rgba(37,99,235,0.14); color: var(--link, #2563EB); font-size: 14px; line-height: 26px; text-align: center; cursor: pointer; }
   /* 4.2.3b: once a drone is added the pill menu's 'Edit drones & limits' is the way in, so the tile gears step aside */
-  body.has-drones .wx-gear { display: none; }
+  body.has-drones .wx-gear:not(.wx-gear-g) { display: none; }
   .wx-gear:active { background: rgba(37,99,235,0.3); }
   .lim-back { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; justify-content: center; padding: 8px 12px 6px; pointer-events: none; }
   .lim-back button { pointer-events: auto; width: 100%; max-width: 560px; padding: 11px 14px; border: none; border-radius: 12px; background: #1d4ed8; color: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.35); }
@@ -1213,7 +1215,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.5.1</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.5.2</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -2372,7 +2374,7 @@ function applyRegion(r, changeUnits) {
   const card = document.getElementById('region-card'); if (card) card.remove();
   if (changeUnits && r !== prev) { try { localStorage.setItem('uasWindUnit', intl ? 'kmh' : 'mph'); } catch (e) {} if (typeof wlSync === 'function') wlSync(); }   // wind starts in the usual unit for the country chosen
   if (changeUnits && (intl || prev === 'intl') && typeof toggleUnits === 'function') {
-    units = intl ? 'metric' : 'imperial'; store('wxUnits', units); updateUnitsButton(); if (typeof wlSync === 'function') { wlSync(); tpSync(); } if (lastDraw) lastDraw();
+    units = intl ? 'metric' : 'imperial'; store('wxUnits', units); updateUnitsButton(); if (typeof wlSync === 'function') { wlSync(); tpSync(); mcSync(); } if (lastDraw) lastDraw();
   }
   document.querySelectorAll('.panel').forEach(p => { if (typeof refreshCust === 'function') refreshCust(p); });
 }
@@ -3397,7 +3399,7 @@ refreshTabs();
 
 // ── Move to another device: copy a code or save a file with your settings (and, optionally, your progress) ──
 const XFER_PROGRESS = 'uasChecklistProgress';
-const XFER_KEYS = ['uasDrones', 'uasWindUnit', 'uasNoTrack', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasProgressHours', 'uasTabs', 'uasCustomItems', 'uasCollapsedSections', 'wxSite', 'wxRecent', 'wxStripView', 'wxStripSpan', 'uasWindHts', 'uasWindLimits', 'uasKpLimits', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasTraffic', 'uasTheme', 'uasBigText', 'uasPrintTipOff', 'uasEditTipOff', XFER_PROGRESS];
+const XFER_KEYS = ['uasDrones', 'uasWindUnit', 'uasNoTrack', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasProgressHours', 'uasTabs', 'uasCustomItems', 'uasCollapsedSections', 'wxSite', 'wxRecent', 'wxStripView', 'wxStripSpan', 'uasWindHts', 'uasWindLimits', 'uasKpLimits', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasTraffic', 'uasTheme', 'uasBigText', 'uasPrintTipOff', 'uasEditTipOff', XFER_PROGRESS];
 // Share… shows where the browser can share but Save file does not already open a share sheet
 // (desktop browsers: Chrome/Edge have a folder dialog; Safari on a Mac may claim file sharing but not deliver it; touch devices already share from Save file)
 const XFER_HAS_SHARE = (() => {
@@ -3424,7 +3426,7 @@ function xferWarm(el) {
   xferEncode(snap).then(code => { xferPre = { key, code }; }).catch(() => {});
 }
 // Back-up reminder: shown under the Settings / Back up & restore buttons after anything that a backup carries is changed
-const BK_WATCH = ['uasDrones', 'uasTabs', 'uasCustomItems', 'uasWindLimits', 'uasKpLimits', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasProgressHours', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasWindUnit', 'uasTheme', 'uasShotCards'];
+const BK_WATCH = ['uasDrones', 'uasTabs', 'uasCustomItems', 'uasWindLimits', 'uasKpLimits', 'uasMinCeil', 'uasTempLimits', 'uasFileName', 'uasPilot', 'uasDrone', 'uasRegNo', 'uasPdfLayout', 'uasPdfPaper', 'uasProgressHours', 'uasRegion', 'uasNight', 'uasKeepAwake', 'uasHideHints', 'wxUnits', 'uasWindUnit', 'uasTheme', 'uasShotCards'];
 let bkReady = false;
 setTimeout(() => { bkReady = true; }, 2000);
 // ?notrack on the address turns off the back-up reminder (and, on the public site, Cloudflare counting); ?track turns both back on
@@ -3697,11 +3699,15 @@ document.querySelectorAll('.panel').forEach(panelEl => {
   const wl = document.createElement('div'); wl.className = 'wl-block';
   wl.innerHTML = '<div class="wl-row"><span>' + WIND_IMG + ' Wind limit</span><span class="wl-ctl"><input type="number" inputmode="decimal" min="1" max="999" step="any" class="wl-w" aria-label="Maximum sustained wind"> / <input type="number" inputmode="decimal" min="1" max="999" step="any" class="wl-g" aria-label="Maximum gust"><span class="wl-unit">mph</span></span></div>' +
     '<div class="wl-hint">Sustained\u00A0/\u00A0gusts. Orange at about two‑thirds of the limit, red at the limit.</div>' +
-    '<div class="wl-row kp-row"><span>' + KP_IMG + ' Kp warning</span><span class="wl-ctl"><input type="number" inputmode="decimal" min="1" max="9" step="0.1" class="kp-a" aria-label="Kp index where the warning turns orange"> / <input type="number" inputmode="decimal" min="1" max="9" step="0.1" class="kp-r" aria-label="Kp index where the warning turns red"></span></div>' +
-    '<div class="wl-hint">Orange at\u00A0/\u00A0red at, from 1 to 9. Standard is 4\u00A0/\u00A05. Higher Kp can disturb GPS and the compass.</div>' +
     '<div class="wl-row tp-row"><span>'+SNOW_IMG+' Cold warning</span><span class="wl-ctl"><input type="number" inputmode="decimal" class="tp-ca" aria-label="Temperature at or below which the warning turns orange"> / <input type="number" inputmode="decimal" class="tp-cr" aria-label="Temperature at or below which the warning turns red"><span class="tp-unit">°F</span></span></div>' +
     '<div class="wl-row tp-row"><span>'+FLAME_IMG+' Heat warning</span><span class="wl-ctl"><input type="number" inputmode="decimal" class="tp-ha" aria-label="Temperature at or above which the warning turns orange"> / <input type="number" inputmode="decimal" class="tp-hr" aria-label="Temperature at or above which the warning turns red"><span class="tp-unit">°F</span></span></div>' +
     '<div class="wl-hint">Orange at\u00A0/\u00A0red at. Standard: cold 40\u00A0/\u00A014\u00A0°F (4\u00A0/\u00A0−10\u00A0°C), heat 95\u00A0/\u00A0104\u00A0°F (35\u00A0/\u00A040\u00A0°C). Check your aircraft\'s operating range.</div>';
+  const wg = document.createElement('div'); wg.className = 'wl-block wl-global';
+  wg.innerHTML = '<div class="wl-gh">Same for every drone</div>' +
+    '<div class="wl-row kp-row"><span>' + KP_IMG + ' Kp warning</span><span class="wl-ctl"><input type="number" inputmode="decimal" min="1" max="9" step="0.1" class="kp-a" aria-label="Kp index where the warning turns orange"> / <input type="number" inputmode="decimal" min="1" max="9" step="0.1" class="kp-r" aria-label="Kp index where the warning turns red"></span></div>' +
+    '<div class="wl-hint">Orange at\u00A0/\u00A0red at, from 1 to 9. Standard is 4\u00A0/\u00A05. Higher Kp can disturb GPS and the compass.</div>' +
+    '<div class="wl-row mc-row"><span>' + CEIL_IMG + ' Minimum ceiling</span><span class="wl-ctl"><input type="number" inputmode="decimal" min="1" step="any" class="mc-in" placeholder="Off" aria-label="Your minimum cloud ceiling, above ground level"> <span class="mc-unit"></span></span></div>' +
+    '<div class="wl-hint">Optional. Warns when the reported ceiling is below your number, for example 1,000\u00A0ft in airport (Class\u00A0E surface) airspace. Part\u00A0107 itself needs 500\u00A0ft below clouds. Leave blank for the standard rules.</div>';
   const fnb = document.createElement('div'); fnb.className = 'fn-block';
   fnb.innerHTML = '<div class="fn-row"><span>'+FILE_IMG+' Record file name starts with</span><input type="text" class="fn-in" maxlength="40" placeholder="flight-record" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Saved flight record file names start with" oninput="fnSave(this)"></div>' +
     '<div class="fn-hint"><div class="fn-ex"></div>Date, time and customer are added for you.</div>';
@@ -3738,13 +3744,13 @@ document.querySelectorAll('.panel').forEach(panelEl => {
     d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); d.click(); } };
     return d;
   };
-  [[thb, 'display'], [tsb, 'display'], [trb, 'display'], [reg, 'display'], [cust, 'display'], [keep, 'display'], [wl, 'limits'], [fnb, 'info'], [acb, 'info'], [pdb, 'pdf']].forEach(a => { a[0].dataset.g = a[1]; });
+  [[thb, 'display'], [tsb, 'display'], [trb, 'display'], [reg, 'display'], [cust, 'display'], [keep, 'display'], [wl, 'limits'], [wg, 'limits'], [fnb, 'info'], [acb, 'info'], [pdb, 'pdf']].forEach(a => { a[0].dataset.g = a[1]; });
   const hb = document.createElement('button'); hb.type = 'button'; hb.className = 'set-hints'; hb.textContent = 'Hide setting descriptions'; hb.setAttribute('aria-expanded', 'true');
   hb.onclick = () => hintsSet(!bodySet.classList.contains('hide-hints'));
   if (hintsHidden()) { bodySet.classList.add('hide-hints'); hb.textContent = 'ⓘ Show setting descriptions'; hb.setAttribute('aria-expanded', 'false'); }
   const hb2 = hb.cloneNode(true); hb2.onclick = hb.onclick;
   if (hintsHidden()) bodyBak.classList.add('hide-hints');
-  bodySet.append(note, hb, grp('Display', true, 'display'), thb, tsb, trb, reg, cust, keep, grp('Limits', false, 'limits'), wl, grp('Flight records', false, 'info'), fnb, acb, grp('PDF', false, 'pdf'), pdb);
+  bodySet.append(note, hb, grp('Display', true, 'display'), thb, tsb, trb, reg, cust, keep, grp('Limits', false, 'limits'), wl, wg, grp('Flight records', false, 'info'), fnb, acb, grp('PDF', false, 'pdf'), pdb);
   { const fo = foldGet(); Object.keys(fo).forEach(k => { if (!fo[k]) bodySet.classList.add('c-' + k); const h = bodySet.querySelector('.set-grp[data-gh="' + k + '"]'); if (h) h.setAttribute('aria-expanded', String(!!fo[k])); }); } bodyBak.append(makeXfer()); bodyBak.querySelector('.xfer-sub').after(hb2);
   wrap.append(heads, bkb, bodySet, bodyBak);
   card.before(wrap);
@@ -3906,7 +3912,7 @@ if (document.body.classList.contains('view-set')) setView('set', true);   // ope
 <script>
 const KP_DEF = { a: 4, r: 5 };   // standard Kp warning points: amber at 4 (active), red at 5 (storm)
 function kpLimits() {
-  let o = null; try { o = JSON.parse(limGet('uasKpLimits')); } catch (e) {}
+  let o = null; try { o = JSON.parse(localStorage.getItem('uasKpLimits')); } catch (e) {}   // 4.5.2: Kp is one setting for every drone
   const ok = (v) => typeof v === 'number' && isFinite(v) && v >= 1 && v <= 9 ? v : null;
   const a = ok(o && o.a) || KP_DEF.a;
   let r = ok(o && o.r) || KP_DEF.r;
@@ -3919,7 +3925,7 @@ function kpColor(kp) {
   if (kp >= l.a) return 'wx-warn';
   return 'wx-good';
 }
-// 4.2.0a: drones. Each drone keeps its own wind, Kp and temperature limits. "Default" is the original limits (the old storage keys), so nothing changes until a drone is added.
+// 4.2.0a: drones. Each drone keeps its own wind and temperature limits (Kp and the minimum ceiling are the same for every drone). "Default" is the original limits (the old storage keys), so nothing changes until a drone is added.
 const DR_KEY = 'uasDrones';
 function drData() {
   let o = null; try { o = JSON.parse(localStorage.getItem(DR_KEY)); } catch (e) {}
@@ -4727,10 +4733,15 @@ function parseCeiling(metar) {
   return ceiling;
 }
 
+// 4.5.2: your own minimum cloud ceiling, in feet AGL. One setting for every drone. Empty = off (the standard rules apply).
+function minCeilFt() {
+  try { const v = parseFloat(localStorage.getItem('uasMinCeil')); return isFinite(v) && v >= 100 && v <= 20000 ? v : null; } catch (e) { return null; }
+}
 function ceilingColor(ft) {
   if (ft === null) return 'wx-good';
   if (ft <= 500) return 'wx-alert';
   if (ft < 1000) return 'wx-warn';
+  const mn = minCeilFt(); if (mn && ft < mn) return 'wx-warn';
   return 'wx-good';
 }
 
@@ -4757,6 +4768,8 @@ function ceilingNote(ft, metar) {
   else if (ft < 1000) note = intl ? WARN_IMG + ' Very low — keep clear of cloud' : WARN_IMG + ' Very low — stay 500 ft below clouds';
   else if (ft < 3000) note = intl ? 'Low ceiling — keep clear of cloud' : 'Low ceiling — stay 500 ft below clouds';
   else note = 'Good for ops';
+  const mn = minCeilFt();
+  if (mn && ft > 500 && ft < mn) note = (note === 'Good for ops' ? '' : note + '<br>') + WARN_IMG + ' Below your ' + fmtAlt(mn) + ' minimum';
   const low = metar ? lowestLayer(metar) : null;
   return note;
 }
@@ -4861,7 +4874,7 @@ function toggleUnits() {
   units = isMetric() ? 'imperial' : 'metric';
   store('wxUnits', units);
   updateUnitsButton();
-  wlSync(); if (typeof tpSync === 'function') tpSync();
+  wlSync(); if (typeof tpSync === 'function') tpSync(); if (typeof mcSync === 'function') mcSync();
   if (lastDraw) { lastDraw(); }
 }
 // Wind limit boxes: stored in mph, shown in the units in use; an empty box means the standard limit (shown greyed)
@@ -4898,7 +4911,7 @@ function kpSave() {
   const a = document.activeElement, ka = a && a.classList.contains('kp-a') ? a : null, kr = a && a.classList.contains('kp-r') ? a : null;
   const cur = kpLimits(), num = (i) => { const v = parseFloat(i.value); return isFinite(v) && v >= 1 && v <= 9 ? Math.round(v * 10) / 10 : null; };
   const o = { a: ka ? num(ka) : cur.ua, r: kr ? num(kr) : cur.ur };
-  try { limSet('uasKpLimits', (o.a || o.r) ? o : null); } catch (e) {}
+  try { if (o.a || o.r) localStorage.setItem('uasKpLimits', JSON.stringify(o)); else localStorage.removeItem('uasKpLimits'); } catch (e) {}
   const l = kpLimits();
   document.querySelectorAll('.kp-a, .kp-r').forEach(i => { if (i !== a) { const k = i.classList.contains('kp-a') ? l.ua : l.ur; i.value = k != null ? String(k) : ''; } });
   if (lastDraw) { lastDraw(); }
@@ -4923,7 +4936,19 @@ function tpSave() {
   if (lastDraw) { lastDraw(); }
 }
 document.querySelectorAll('.tp-ca, .tp-cr, .tp-ha, .tp-hr').forEach(i => i.addEventListener('input', tpSave));
-wlSync(); kpSync(); tpSync(); fnSync(); acSync();
+// Minimum ceiling box: stored in feet, shown in the units in use; empty = off
+function mcSync() {
+  const v = minCeilFt(), act = document.activeElement;
+  document.querySelectorAll('.mc-in').forEach(i => { if (i !== act) i.value = v != null ? String(isMetric() ? Math.round(v * 0.3048) : Math.round(v)) : ''; });
+  document.querySelectorAll('.mc-unit').forEach(u => { u.textContent = isMetric() ? 'm AGL' : 'ft AGL'; });
+}
+function mcSave(e) {
+  const x = parseFloat(e.target.value), ft = isFinite(x) ? (isMetric() ? x / 0.3048 : x) : null;
+  try { if (ft !== null && ft >= 100 && ft <= 20000) localStorage.setItem('uasMinCeil', String(Math.round(ft))); else localStorage.removeItem('uasMinCeil'); } catch (er) {}
+  if (lastDraw) { lastDraw(); }
+}
+document.querySelectorAll('.mc-in').forEach(i => i.addEventListener('input', mcSave));
+wlSync(); kpSync(); tpSync(); mcSync(); fnSync(); acSync();
 
 let site = recall('wxSite', null);       // {name, lat, lon}, or null = use my current location
 let recentSites = recall('wxRecent', []);
@@ -5604,7 +5629,7 @@ async function renderWeather(lat, lon, attempt = 1) {
             ${windHTML}
           </div>
           <div class="wx-item">
-            <div class="wx-label">${CEIL_IMG} Cloud Ceiling</div>
+            <div class="wx-label"><button type="button" class="wx-gear wx-gear-g" data-lim="ceil" aria-label="Set your minimum ceiling in Settings">⚙</button>${CEIL_IMG} Cloud Ceiling</div>
             <div class="wx-value ${ceilClass}">${ceilTxt}</div>
             <div class="wx-sub">${ceilNote}</div>
             ${metarData2 ? `<div class="wx-sub"${metarData2.ageMin != null ? ' data-rec-age="' + (Date.now() - metarData2.ageMin * 60000) + '"' : ''}>${stationId} · ${fmtDist(metarData2.dist)} away${metarData2.ageMin != null ? ' · ' + ageText(metarData2.ageMin * 60000) : ''}</div>` : ''}
@@ -6532,16 +6557,16 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nm = (d) => d ? (d.name || 'Drone') : 'Default';
   function sums(d) {
-    const w = drRaw(d, 'uasWindLimits') || {}, k = drRaw(d, 'uasKpLimits') || {}, t = drRaw(d, 'uasTempLimits') || {};
-    const wv = w.w || WIND_DEF.w, gv = w.g || WIND_DEF.g, ka = k.a || KP_DEF.a, kr = k.r || KP_DEF.r;
+    const w = drRaw(d, 'uasWindLimits') || {}, t = drRaw(d, 'uasTempLimits') || {};
+    const wv = w.w || WIND_DEF.w, gv = w.g || WIND_DEF.g;
     const tv = (key) => tpShow(t[key] != null ? t[key] : TEMP_DEF[key]);
     const u = (isMetric() ? '°C' : '°F');
     return { wind: fmtSpeedNum(wv) + ' / ' + fmtSpeedNum(gv) + ' ' + speedUnit(),
-             parts: [['Wind ' + fmtSpeedNum(wv) + '/' + fmtSpeedNum(gv) + ' ' + speedUnit()], ['Kp ' + ka + '/' + kr], ['Cold ' + tv('ca') + '/' + tv('cr') + ' ' + u], ['Heat ' + tv('ha') + '/' + tv('hr') + ' ' + u]].map(x => x[0]),
-             all: 'Wind ' + fmtSpeedNum(wv) + '/' + fmtSpeedNum(gv) + ' ' + speedUnit() + ' · Kp ' + ka + '/' + kr + ' · Cold ' + tv('ca') + '/' + tv('cr') + ' · Heat ' + tv('ha') + '/' + tv('hr') + ' ' + (isMetric() ? '°C' : '°F') };
+             parts: [['Wind ' + fmtSpeedNum(wv) + '/' + fmtSpeedNum(gv) + ' ' + speedUnit()], ['Cold ' + tv('ca') + '/' + tv('cr') + ' ' + u], ['Heat ' + tv('ha') + '/' + tv('hr') + ' ' + u]].map(x => x[0]),
+             all: 'Wind ' + fmtSpeedNum(wv) + '/' + fmtSpeedNum(gv) + ' ' + speedUnit() + ' · Cold ' + tv('ca') + '/' + tv('cr') + ' · Heat ' + tv('ha') + '/' + tv('hr') + ' ' + (isMetric() ? '°C' : '°F') };
   }
   function afterChange() {
-    wlSync(); kpSync(); tpSync(); drSync();
+    wlSync(); kpSync(); tpSync(); mcSync(); drSync();
     if (typeof lastDraw !== 'undefined' && lastDraw) lastDraw();
     if (typeof bkMark === 'function') bkMark();
   }
@@ -6594,7 +6619,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   document.addEventListener('click', e => { const path = e.composedPath ? e.composedPath() : []; if (menu && !menu.hidden && !path.includes(menu) && !path.includes(pill)) { menu.hidden = true; drSync(); } });
   document.addEventListener('input', e => { if (e.target.matches && e.target.matches('.wl-w, .wl-g, .kp-a, .kp-r, .tp-ca, .tp-cr, .tp-ha, .tp-hr')) drSync(); });
   // Settings > Limits: the list, rename, delete, add
-  document.querySelectorAll('.wl-block').forEach(wl => {
+  document.querySelectorAll('.wl-block:not(.wl-global)').forEach(wl => {
     const b = document.createElement('div'); b.className = 'dr-block';
     b.innerHTML = '<div class="dr-list"></div><div class="dr-edit" hidden><input type="text" class="dr-name" maxlength="40" aria-label="Drone name" placeholder="Drone name"><button type="button" class="dr-del">Delete this drone</button></div><div style="margin-top:8px"><button type="button" class="dr-btn dr-add">' + DRONE_IMG + ' Add a drone</button></div><div class="dr-for"></div>';
     b.dataset.g = 'limits';
@@ -6610,7 +6635,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     };
     b.querySelector('.dr-add').onclick = () => {
       const o = drData(), cur = drActive();
-      const u = {}; ['uasWindLimits', 'uasKpLimits', 'uasTempLimits'].forEach(k => { const v = drRaw(cur, k); if (v) u[k] = JSON.parse(JSON.stringify(v)); });
+      const u = {}; ['uasWindLimits', 'uasTempLimits'].forEach(k => { const v = drRaw(cur, k); if (v) u[k] = JSON.parse(JSON.stringify(v)); });
       const d = { id: 'd' + Date.now().toString(36) + Math.floor(Math.random() * 1000), name: 'Drone ' + (o.list.length + 1), u: u };
       o.list.push(d); o.sel = d.id; drSaveData(o); afterChange();
       const inp = b.querySelector('.dr-name'); inp.focus(); inp.select();
