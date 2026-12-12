@@ -11,7 +11,7 @@
  "settings": [
   [
    "Interval",
-   "3 s"
+   "1 to 3 s"
   ],
   [
    "Aperture",
@@ -57,7 +57,7 @@
    "items": [
     {
      "t": "step",
-     "v": "Shoot interval photos from a fixed hover, not a moving path. Interval about 3 seconds."
+     "v": "Shoot interval photos from a fixed hover, not a moving path. Interval 1 to 3 seconds. Shorter gives a smoother clip. Longer gives fewer frames to store."
     },
     {
      "t": "step",

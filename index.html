@@ -884,8 +884,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wind-ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
   .dr-ico { height: 1.15em; width: auto; vertical-align: -0.22em; }
   .wx-gear { float: right; width: 26px; height: 26px; margin: -5px -5px 0 4px; padding: 0; border: none; border-radius: 50%; background: rgba(37,99,235,0.14); color: var(--link, #2563EB); font-size: 14px; line-height: 26px; text-align: center; cursor: pointer; }
-  /* 4.2.3b: once a drone is added the pill menu's 'Edit drones & limits' is the way in, so the tile gears step aside */
-  body.has-drones .wx-gear:not(.wx-gear-g) { display: none; }
+  /* 4.2.3b: once a drone is added the pill menu's 'Edit drones & limits' is the way in, so the tile gears step aside. 4.5.3c: the Cloud Ceiling gear steps aside too (it was the only one that stayed) */
+  body.has-drones .wx-gear { display: none; }
   .wx-gear:active { background: rgba(37,99,235,0.3); }
   .lim-back { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; justify-content: center; padding: 8px 12px 6px; pointer-events: none; }
   .lim-back button { pointer-events: auto; width: 100%; max-width: 560px; padding: 11px 14px; border: none; border-radius: 12px; background: #1d4ed8; color: #fff; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.35); }
@@ -1143,6 +1143,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .shot-key b { display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
   .shot-key span { display: block; font-size: 20px; font-weight: 800; color: var(--link); white-space: nowrap; line-height: 1.2; }
   .shot-key span.long { font-size: 16px; white-space: normal; overflow-wrap: anywhere; }
+  .shot-key span.tok { font-size: 15px; white-space: normal; overflow-wrap: anywhere; }
   .shot-prog { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
   .shot-prog i { flex: 1; height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; display: block; }
   .shot-prog i u { display: block; height: 100%; width: 0; background: var(--green); transition: width .2s; text-decoration: none; }
@@ -1215,7 +1216,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.5.2</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.5.3</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -5629,7 +5630,7 @@ async function renderWeather(lat, lon, attempt = 1) {
             ${windHTML}
           </div>
           <div class="wx-item">
-            <div class="wx-label"><button type="button" class="wx-gear wx-gear-g" data-lim="ceil" aria-label="Set your minimum ceiling in Settings">⚙</button>${CEIL_IMG} Cloud Ceiling</div>
+            <div class="wx-label"><button type="button" class="wx-gear" data-lim="ceil" aria-label="Set your minimum ceiling in Settings">⚙</button>${CEIL_IMG} Cloud Ceiling</div>
             <div class="wx-value ${ceilClass}">${ceilTxt}</div>
             <div class="wx-sub">${ceilNote}</div>
             ${metarData2 ? `<div class="wx-sub"${metarData2.ageMin != null ? ' data-rec-age="' + (Date.now() - metarData2.ageMin * 60000) + '"' : ''}>${stationId} · ${fmtDist(metarData2.dist)} away${metarData2.ageMin != null ? ' · ' + ageText(metarData2.ageMin * 60000) : ''}</div>` : ''}
@@ -6998,7 +6999,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     bb2.appendChild(eb); bb2.appendChild(rb); br.appendChild(bb2); wrap.appendChild(br);
     var t = split(c.title), hd = el('div'); hd.appendChild(el('h2', 'shot-h', t.main)); if (t.sub) hd.appendChild(el('div', 'shot-sub', t.sub)); wrap.appendChild(hd);
     if (c.intro) wrap.appendChild(el('div', 'shot-intro', c.intro));
-    if (c.settings.length) { var key = el('div', 'shot-key'); c.settings.forEach(function (p) { var d = el('div'); var sv = short(p[1]), sp = el('span', sv.length > 10 ? 'long' : null, sv); d.appendChild(el('b', null, p[0])); d.appendChild(sp); key.appendChild(d); }); wrap.appendChild(key); }
+    if (c.settings.length) { var key = el('div', 'shot-key'); c.settings.forEach(function (p) { var d = el('div'); var sv = short(p[1]), sp = el('span', /\s/.test(sv) ? (sv.length > 10 ? 'long' : null) : (sv.length > 8 ? 'tok' : null), sv); d.appendChild(el('b', null, p[0])); d.appendChild(sp); key.appendChild(d); }); wrap.appendChild(key); }
     var total = 0; c.sections.forEach(function (s) { s.items.forEach(function (i) { if (i.t === 'step') total++; }); });
     var done = new Set(Array.isArray(ticks[c.id]) ? ticks[c.id] : []);
     var pr = el('div', 'shot-prog'), bar = el('i'), fill = el('u'), lab = el('span'), un = el('button', 'shot-link', 'Uncheck all'); un.type = 'button';
