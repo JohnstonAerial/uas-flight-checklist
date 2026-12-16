@@ -135,6 +135,8 @@ The item then shows **Open Air Control ›**, the shortcut's own name. Tapping i
 
 **Tip: one tab for each drone.** If you fly more than one aircraft, make a tab for each. Open **Customize** on the tab you want to set up and tap **Clone another tab onto this one…**. Choose the tab to copy from, read the confirmation (it names both tabs, and the one you're on is the one that gets replaced), and tap **Replace**. Then rename the tab, pick its icon, and type its own **Drone** and **Reg. #** under **For records and PDFs saved from this tab**. **Undo** appears right after, and works until you leave or reload the page. **Restore original list** brings the tab's own list back. Back up afterwards.
 
+**When an update adds new items.** New checklist items appear on every tab, including tabs you have customized or cloned, and they start out shown. If you don't want one, tap **Hide** on it in **Customize**, or drag it to where it fits. Your ticks, hidden items and order are not reset.
+
 **Copy one item to another tab.** Each item you added has a **Copy to…** button in **Customize**. Choose the tab, and the item and its link are copied into the same section. If that tab already has the item, it tells you instead of adding a second one.
 
 **Switch tabs while customizing.** The bar at the bottom of the screen shows the tab you're editing, and small tab buttons on it jump to another tab, so you don't have to scroll up.

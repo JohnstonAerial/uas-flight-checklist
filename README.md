@@ -97,6 +97,21 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 
 ---
 
+## What's new in v4.5.6
+
+Five new checklist items, taken from an independent flight safety investigation into reports of DJI aircraft with unexpected descents and crashes. The investigation did not find a common cause, so these items are good habits, not a reaction to any one finding.
+
+- **Test flight after an update or repair** (Before leaving home, after the **Firmware** line): *Updated firmware or replaced a part since your last flight? Do a short test flight first, not on the job.*
+- **Motors and arms inspected** (On site, after **Arms unfolded and locked**): no damage, debris or looseness.
+- **Automated mission: keep watching** (During flight, **Mapping** and **Commercial**): be ready to pause or take over. Automation does not replace the pilot.
+- **If something went wrong** (Post-flight): save the flight log and screen recording and note firmware versions before you touch damaged gear.
+- **Report significant incidents** (Post-flight): to the manufacturer and to the authority where you fly, if required.
+- **New items on tabs you have customized or cloned.** When an update adds checklist items, they appear on every tab, including tabs you have customized or cloned. Hide or drag any you don't want. This is now in the **Customize** help.
+
+Nothing you ticked, hid or moved is reset. **Log the flight** is still the last item on every tab.
+
+---
+
 ## What's new in v4.5.2
 
 - **Your own minimum cloud ceiling.** **Settings → Limits** has a new **Minimum ceiling** row, in feet AGL (meters if you use metric). When the airport's reported ceiling is below your number, the **Cloud Ceiling** tile turns amber and adds *Below your … minimum*. Leave it blank for the standard rules. It never hides the cannot-fly line. Useful for a stricter personal limit, and for pilots outside the USA with their own local rules. There is a small ⚙ on the Cloud Ceiling tile that opens it.
