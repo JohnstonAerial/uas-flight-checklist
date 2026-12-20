@@ -29,7 +29,7 @@ On a long page, a small **↑ Top** button appears at the bottom right after you
 
 The app remembers the tab you used last on that device. Tapping **Customize** in Settings takes you to the checklist so you can edit it. Backing up and restoring work the same from any tab, because they save everything the app has stored on that device.
 
-**Change the place you're checking.** On **Conditions**, tap **Change**, then tap the search box. Your saved places (the last 10) drop down; type to narrow them, or type a town, ZIP code or latitude, longitude and tap **Search**. Abbreviations work too: St Paul, Ft Worth, Mt Airy and N Charleston find Saint Paul, Fort Worth, Mount Airy and North Charleston. In Canada add the province (**Toronto ON**); in Australia add the state (**Sydney NSW**).
+**Change the place you're checking.** On **Conditions**, tap **Change**, then tap the search box. Your saved places (the last 10) drop down; type to narrow them, or type a town, ZIP code, park or landmark name, or latitude, longitude and tap **Search**. Abbreviations work too: St Paul, Ft Worth, Mt Airy and N Charleston find Saint Paul, Fort Worth, Mount Airy and North Charleston. In Canada add the province (**Toronto ON**); in Australia add the state (**Sydney NSW**).
 
 **Check the sky for this place in Afterglow.** On **Conditions**, under the Golden hour times, tap **Afterglow sky forecast and planner**. Afterglow opens with the place you are checking already chosen, so you can see tonight's sunset or tomorrow's sunrise forecast for the same spot. A phone or tablet opens it in the same tab: tap Back to return. In a Home Screen app it opens over this app: tap **X** to come back. Afterglow also has a **Drone Preflight Checklist** button that brings you back here with its place.
 
@@ -326,7 +326,7 @@ The first time you open the app it asks **Where do you fly?** Choose **Outside U
 - **Checklist wording:** the items marked "(US)" are hidden: the TFR check, the LAANC item and the TFR recheck on site. The NOTAM item is reworded to point you to your country's aviation authority or NOTAM service. The **Local and state rules** item becomes **Local rules**, for your region.
 - **Ceiling warnings:** low-cloud notes say "check your local cloud and visibility rules" instead of quoting US rules.
 - **Night notice:** after sunset or before sunrise it says to check your local rules for night flying. The same line is printed on a saved flight record.
-- **Place search:** you can search by town, postal code (ZIP code in the USA), or enter coordinates. Add the country to search outside the USA, for example **Munich, Germany**.
+- **Place search:** you can search by town, postal code (ZIP code in the USA), or enter coordinates. Add the country to search outside the USA, for example **Munich, Germany**. If nothing is found, landmarks, parks and trailheads are looked up on OpenStreetMap, so a trail or viewpoint name can work too.
 - **Typing coordinates:** use decimal degrees like **35.50, -78.66**, or degrees, minutes and seconds like **35°30'00"N 78°39'36"W** (a W or S letter sets the sign, so no minus is needed). The compact aviation style (**353000N 0783936W**) and a pasted Google Maps or Apple Maps link work too. Short links like maps.app.goo.gl can't be read: open the link and copy the long address from the browser bar. For a spot you typed, **Map** shows it on a map, and in the USA a line under it says what community it is near.
 
 **What works worldwide**

@@ -1,0 +1,59 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "Next sunrise or sunset at home (Willow Springs NC): event and time, the Afterglow forecast score with its band word, high/mid/low cloud, marked as forecast only. Small and square first because the HomeView shows only small squares.",
+  "asked": "glance-only, small square, shows the Afterglow score, should work on the HomeView",
+  "theme": false,
+  "build": "weather",
+  "things": ["sun disc on a horizon line", "sky gradient band", "score ring", "cloud layer bars", "tripod", "compass tick"],
+  "ideas": [
+    {
+      "name": "Horizon score",
+      "body": "Big score number on a flat ground; a thin horizon line under it with a half sun disc sitting on it, sun and score number in the band color",
+      "holds": "number = score, half disc color = band, time under the line",
+      "detail": "no rays, no glow, no gradient",
+      "own": false,
+      "ground": "#FFF6EC #14161F #1B1F2B #E26A2C",
+      "type": "rounded",
+      "rows": "event name, time; three thin cloud bars H M L in medium",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "Three layers",
+      "body": "Three stacked horizontal bars for high, mid and low cloud under a small score, band color on the high bar",
+      "holds": "bar length = cloud percent, number = score",
+      "detail": "no axis, no gridlines",
+      "own": false,
+      "ground": "#F4F6FA #11141B #2A3042 #5B7CFA",
+      "type": "default",
+      "rows": "one bar per layer with its letter",
+      "fit": 3,
+      "calm": false
+    },
+    {
+      "name": "Band ring",
+      "body": "Open ring filled to the score out of 100 with the number inside, band word below",
+      "holds": "ring fill = score, color = band",
+      "detail": "no tick marks",
+      "own": false,
+      "ground": "#FAF3E8 #151821 #2C3142 #D9822B",
+      "type": "rounded",
+      "rows": "ring left, event and time right",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "Plain card",
+      "body": "White card, ink score number, gray event line, one accent color for the band word",
+      "holds": "number = score, accent word = band",
+      "detail": "no shapes at all",
+      "own": false,
+      "ground": "#FFFFFF #101114 #8A8F9C #2E7D4F",
+      "type": "default",
+      "rows": "two lines of text",
+      "fit": 4,
+      "calm": true
+    }
+  ]
+}

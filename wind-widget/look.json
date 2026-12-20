@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "Wind speed, gusts and wind at about 400 ft at home (Willow Springs NC) for drone flying; small square first for the HomeView; numbers only, no go or no-go verdict.",
+  "asked": "glance-only quarter-size, wind including gusts and 400 ft",
+  "theme": false,
+  "build": "weather",
+  "things": ["wind sock", "arrow", "anemometer", "gust bars", "compass tick", "flag"],
+  "ideas": [
+    {"name": "Horizon score", "body": "Big wind number on flat black, gusts in yellow below it, 400 ft line under", "holds": "number = wind, yellow = gusts", "detail": "no icons", "own": false, "ground": "#FFF6EC #14161F #1B1F2B #E26A2C", "type": "rounded", "rows": "three lines", "fit": 5, "calm": false},
+    {"name": "Three bars", "body": "Three thin bars for wind, gusts and 400 ft on one scale", "holds": "bar length = speed", "detail": "no axis", "own": false, "ground": "#F4F6FA #11141B #2A3042 #5B7CFA", "type": "default", "rows": "label, bar, number", "fit": 3, "calm": false},
+    {"name": "Gust ring", "body": "Ring that fills with the gust speed out of 40", "holds": "ring = gust", "detail": "no ticks", "own": false, "ground": "#FAF3E8 #151821 #2C3142 #D9822B", "type": "rounded", "rows": "ring and two lines", "fit": 3, "calm": false},
+    {"name": "Plain card", "body": "White card with ink numbers and gray labels", "holds": "numbers", "detail": "no shapes", "own": false, "ground": "#FFFFFF #101114 #8A8F9C #2E7D4F", "type": "default", "rows": "three lines", "fit": 4, "calm": true}
+  ]
+}

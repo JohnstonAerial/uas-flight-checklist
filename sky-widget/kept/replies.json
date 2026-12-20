@@ -1,0 +1,4 @@
+{
+  "https://afterglow-push-test.fisherofmen58.workers.dev/forecast?lat=35.53&lon=-78.68&format=json&event=sunrise": {"ok":true,"event":"sunrise","place":null,"lat":35.53,"lon":-78.68,"time":"2026-12-20T12:19:00.000Z","score":35,"label":"Fair","high":2,"mid":0,"low":0,"text":"Sunrise tomorrow morning at 7:19 AM: 35, Fair. High cloud 2%, mid 0%, low 0%. Forecast only."},
+  "https://afterglow-push-test.fisherofmen58.workers.dev/forecast?lat=35.53&lon=-78.68&format=json&event=sunset": {"ok":true,"event":"sunset","place":null,"lat":35.53,"lon":-78.68,"time":"2026-12-19T22:04:00.000Z","score":29,"label":"Fair","high":0,"mid":0,"low":1,"text":"Sunset tonight at 5:04 PM: 29, Fair. High cloud 0%, mid 0%, low 1%. Forecast only."}
+}

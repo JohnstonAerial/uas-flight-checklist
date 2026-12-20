@@ -1225,7 +1225,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.5.6</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.5.7</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -5136,7 +5136,7 @@ function parseCoords(q) {
 
 async function searchSite(e) {
   e.preventDefault();
-  const q = document.getElementById('wx-q').value.trim();
+  const q = document.getElementById('wx-q').value.trim().replace(/^(\d{5})[\s\-\u2010-\u2015]?\d{4}$/, '$1');   // 4.5.7: ZIP+4 searches as the 5-digit ZIP
   const out = document.getElementById('wx-results');
   if (!q) return;
   out.innerHTML = '';
@@ -5235,6 +5235,48 @@ async function searchSite(e) {
       }
     } else list = await geo(name);
     if (state) { const f = list.filter(r => r.admin1 === state); if (f.length) list = f; }
+    // 4.5.7: nothing found? Try again without a trailing generic word ("Medoc State Park" -> "Medoc"): the place database matches the start of a name
+    if (!list.length && !/^\d{5}$/.test(q)) {
+      const short = name.replace(/\s+(?:state\s+park|national\s+park|national\s+forest|national\s+monument|recreation\s+area|state\s+forest|trailhead|trail|park|overlook|viewpoint|preserve|reserve|area)$/i, '').trim();
+      if (short.length >= 3 && short.toLowerCase() !== name.toLowerCase()) {
+        try { list = await geo(short); } catch (e) { list = []; }
+        if (state) { const f = list.filter(r => r.admin1 === state); if (f.length) list = f; }
+        const OUTDOOR = { PRK: 1, RES: 1, RESN: 1, RESF: 1, FRST: 1, MT: 1, MTS: 1, CNYN: 1, LK: 1, FLLS: 1, DAM: 1, BCH: 1, CLF: 1, VLC: 1 };
+        list = list.map((r, i) => [r, i]).sort((a, b) => ((OUTDOOR[b[0].feature_code] ? 1 : 0) - (OUTDOOR[a[0].feature_code] ? 1 : 0)) || (a[1] - b[1])).map(x => x[0]);
+      }
+    }
+    // 4.5.7: the place database lacks some US ZIP codes (27592 Willow Spring, 27526 Fuquay-Varina). Only the five digits are sent, and only when nothing was found.
+    if (!list.length && /^\d{5}$/.test(q)) {
+      try {
+        const zr = await fetchT('https://api.zippopotam.us/us/' + q, 6000);
+        if (zr.ok) {
+          const z = await zr.json();
+          list = (z.places || []).slice(0, 3).map((pl, i) => ({ id: 'zip' + q + '-' + i, name: pl['place name'], admin1: pl.state, country_code: 'US', latitude: parseFloat(pl.latitude), longitude: parseFloat(pl.longitude) }))
+            .filter(r => isFinite(r.latitude) && isFinite(r.longitude));
+        }
+      } catch (e) { /* no matches */ }
+    }
+    // 4.5.7: landmarks, parks and trailheads the town database lacks come from OpenStreetMap (Nominatim). This runs only when a person presses Search and nothing was found
+    // (their rules do not allow search-as-you-type): one request a second, up to four tries: what was typed, then the name with the state after a comma, then the name with its last word or two dropped.
+    // "Middle Creek Trail St George Utah" ends up searching "Middle Creek Trail, Utah".
+    if (!list.length && !/^\d{5}$/.test(q)) {
+      out.innerHTML = ''; note('Searching more places…');
+      const clean = (t) => String(t || '').replace(/[<>&"'`]/g, '').trim();
+      const tries = [q];
+      if (state) { const w = name.split(/\s+/); for (let k = 0; k <= 2 && w.length - k >= 1; k++) tries.push(w.slice(0, w.length - k).join(' ') + ', ' + state); }
+      const seenT = new Set(), qs = tries.filter(t => { const k = t.toLowerCase(); if (seenT.has(k)) return false; seenT.add(k); return true; }).slice(0, 4);
+      for (let i = 0; i < qs.length && !list.length; i++) {
+        if (i) await new Promise(r => setTimeout(r, 1100));
+        const orq = await fetchT('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&dedupe=1&accept-language=en&q=' + encodeURIComponent(qs[i]), 9000);
+        if (!orq.ok) throw new Error('osm ' + orq.status);
+        const arr = await orq.json();
+        list = (Array.isArray(arr) ? arr : []).map(x => {
+          const a = x.address || {};
+          return { id: 'osm' + x.osm_id, name: clean(x.name || String(x.display_name || '').split(',')[0]), admin1: clean(a.state || a.region || a.province || a.county || ''), admin2: clean(a.county && a.state ? a.county : ''),
+                   country_code: String(a.country_code || '').toUpperCase(), latitude: parseFloat(x.lat), longitude: parseFloat(x.lon) };
+        }).filter(r => r.name && isFinite(r.latitude) && isFinite(r.longitude));
+      }
+    }
     list = list.slice(0, 6);
     out.innerHTML = '';
     if (!list.length) { note(region === 'intl' ? 'No matches. Try adding the country (for example Toronto, Canada), a nearby town, or coordinates like 44.50, -64.30.' : 'No matches. Try adding the country (for example Toronto, Canada), a nearby town, a ZIP code, or coordinates like 35.50, -78.66.'); return; }

@@ -97,6 +97,10 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 
 ---
 
+## What's new in v4.5.7
+
+**Place search finds more.** In **Change**, a ZIP+4 (like 27592-9259, as AutoFill fills it) now searches as the 5-digit ZIP, and ZIP codes the weather service's place list was missing are found. A search with words like "State Park" or "Trail" that finds nothing is tried again without them ("Medoc State Park" finds Medoc Mountain State Park). If that still finds nothing, landmarks, parks and trailheads are looked up on OpenStreetMap, such as the Eiffel Tower, Delicate Arch or a trail.
+
 ## What's new in v4.5.6
 
 Five new checklist items, taken from an independent flight safety investigation into reports of DJI aircraft with unexpected descents and crashes. The investigation did not find a common cause, so these items are good habits, not a reaction to any one finding.
@@ -1125,7 +1129,7 @@ Yes. There's no app to buy, no subscription, no ads and no account. It's an open
 No. It's a memory aid. The pilot in command is responsible for knowing and following the rules where they fly. The default items and limits (for example the altitude number) reflect US FAA guidance, so check your local rules and use **Customize** to change anything that doesn't fit your operation.
 
 **What information does it collect?**
-None about you. There are no accounts and no ads, and nothing in the page identifies you. Your checks, settings and notes stay in your browser's storage on your device. To show weather, the page sends the coordinates of your location (or the flight site you choose) to the free weather services listed under *Built With*, and the text you type in "Change" to look up a place. The page also uses Cloudflare Web Analytics, a privacy-focused visit counter. It counts visits and rough details like country and device type, with no cookies and no personal information, so I can see whether the checklist is being used. It's hosted on GitHub Pages, which, like any web host, keeps its own standard server logs.
+None about you. There are no accounts and no ads, and nothing in the page identifies you. Your checks, settings and notes stay in your browser's storage on your device. To show weather, the page sends the coordinates of your location (or the flight site you choose) to the free weather services listed under *Built With*, and the text you type in "Change" to look up a place. If the normal place search finds nothing, that text is also sent to OpenStreetMap's Nominatim service (and, for a US ZIP code, the five digits to Zippopotam.us) to find it. The page also uses Cloudflare Web Analytics, a privacy-focused visit counter. It counts visits and rough details like country and device type, with no cookies and no personal information, so I can see whether the checklist is being used. It's hosted on GitHub Pages, which, like any web host, keeps its own standard server logs.
 
 **Why does it ask for my location?**
 To show weather for where you are. If you say no, tap **Change** and search for a town, postal code (ZIP code in the USA) or coordinates instead.
@@ -1194,7 +1198,9 @@ Ideas for items of your own: a tracker tag in the drone or case (charged and on 
 ## Built With
 
 - Vanilla HTML, CSS, and JavaScript — no frameworks or dependencies
-- [Open-Meteo](https://open-meteo.com) — wind, gusts, wind at 400 ft, temperature, visibility, sunrise/sunset (no key required)
+- [Open-Meteo](https://open-meteo.com) — wind, gusts, wind at 400 ft, temperature, visibility, sunrise/sunset, and place search (no key required)
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) (Nominatim) — finds landmarks, parks and trailheads when the normal place search finds nothing. Map data © OpenStreetMap contributors (ODbL)
+- [Zippopotam.us](https://zippopotam.us) — finds US ZIP codes the place search is missing (only the five digits are sent)
 - [Aviation Weather Center](https://aviationweather.gov/data/api/) — METAR cloud ceiling (no key, via a small Cloudflare Worker)
 - [NOAA Space Weather](https://services.swpc.noaa.gov) — KP Index (no key required)
 - [National Weather Service](https://www.weather.gov/documentation/services-web-api) — the "Near ..." community name shown under coordinates you type (USA only, no key required)

@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "Cloud ceiling, visibility and temperature at home (Willow Springs NC) for drone flying, from the nearest fresh airport report with its name; small square first for the HomeView; numbers only, no go or no-go verdict.",
+  "asked": "glance-only quarter-size, ceiling, visibility, temperature",
+  "theme": false,
+  "build": "weather",
+  "things": ["cloud layer ladder", "altitude scale", "visibility cone", "thermometer", "airport tag", "windsock"],
+  "ideas": [
+    {"name": "Horizon score", "body": "Big ceiling number on flat black with visibility and temperature lines under it", "holds": "number = ceiling", "detail": "no icons", "own": false, "ground": "#FFF6EC #14161F #1B1F2B #E26A2C", "type": "rounded", "rows": "three lines", "fit": 5, "calm": false},
+    {"name": "Layer ladder", "body": "A tall 0 to 10,000 ft bar with a short bar for each cloud layer and the ceiling layer in yellow", "holds": "bar height = layer altitude", "detail": "no ticks", "own": false, "ground": "#F4F6FA #11141B #2A3042 #5B7CFA", "type": "default", "rows": "ladder left, numbers right", "fit": 4, "calm": false},
+    {"name": "Visibility ring", "body": "Ring that fills with visibility out of 10 miles", "holds": "ring = visibility", "detail": "no ticks", "own": false, "ground": "#FAF3E8 #151821 #2C3142 #D9822B", "type": "rounded", "rows": "ring and two lines", "fit": 3, "calm": false},
+    {"name": "Plain card", "body": "White card with ink numbers and gray labels", "holds": "numbers", "detail": "no shapes", "own": false, "ground": "#FFFFFF #101114 #8A8F9C #2E7D4F", "type": "default", "rows": "three lines", "fit": 4, "calm": true}
+  ]
+}

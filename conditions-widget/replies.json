@@ -1,0 +1,8 @@
+{
+  "https://uas-metar.fisherofmen58.workers.dev/metar?lat=35.5&lon=-78.7": [
+    {"icaoId": "KHRJ", "obsTime": 1797713100, "temp": 7.0, "dewp": 3.0, "wdir": 340, "wspd": 8, "visib": "7", "lat": 35.3799, "lon": -78.7367, "cover": "BKN", "clouds": [{"cover": "FEW", "base": 1800}, {"cover": "BKN", "base": 3500}, {"cover": "OVC", "base": 7000}]},
+    {"icaoId": "KRDU", "obsTime": 1797713460, "temp": 5.6, "dewp": -2.8, "wdir": 360, "wspd": 9, "wgst": 17, "visib": "10+", "lat": 35.8923, "lon": -78.782, "cover": "FEW", "clouds": [{"cover": "FEW", "base": 4500}]},
+    {"icaoId": "KCTZ", "obsTime": 1797712500, "temp": 8.1, "dewp": 2.7, "wdir": 350, "wspd": 5, "visib": "10+", "lat": 34.9752, "lon": -78.3628, "cover": "SCT", "clouds": [{"cover": "SCT", "base": 4700}]},
+    {"icaoId": "KW40", "obsTime": 1797712500, "temp": 7.9, "dewp": 1.9, "wdir": 360, "wspd": 9, "visib": "10+", "lat": 35.2211, "lon": -78.0404, "cover": "CLR", "clouds": []}
+  ]
+}
