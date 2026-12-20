@@ -97,6 +97,10 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 
 ---
 
+## What's new in v4.5.8
+
+**A clearer search hint.** The place box now says **Town, ZIP, or place** (**Town or place** under Outside USA), to match Afterglow's place search, since a park, landmark or trail name can work too. The line under the box says you can also type coordinates or paste a full Google or Apple Maps link.
+
 ## What's new in v4.5.7
 
 **Place search finds more.** In **Change**, a ZIP+4 (like 27592-9259, as AutoFill fills it) now searches as the 5-digit ZIP, and ZIP codes the weather service's place list was missing are found. A search with words like "State Park" or "Trail" that finds nothing is tried again without them ("Medoc State Park" finds Medoc Mountain State Park). If that still finds nothing, landmarks, parks and trailheads are looked up on OpenStreetMap, such as the Eiffel Tower, Delicate Arch or a trail.
@@ -1160,7 +1164,7 @@ Yes. It's free to fork, and you can host your own copy and change the default it
 - **No automatic sync** — saved progress and settings live only in the browser on the device you're using (and progress is cleared when it expires or when you tap Uncheck all). Use **Back up & restore** to move them to another device. Plan to use a single device per flight.
 - **No account or login** — by design. Keeps it simple, private, and free.
 - **Backup codes need a recent browser** — codes are compressed using a feature of current browsers (Chrome, Edge, Firefox and Safari from roughly 2023 on, including iOS/iPadOS 16.4 and newer). On older browsers a backup still works but the code is longer.
-- **Weather defaults to your current GPS location** — to check a different flight site, tap **Change** on the weather panel and search for a town, postal code (ZIP code in the USA), or coordinates. Place search works best for towns and cities; for a specific job site, use a nearby town or enter coordinates. Cloud ceiling comes from the nearest METAR station, which can be several miles from the site (the station is shown on the panel). The **Radar — NWS** button opens the national map.
+- **Weather defaults to your current GPS location** — to check a different flight site, tap **Change** on the weather panel and search for a town, postal code (ZIP code in the USA), a place name such as a park or landmark, or coordinates or a pasted map link. For a specific job site, a nearby town, coordinates or a map link is most exact. Cloud ceiling comes from the nearest METAR station, which can be several miles from the site (the station is shown on the panel). The **Radar — NWS** button opens the national map.
 - **Cloud ceiling depends on the METAR proxy** — if it is unreachable the Cloud Ceiling tile shows "No METAR data" and everything else still works.
 - **Altitude and speed limits** — defaults shown are US FAA limits, and cloud ceiling depends on a nearby airport's weather report, which can be missing in areas with few airports. Always verify the regulations for your country and airspace class, and use Customize to hide or replace items that don't match.
 - **Printing needs a browser** — **Print** works in Safari, other browsers and on computers, but not in the iPhone or iPad Home Screen app, because iOS doesn't allow printing from there. Open the page in Safari to print, or tap **PDF**, which works in the Home Screen app

@@ -1225,7 +1225,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.5.7</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.5.8</p>
     </div>
     <div class="hdr-actions">
       <a class="hdr-help hdr-coffee" href="https://buymeacoffee.com/JohnstonAerial" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg class="hlp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5.5A5 5 0 0 1 12 19.5H9A5 5 0 0 1 4 14.5z" fill="#F5B83D"/><path d="M17 10.5h1.6a2.6 2.6 0 0 1 0 5.2H16.6" fill="none" stroke="#F5B83D" stroke-width="1.8"/><path d="M8 3.2c-.8 1 .8 1.6 0 2.8M12 3.2c-.8 1 .8 1.6 0 2.8" stroke="#b8c0cc" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Buy me a coffee</a>
@@ -1275,10 +1275,10 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="wx-loc-near" id="wx-loc-near" hidden></div>
   <div class="wx-picker" id="wx-picker" hidden>
     <form class="wx-search" onsubmit="searchSite(event)">
-      <input id="wx-q" type="search" placeholder="Town, ZIP, or lat, lon" autocomplete="off" autocapitalize="words" enterkeyhint="search">
+      <input id="wx-q" type="search" placeholder="Town, ZIP, or place" autocomplete="off" autocapitalize="words" enterkeyhint="search">
       <button type="submit">Search</button>
     </form>
-    <div class="wx-q-hint" id="wx-q-hint">Or type coordinates, like <b>35.50, -78.66</b> (degrees, minutes, seconds work too)</div>
+    <div class="wx-q-hint" id="wx-q-hint">Or type coordinates, like <b>35.50, -78.66</b> (degrees, minutes, seconds work too), or paste a full Google or Apple Maps link</div>
     <div id="wx-results"></div>
     <div class="wx-chips" id="wx-chips"></div>
   </div>
@@ -2392,8 +2392,8 @@ function applyRegion(r, changeUnits) {
   document.body.classList.toggle('intl', intl);
   document.querySelectorAll('.item[data-region="us"]').forEach(it => it.classList.toggle('region-hidden', intl));
   document.querySelectorAll('.item[data-orig]').forEach(it => { it.querySelector('.item-text').textContent = intl ? it.dataset.intl : it.dataset.orig; });
-  const q = document.getElementById('wx-q'); if (q) q.placeholder = intl ? 'Town or lat, lon' : 'Town, ZIP, or lat, lon';
-  const qh = document.getElementById('wx-q-hint'); if (qh) qh.innerHTML = intl ? 'Or type coordinates, like <b>44.50, -64.30</b> (degrees, minutes, seconds work too). Postal codes may not be found: use a town or coordinates.' : 'Or type coordinates, like <b>35.50, -78.66</b> (degrees, minutes, seconds work too)';
+  const q = document.getElementById('wx-q'); if (q) q.placeholder = intl ? 'Town or place' : 'Town, ZIP, or place';
+  const qh = document.getElementById('wx-q-hint'); if (qh) qh.innerHTML = intl ? 'Or type coordinates, like <b>44.50, -64.30</b> (degrees, minutes, seconds work too), or paste a full Google or Apple Maps link. Postal codes may not be found: use a town or coordinates.' : 'Or type coordinates, like <b>35.50, -78.66</b> (degrees, minutes, seconds work too), or paste a full Google or Apple Maps link';
   document.querySelectorAll('.region-sel').forEach(sel => { sel.value = r; });
   const card = document.getElementById('region-card'); if (card) card.remove();
   if (changeUnits && r !== prev) { try { localStorage.setItem('uasWindUnit', intl ? 'kmh' : 'mph'); } catch (e) {} if (typeof wlSync === 'function') wlSync(); }   // wind starts in the usual unit for the country chosen
