@@ -413,7 +413,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .progress-card { flex-wrap: wrap; padding: 12px 14px; gap: 10px; }
   .progress-info { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 8px; }
   .progress-info .progress-label { margin-top: 0; flex: 1 1 0; min-width: 7.5em; }
-  .newbar { display: flex; align-items: flex-start; gap: 10px; margin: 10px 12px 0; padding: 10px 6px 10px 12px; background: var(--card); border: 1px solid var(--link); border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--text); text-align: left; }   /* 4.4.17: one-time "New" bar after an update */
+  .newbar { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: calc(100% - 32px); max-width: 576px; margin: 10px auto 0; padding: 6px 6px 6px 12px; background: var(--card); border: 1px solid var(--link); border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--text); text-align: left; }   /* 4.4.17: one-time "New" bar after an update */
   .newbar .nb-t { flex: 1 1 auto; min-width: 0; }
   .newbar .nb-t a { color: var(--link); font-weight: 600; white-space: nowrap; }
   .newbar .nb-x { flex: 0 0 auto; font: inherit; font-size: 16px; line-height: 1; min-width: 34px; min-height: 34px; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
@@ -1250,7 +1250,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-loc-btns { align-items: center; gap: 2px; }
   .wx-loc-btns .wx-refresh { min-width: 44px; min-height: 44px; padding: 0; color: var(--link); }
   .wx-refresh svg { width: 20px; height: 20px; }
-  .wx-loc-btns .wx-loc-btn { min-height: 44px; border: 0; padding: 0 0 0 6px; font-size: 14px; }
+  .wx-loc-btns .wx-loc-btn { min-height: 44px; border: 0; padding: 0 0 0 6px; font-size: 14px; white-space: nowrap; }
+  .wx-loc .wx-loc-label { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; padding-left: 1.75em; text-indent: -1.75em; }   /* 4.6.1: a long place name takes a second line */
   .wx-loc-near { margin: -8px 0 10px 2px; }
   .wx-loc-map { display: inline-block; padding: 12px 2px 4px; font-size: 13px; color: var(--link); text-decoration: none; }
   .wx-loc-map[hidden] { display: none; }
@@ -1547,6 +1548,9 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .sx button, .sx select { font-family: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     .sx-h { margin: 18px 4px 7px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
     .sx > .sx-h:first-child { margin-top: 4px; }
+    .sx-h.sx-wu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; margin: 12px 4px 5px; }   /* 4.6.1: Wind, with its unit beside it */
+    .sx-wu .sx-us { font-weight: 400; } .sx-wu .ws-chip { margin-left: 4px; }
+    .sx-wu .ws-chip .ws-sel { font-size: 13px; min-height: 32px; padding: 3px 20px 3px 11px; border-radius: 999px; }
     .sx-t { margin: 0 4px 12px; font-size: 20px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
     .sx-c { background: var(--card); border-radius: 16px; padding: 0 15px; margin: 0 0 8px; }
     .sx-n { margin: 0 4px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); overflow-wrap: anywhere; }
@@ -1643,6 +1647,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-sug .sp-go svg { flex: none; width: 20px; height: 20px; margin: 0; }
   .wx-sug .sp-row { display: flex; align-items: center; } .wx-sug .sp-go + .sp-go { border-top: 1px solid var(--border); } .wx-sug .sp-row + .sp-row { border-top: 1px solid var(--border); }
   .wx-sug .sp-x { flex: none; min-width: 42px; min-height: 46px; padding: 0 6px; font-size: 16px; text-align: center; color: var(--text-muted); }
+  .wx-sug .sp-s { flex: none; display: flex; align-items: center; width: 32px; min-height: 46px; padding: 0 0 0 2px; color: var(--link); background: none; cursor: pointer; } .wx-sug .sp-s svg { width: 20px; height: 20px; margin: 0; } .wx-sug .sp-s + .sp-go { padding-left: 0; }   /* 4.6.1: star on recent places */
+  .wx-sug .sp-all { padding-left: 32px; color: var(--link); border-top: 1px solid var(--border); }
   .wx-sug .sp-name { gap: 6px; padding: 6px 0; } .wx-sug .sp-name input { flex: 1 1 auto; width: 0; min-width: 0; height: 42px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 16px; }
   .wx-sug .sp-ok { flex: none; min-height: 42px; padding: 0 14px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; } .wx-sug .sp-name .sp-x { font-size: 13.5px; }
   .shot-tag .x { margin-left: 7px; font-size: .85em; opacity: .85; }   /* 4.6.0 */
@@ -1665,7 +1671,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.6.0</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.6.1</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -1705,7 +1711,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div id="wx-sr" class="sr-only" role="status" aria-live="polite"></div>
   <div class="wx-loc">
     <span class="wx-loc-label"><span id="pin-ico"></span> <span id="wx-loc-name">My location</span></span>
-    <span class="wx-loc-btns"><button type="button" class="wx-refresh" onclick="loadWeather()" aria-label="Refresh the weather"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20.4 2.8v4.6h-4.6"/></svg></button><button type="button" class="wx-loc-btn" onclick="toggleLocPicker()">Change</button></span>
+    <span class="wx-loc-btns"><button type="button" class="wx-refresh" onclick="loadWeather()" aria-label="Refresh the weather"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20.4 2.8v4.6h-4.6"/></svg></button><button type="button" class="wx-loc-btn" onclick="toggleLocPicker()">Change or save</button></span>
   </div>
   <div class="wx-loc-near" id="wx-loc-near" hidden></div>
   <div class="wx-upd" id="wx-upd" hidden></div>
@@ -5475,28 +5481,36 @@ function updateLocLabel() {
   // 4.3.5: a Map link for a searched or typed spot, so you can see where it is
   const mp = document.getElementById('wx-loc-map');
   if (mp) {
-    if (site && isFinite(site.lat) && isFinite(site.lon)) { const ll = Number(site.lat).toFixed(5) + ',' + Number(site.lon).toFixed(5);
+    const at = site || (goodKey === 'gps' ? lastCoords : null), nm = site ? site.name : 'My location';   // 4.6.1: My location too, once the phone has given a position
+    if (at && isFinite(at.lat) && isFinite(at.lon)) { const ll = Number(at.lat).toFixed(5) + ',' + Number(at.lon).toFixed(5);
       // iPhone and iPad: Apple Maps opens straight into the Maps app (Google Maps asks first); everything else: Google Maps
       const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      mp.href = apple ? 'https://maps.apple.com/?ll=' + ll + '&q=' + encodeURIComponent(site.name) : 'https://www.google.com/maps/search/?api=1&query=' + ll; mp.setAttribute('aria-label', 'Show ' + site.name + ' on a map (opens in a new tab)'); mp.hidden = false; }
+      mp.href = apple ? 'https://maps.apple.com/?ll=' + ll + '&q=' + encodeURIComponent(nm) : 'https://www.google.com/maps/search/?api=1&query=' + ll; mp.setAttribute('aria-label', 'Show ' + nm + ' on a map (opens in a new tab)'); mp.hidden = false; }
     else { mp.hidden = true; mp.removeAttribute('href'); }
   }
 }
 
+// 4.6.1: the link says Close while the list is open; Esc closes it too
+function locBtnSync() { const b = document.querySelector('.wx-loc-btns .wx-loc-btn'), o = !document.getElementById('wx-picker').hidden; if (b) { b.textContent = o ? 'Close' : 'Change or save'; b.setAttribute('aria-expanded', String(o)); } }
+document.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.defaultPrevented) return; const p = document.getElementById('wx-picker'); if (p && !p.hidden && p.offsetParent && (document.activeElement === document.body || p.parentElement.contains(document.activeElement))) { if (spotEdit >= 0 || spotNew) { renderChips(); return; } toggleLocPicker(); const b = document.querySelector('.wx-loc-btns .wx-loc-btn'); if (b) b.focus(); } });
 function toggleLocPicker() {
   const picker = document.getElementById('wx-picker');
-  picker.hidden = !picker.hidden;
+  picker.hidden = !picker.hidden; spotAll = false; locBtnSync();
   if (!picker.hidden) { renderChips(); if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches && (recentSites.length || loadSpots().length))) document.getElementById('wx-q').focus(); }   // on a phone the keyboard would hide the saved spots
 }
 
-// 4.6.0: saved spots, like Afterglow's: up to 10, kept on this device and in Back up and restore. Named places save at once; where you are standing (or bare coordinates) asks for a name first.
-const SPOTS_KEY = 'uasSpots', SPOTS_MAX = 10;
+// 4.6.0: saved spots, like Afterglow's: up to 50, kept on this device and in Back up and restore. Named places save at once; where you are standing (or bare coordinates) asks for a name first.
+const SPOTS_KEY = 'uasSpots', SPOTS_MAX = 50, SPOT_USE = 'uasSpotUse';
 const spotName = t => String(t == null ? '' : t).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
 function loadSpots() { const a = recall(SPOTS_KEY, []); return Array.isArray(a) ? a.filter(x => x && x.name && typeof x.lat === 'number' && typeof x.lon === 'number' && isFinite(x.lat) && isFinite(x.lon)).slice(0, SPOTS_MAX) : []; }
 function spotAt(lat, lon) { return loadSpots().findIndex(x => Math.abs(x.lat - lat) < 0.001 && Math.abs(x.lon - lon) < 0.001); }   // about 100 m
+// 4.6.1: the spots used last come first. Kept apart from the spots, so using one does not count as a change to back up
+const spotKey = x => x.lat.toFixed(4) + ',' + x.lon.toFixed(4);
+function spotUsed(x) { const k = spotKey(x), a = recall(SPOT_USE, []); store(SPOT_USE, [k].concat((Array.isArray(a) ? a : []).filter(y => y !== k)).slice(0, SPOTS_MAX)); }
+function spotOrder(list) { const a = recall(SPOT_USE, []), r = x => { const i = Array.isArray(a) ? a.indexOf(spotKey(x[0])) : -1; return i < 0 ? 999 : i; }; return list.sort((x, y) => r(x) - r(y) || y[1] - x[1]); }
 function writeSpots(a) { store(SPOTS_KEY, a.slice(0, SPOTS_MAX)); }
-function addSpot(name, lat, lon, cc) { const a = loadSpots(), n = spotName(name); if (!n || a.length >= SPOTS_MAX) return false; const o = { name: n, lat: lat, lon: lon }; if (cc) o.cc = cc; a.push(o); writeSpots(a); return true; }
-let spotEdit = -1, spotNew = null;   // the spot being renamed; the unnamed place waiting for a name
+function addSpot(name, lat, lon, cc) { const a = loadSpots(), n = spotName(name); if (!n || a.length >= SPOTS_MAX) return false; const o = { name: n, lat: lat, lon: lon }; if (cc) o.cc = cc; a.push(o); writeSpots(a); spotUsed(o); return true; }
+let spotAll = false, spotEdit = -1, spotNew = null;   // the spot being renamed; the unnamed place waiting for a name
 function renderChips(keep) {
   // Under the search box: use my location, save this spot, saved spots, recent places. Typing filters the names
   const box = document.getElementById('wx-chips'), q = document.getElementById('wx-q');
@@ -5520,11 +5534,11 @@ function renderChips(keep) {
     if (spotNew) {
       list.append(nameRow('', 'Name this spot', n => { const w = spotNew; if (!addSpot(n, w.lat, w.lon, w.cc)) return; if (site && w.site) spotLabel(n); recToast('\u2713 Saved: ' + n + (w.acc > 200 ? '. Your phone gave a rough position, off by up to ' + (isMetric() ? (w.acc / 1000).toFixed(1) + ' km' : (w.acc / 1609.34).toFixed(1) + ' mi') : ''), w.acc > 200 ? 7000 : 2500); renderChips(); }));
     } else if (!t && !(site && spotAt(site.lat, site.lon) >= 0)) {
-      if (spots.length >= SPOTS_MAX) list.append(el('div', 'sp-note', 'Ten spots are saved. Remove one to save another.'));
+      if (spots.length >= SPOTS_MAX) list.append(el('div', 'sp-note', '50 spots are saved. Remove one to save another.'));
       else if (site) list.append(go(STAR(), 'Save this spot', () => { if (bare) { spotNew = { lat: site.lat, lon: site.lon, cc: site.cc, site: 1 }; renderChips(true); } else { addSpot(site.name, site.lat, site.lon, site.cc); renderChips(); } }));
       else list.append(go(STAR(), 'Save where I\u2019m standing', e => spotHere(e.currentTarget)));
     }
-    const sp = spots.map((x, i) => [x, i]).filter(x => hit(x[0].name));
+    const sp = spotOrder(spots.map((x, i) => [x, i]).filter(x => hit(x[0].name))), more = !t && !spotAll && sp.length > 6 ? sp.length : 0; if (more) sp.length = 5;
     if (sp.length) list.append(el('div', 'sp-h', 'Saved spots'));
     sp.forEach(x => {
       const r = x[0], i = x[1];
@@ -5534,9 +5548,20 @@ function renderChips(keep) {
       rm.onclick = () => { if (!confirm('Remove "' + r.name + '" from your saved spots?')) return; const a = loadSpots(); a.splice(i, 1); writeSpots(a); renderChips(); };
       w.append(go(STAR(1), r.name, () => chooseSite(r)), ed, rm); list.append(w);
     });
+    if (more) { const b = el('button', 'sp-go sp-all', 'Show all ' + more); b.onclick = () => { spotAll = true; draw(); }; list.append(b); }
     const rec = recentSites.filter(r => hit(r.name) && spotAt(r.lat, r.lon) < 0);
     if (rec.length) list.append(el('div', 'sp-h', 'Recent places'));
-    rec.forEach(r => list.append(go('', r.name, () => chooseSite(r))));
+    rec.forEach(r => {   // 4.6.1: a star saves it, the X clears it from the list
+      const w = el('div', 'sp-row'), st = el('button', 'sp-s'), rm = el('button', 'sp-x', '\u2715'); st.innerHTML = STAR(); st.setAttribute('aria-label', 'Save ' + r.name); rm.setAttribute('aria-label', 'Clear ' + r.name + ' from recent places');
+      const here = !!site && Math.abs(site.lat - r.lat) < 0.001 && Math.abs(site.lon - r.lon) < 0.001;
+      st.onclick = () => {
+        if (loadSpots().length >= SPOTS_MAX) { recToast('50 spots are saved. Remove one to save another.', 3500); return; }
+        if (/^-?\d+(\.\d+)?, -?\d+(\.\d+)?$/.test(String(r.name))) { q.value = ''; spotNew = { lat: r.lat, lon: r.lon, cc: r.cc, site: here ? 1 : 0 }; renderChips(true); return; }   // bare coordinates: ask for a name
+        if (addSpot(r.name, r.lat, r.lon, r.cc)) { recToast('\u2713 Saved: ' + r.name, 2500); draw(); }
+      };
+      rm.onclick = () => { recentSites = recentSites.filter(x => x !== r); store('wxRecent', recentSites); draw(); };
+      w.append(st, go('', r.name, () => chooseSite(r)), rm); list.append(w);
+    });
     list.hidden = !list.children.length;
   };
   q.oninput = () => { if (spotNew || spotEdit >= 0) { spotNew = null; spotEdit = -1; } draw(); };
@@ -5560,7 +5585,8 @@ function chooseSite(s) {
     recentSites = [s, ...recentSites.filter(r => Math.abs(r.lat - s.lat) > 0.01 || Math.abs(r.lon - s.lon) > 0.01)].slice(0, 10);
     store('wxRecent', recentSites);
   }
-  document.getElementById('wx-picker').hidden = true;
+  document.getElementById('wx-picker').hidden = true; locBtnSync();
+  if (s && typeof s.lat === 'number') { const k = spotAt(s.lat, s.lon); if (k >= 0) spotUsed(loadSpots()[k]); }
   document.getElementById('wx-results').innerHTML = '';
   document.getElementById('wx-q').value = '';
   loadWeather();
@@ -5761,7 +5787,11 @@ async function searchSite(e) {
         const arr = await orq.json();
         list = (Array.isArray(arr) ? arr : []).map(x => {
           const a = x.address || {};
-          return { id: 'osm' + x.osm_id, name: clean(x.name || String(x.display_name || '').split(',')[0]), admin1: clean(a.state || a.region || a.province || a.county || ''), admin2: clean(a.county && a.state ? a.county : ''),
+          // a street address has no name of its own, and a street needs its town: "116 Bay State Road, Boston"
+      const town = a.city || a.town || a.village || a.hamlet || a.municipality || '', num = !x.name && a.house_number && a.road;
+      const base = num ? a.house_number + ' ' + a.road : (x.name || String(x.display_name || '').split(',')[0]);
+      const nm = clean(base + (town && (num || x.category === 'highway') && !base.includes(town) ? ', ' + town : ''));
+          return { id: 'osm' + x.osm_id, name: nm, admin1: clean(a.state || a.region || a.province || a.county || ''), admin2: clean(a.county && a.state ? a.county : ''),
                    country_code: String(a.country_code || '').toUpperCase(), latitude: parseFloat(x.lat), longitude: parseFloat(x.lon) };
         }).filter(r => r.name && isFinite(r.latitude) && isFinite(r.longitude));
       }
@@ -5818,17 +5848,17 @@ async function loadWeather() {
   if (site) { renderWeather(site.lat, site.lon); return; }
 
   if (!navigator.geolocation) {
-    body.innerHTML = '<div class="wx-status wx-alert">Location not available on this device. Tap Change to pick a flight site.</div>';
-    srSay('Location not available on this device. Tap Change to pick a flight site.');
+    body.innerHTML = '<div class="wx-status wx-alert">Location not available on this device. Tap Change or save to pick a flight site.</div>';
+    srSay('Location not available on this device. Tap Change or save to pick a flight site.');
     return;
   }
 
   navigator.geolocation.getCurrentPosition(
     (pos) => renderWeather(pos.coords.latitude, pos.coords.longitude),
     (err) => {
-      const msg = err && err.code === 1 ? 'Location permission denied — enable it, or tap Change to pick a flight site.'
-        : err && err.code === 3 ? 'Your location is taking too long to find. Tap Refresh to try again, or tap Change to pick a flight site.'
-        : 'Your location isn\'t available right now. Tap Refresh to try again, or tap Change to pick a flight site.';
+      const msg = err && err.code === 1 ? 'Location permission denied — enable it, or tap Change or save to pick a flight site.'
+        : err && err.code === 3 ? 'Your location is taking too long to find. Tap Refresh to try again, or tap Change or save to pick a flight site.'
+        : 'Your location isn\'t available right now. Tap Refresh to try again, or tap Change or save to pick a flight site.';
       body.innerHTML = '<div class="wx-status wx-warn">' + msg + '</div>';
       srSay(msg);
     },
@@ -6249,7 +6279,7 @@ async function renderWeather(lat, lon, attempt = 1) {
         refreshAge();
       };
       lastDraw = draw;
-      goodDraw = draw; goodKey = site ? site.lat + ',' + site.lon : 'gps'; lastCoords = { lat: lat, lon: lon };
+      goodDraw = draw; goodKey = site ? site.lat + ',' + site.lon : 'gps'; lastCoords = { lat: lat, lon: lon }; if (!site) updateLocLabel();
       body.style.opacity = '';
       draw();
       srSay('Weather updated. ' + ((document.querySelector('#cond-verdict .cv-t') || {}).textContent || '').trim() + '. Wind ' + (metarData2 && metarData2.wind ? (() => { const w = metarData2.wind, m = Math.round(w.mph), g = w.gust != null && Math.round(w.gust) > m ? Math.round(w.gust) : null; return fmtSpeedNum(m) + (g ? ', gusting ' + fmtSpeedNum(g) : '') + ' ' + speedUnit() + ' at ' + w.station + (windOk ? '; model for your spot ' + fmtSpeedNum(windMph) + (gustMph ? ', gusting ' + fmtSpeedNum(gustMph) : '') : ''); })() : (windOk ? fmtSpeedNum(windMph) + (gustMph ? ', gusting ' + fmtSpeedNum(gustMph) : '') + ' ' + speedUnit() : 'unavailable')) + '. Cloud ceiling ' + (metarData2 ? ceilingText(ceilFt, m) : 'unavailable') + '. Precipitation ' + precipBlock().val + '.');
@@ -7348,7 +7378,9 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       if (inUse) out.push(E('p', 'sx-n sx-in', '\u2713 In use on Conditions'));
       else { const b = E('button', 'sx-r sx-a', '<span class="n">Use ' + (d ? 'this drone' : 'these limits') + ' on Conditions</span>'); b.type = 'button'; b.onclick = () => { use(id); draw(); }; out.push(card(b)); }
       const f = () => WIND_UNITS[windUnitKey()].f, wset = (k, v) => { const c = windOf(D()).u; c[k] = v == null ? null : Math.round(v / f() * 10) / 10; put(id, 'uasWindLimits', c); }, wo = { min: () => 1, max: () => 200, by: () => windUnitKey() === 'ms' ? 0.5 : 1 };
-      out.push(head('Wind'), card(step('rd', 'Sustained', speedUnit, () => String(fmtSpeedNum(windOf(D()).w)), v => wset('w', v), wo), step('rd', 'Gusts', speedUnit, () => String(fmtSpeedNum(windOf(D()).g)), v => wset('g', v), wo)),
+      const wh = head('Wind'), wu = E('span', 'sx-us', 'Show wind in ' + windChipHtml()); wh.classList.add("sx-wu"); wh.append(wu);
+      wu.querySelector('select').onchange = e => { windUnitSet(e.target.value); sync(); };   // same choice as on Conditions; only the way the limits are shown changes
+      out.push(wh, card(step('rd', 'Sustained', speedUnit, () => String(fmtSpeedNum(windOf(D()).w)), v => wset('w', v), wo), step('rd', 'Gusts', speedUnit, () => String(fmtSpeedNum(windOf(D()).g)), v => wset('g', v), wo)),
         note(() => { const w = windOf(D()); return 'Red at your limit. Amber starts at about two thirds: ' + fmtSpeedNum(w.w * 2 / 3) + ' and ' + fmtSpeedNum(w.g * 2 / 3) + ' ' + speedUnit() + '.'; }));
       const tset = (k, v) => { const x = D(), t = tempOf(x), c = t.u; let n = v == null ? null : Math.round((isMetric() ? v * 9 / 5 + 32 : v) * 10) / 10;
           if (n != null && k === 'cr') n = Math.min(n, t.ca); if (n != null && k === 'hr') n = Math.max(n, t.ha); c[k] = n; put(id, 'uasTempLimits', c); },
@@ -7424,8 +7456,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Weather and limits', [
       ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
       ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading, or <b>Expand all</b>, to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
-      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list.'],
-      ['How do I save a spot?', 'Tap <b>Change</b>, then <b>Save this spot</b>. With My location showing, it saves where you are standing and asks for a name. You can keep 10. Tap the pencil to rename one. The name also fills in as the site on your flight records.'],
+      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list; tap the \u2715 to clear one.'],
+      ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. Or tap the star beside a recent place. With My location showing, it saves where you are standing and asks for a name. You can keep 50; the ones you used last come first. Tap the pencil to rename one. The name also fills in as the site on your flight records.'],
       ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
       ['How do I add or switch drones?', 'In <b>Drones &amp; limits</b>, tap <b>Add a drone</b> and give it a name. Tap a drone to use its limits. Once you have added one, you can also switch under the place name on <b>Conditions</b>.', 'Open Drones & limits', 'drones'],
       ['What is Kp, and can I turn it off?', 'Kp measures how disturbed the Earth\u2019s magnetic field is. A high Kp can affect GPS and the compass. You can turn it off, but then you get no warning, even in a solar storm.', 'Open the Kp switch', 'drones', 'kp'],
@@ -7447,7 +7479,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   const NEWS = [
     ['A cleaner look', 'One card at the top tells you if the weather is within your limits, and why not. Tap any reading for the details.'],
     ['Update time at the top', 'See when the weather was last updated, right under the place name.'],
-    ['Saved spots', 'Keep up to 10 places under Change, with your own names. You can save where you are standing, too.'],
+    ['Saved spots', 'Keep up to 50 places under Change or save, with your own names. You can save where you are standing, too.'],
     ['Airspace has its own page', 'The chart, FAA map, TFR and NOTAM links are one tap from the weather.'],
     ['An easier checklist', 'Only the section you are on stays open, and checked items get shorter. Customize and Uncheck all are under the three dots.'],
     ['Simpler Settings', 'Short rows, with a page for each drone\u2019s limits. You can turn Kp off there.'],
@@ -7999,7 +8031,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       total ? ['Uncheck all', function () { done.clear(); delete ticks[c.id]; jset(TKEY, ticks); S.boxes(function (b) { b.checked = false; }); upd(); S.start(); }] : null,
       ['Remove this card', function () { removeCard(c); }, 'bad']]);
     var br = el('div', 'shot-head'); br.appendChild(bk);
-    var xa = el('button', 'x-all', 'Expand all'), det = function () { return Array.prototype.slice.call(wrap.querySelectorAll('details')); }, allOn = function () { var a = det(); return !!a.length && a.every(function (d) { return d.open; }); }; xa.type = 'button';   // 4.6.0s
+    var xa = el('button', 'x-all', 'Expand all'), det = function () { return Array.prototype.slice.call(wrap.querySelectorAll('details')); }, allOn = function () { var a = det(); return !!a.length && a.every(function (d) { return d.open; }); }; xa.type = 'button';   // 4.6.0
     xa.onclick = function () { S.all(!allOn()); xName(xa, allOn()); }; if (c.sections.length > 1) br.appendChild(xa); wrap.addEventListener('toggle', function () { xName(xa, allOn()); }, true);
     br.appendChild(mn.b); wrap.appendChild(br); wrap.appendChild(mn.m);
     cardHead(wrap, c); cardKey(wrap, c);

@@ -103,7 +103,7 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 
 - **One card tells you about the weather.** At the top of **Conditions** it says if the weather is within your limits, and why not if it isn't. Tap any reading for its details, or **Expand all**. It is about weather only. It doesn't know the airspace.
 - **Update time under the place name**, so you can see how old the weather is without scrolling.
-- **Saved spots.** Under **Change**, keep up to 10 places with your own names, including where you are standing. The name fills in as the site on your flight records.
+- **Saved spots.** Under **Change or save**, keep up to 50 places (10 before 4.6.1) with your own names, including where you are standing. The name fills in as the site on your flight records.
 - **Airspace has its own page** with the chart, FAA map, TFR, NOTAM and live air traffic links.
 - **An easier checklist.** Only the section you are on stays open and checked items get shorter. **Customize this list** and **Uncheck all** are under the three dots beside the progress bar. **Expand all** opens every section.
 - **Simpler Settings.** Short rows instead of a long page, with **Drones & limits** on its own page. **Default** is now called **Any drone**. You can turn **Kp** off there, but then you get no Kp warning.
@@ -111,6 +111,15 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 - **Help inside the app.** Help, What's new, Back up & restore, feedback and About are under the three dots at the top right. These replace the gold Help button and the links at the bottom of each page.
 - **Clearer backup messages.** They show beside the button you tapped, and a restore lists what came back.
 - **Fixed:** golden hour no longer stops at midnight in the far north, and "Sun is down" no longer shows there while the sun is up.
+
+**Added in 4.6.1**
+
+- **Room for 50 saved spots**, enough for one per job. The ones you used last come first, five show until you tap **Show all**, and typing in the search box looks through all of them.
+- **Change or save.** That is the new name of the **Change** link, so you can tell it also saves. While the list is open it says **Close**, and on a computer **Esc** closes it too.
+- **A star and an ✕ on recent places.** Tap the ☆ to save one, or the ✕ to clear it from the list.
+- **The wind unit is easier to find.** **Show wind in** is now on the drone limits page as well as in the Wind details.
+- **See this spot on a map** now works for **My location** too.
+- **Full street addresses in search results,** with the house number, street and town. Long place names take a second line.
 
 ## What's new in v4.5.8
 
@@ -1062,7 +1071,7 @@ Version 3 is a major update built around making the checklist *yours*:
   - The best window of the next 12 daylight hours, worked out from your own Wind limit
 - **Color-coded cards** — green means fine, orange means caution, red means serious. The wind card turns orange at about two-thirds of your wind limit and red at the limit (by default 23 mph sustained or 25 mph gusts; you can set your own in Settings). The cloud ceiling turns orange below 1,000 ft and red at 500 ft or lower (Cannot fly). Visibility is green at 3 statute miles (SM) or more and red below 3 SM. KP index turns orange at 4 and red at 5 unless you set your own in Settings. Temperature is orange at 40 °F or below and 95 °F or above, and red at 14 °F or below and 104 °F or above, unless you set your own in Settings. Fog risk is orange and turns red only when visibility is also under 3 miles. Precipitation is red when radar, an airport report or the forecast confirm it, and orange on radar echoes or a forecast alone
 - **Night notice** — after sunset or before sunrise, the weather card reminds you what night flying needs (in the USA, an anti-collision light visible for 3 miles; elsewhere, check your local rules), and the reminder is printed on the saved flight record
-- **Choose your flight site** — check weather for where you're going, not just where you are; recent sites are remembered on your device, and you can save up to 10 spots with your own names
+- **Choose your flight site** — check weather for where you're going, not just where you are; recent sites are remembered on your device, and you can save up to 50 spots with your own names
 - **One-tap buttons** for TFRs, NOTAMs, and NWS Radar (see [How-to guides](HOW-TO.md#check-tfrs-and-notams-before-you-fly-usa) for how to read them)
 - **Progress tracker** — percentage complete per tab, with a **ready to fly** banner when your pre-flight sections are done and a **flight complete** banner when everything is
 - **Works outside the USA** — the first time you open it, choose **USA** or **Outside USA**. Choosing outside the USA hides the items marked "(US)" (TFR and LAANC checks and the TFR recheck on site), rewords the NOTAM item so it isn't tied to a US website, hides the FAA buttons on the Airspace page (SkyVector stays, and countries with their own drone resource get a button, such as Australia, Argentina, France, Belgium, the UK and Canada), and switches the weather to metric. Change it any time in **Settings**
@@ -1127,7 +1136,7 @@ Or simply download `index.html` and open it locally in any browser. The weather 
 
 1. Open the checklist on your device before your flight
 2. Select the tab that matches your mission type
-3. Review the **Preflight Conditions** panel — tap **↻ Refresh** to update weather. It shows your current location by default; tap **Change** to look up a different flight site, and **Use my location** to switch back
+3. Review the **Preflight Conditions** panel — tap **↻ Refresh** to update weather. It shows your current location by default; tap **Change or save** to look up a different flight site, and **Use my location** to switch back
 4. Tap each item to check it off as you complete it
 5. Press and hold an item for a menu: **Needs attention** (amber) or **N/A for this flight** (greyed, not counted). Tap a flagged item once it's resolved to check it off, or press and hold it again to clear the flag. Tap an N/A item to put it back
 6. When you check off the last item in a section, it folds itself and the next unfinished section opens. Tap any header to open a section again. A section with a flagged item stays open until the flag is resolved
@@ -1151,7 +1160,7 @@ No. It's a memory aid. The pilot in command is responsible for knowing and follo
 None about you. There are no accounts and no ads, and nothing in the page identifies you. Your checks, settings and notes stay in your browser's storage on your device. To show weather, the page sends the coordinates of your location (or the flight site you choose) to the free weather services listed under *Built With*, and the text you type in "Change" to look up a place. If the normal place search finds nothing, that text is also sent to OpenStreetMap's Nominatim service (and, for a US ZIP code, the five digits to Zippopotam.us) to find it. The page also uses Cloudflare Web Analytics, a privacy-focused visit counter. It counts visits and rough details like country and device type, with no cookies and no personal information, so I can see whether the checklist is being used. It's hosted on GitHub Pages, which, like any web host, keeps its own standard server logs.
 
 **Why does it ask for my location?**
-To show weather for where you are. If you say no, tap **Change** and search for a town, postal code (ZIP code in the USA) or coordinates instead.
+To show weather for where you are. If you say no, tap **Change or save** and search for a town, postal code (ZIP code in the USA) or coordinates instead.
 
 **Does it work offline?**
 Yes. Open it once with a connection and it opens again with none, and your checks keep saving. Live weather, radar, KP index, airport reports and place search need a connection. When you're back online the app loads the newest version. On an iPhone or iPad, open the Home Screen icon once with a signal too, since it keeps its own storage. See [Use it with no signal](HOW-TO.md#use-it-with-no-signal).
@@ -1179,7 +1188,7 @@ Yes. It's free to fork, and you can host your own copy and change the default it
 - **No automatic sync** — saved progress and settings live only in the browser on the device you're using (and progress is cleared when it expires or when you tap Uncheck all). Use **Back up & restore** to move them to another device. Plan to use a single device per flight.
 - **No account or login** — by design. Keeps it simple, private, and free.
 - **Backup codes need a recent browser** — codes are compressed using a feature of current browsers (Chrome, Edge, Firefox and Safari from roughly 2023 on, including iOS/iPadOS 16.4 and newer). On older browsers a backup still works but the code is longer.
-- **Weather defaults to your current GPS location** — to check a different flight site, tap **Change** on the weather panel and search for a town, postal code (ZIP code in the USA), a place name such as a park or landmark, or coordinates or a pasted map link. For a specific job site, a nearby town, coordinates or a map link is most exact. Cloud ceiling comes from the nearest METAR station, which can be several miles from the site (the station is shown on the panel). The **Radar — NWS** button opens the national map.
+- **Weather defaults to your current GPS location** — to check a different flight site, tap **Change or save** on the weather panel and search for a town, postal code (ZIP code in the USA), a place name such as a park or landmark, or coordinates or a pasted map link. For a specific job site, a nearby town, coordinates or a map link is most exact. Cloud ceiling comes from the nearest METAR station, which can be several miles from the site (the station is shown on the panel). The **Radar — NWS** button opens the national map.
 - **Cloud ceiling depends on the METAR proxy** — if it is unreachable the Cloud ceiling reading shows "No METAR data" and everything else still works.
 - **Altitude and speed limits** — defaults shown are US FAA limits, and cloud ceiling depends on a nearby airport's weather report, which can be missing in areas with few airports. Always verify the regulations for your country and airspace class, and use Customize to hide or replace items that don't match.
 - **Printing needs a browser** — **Print** works in Safari, other browsers and on computers, but not in the iPhone or iPad Home Screen app, because iOS doesn't allow printing from there. Open the page in Safari to print, or tap **PDF**, which works in the Home Screen app
