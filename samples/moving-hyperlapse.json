@@ -5,7 +5,6 @@
  "title": "Moving Hyperlapse (any drone)",
  "intro": "The drone travels while it takes interval photos, so smooth movement is the whole job. Works with a drone's built-in hyperlapse modes or with your own flight and interval photos. Run the preflight checklist first.",
  "tags": [
-  "Hyperlapse",
   "Timelapse"
  ],
  "settings": [

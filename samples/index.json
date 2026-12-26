@@ -8,7 +8,8 @@
    "blurb": "Interval photos of the sun going down, with an exposure plan for the fading light.",
    "tags": [
     "Timelapse",
-    "Sunset"
+    "Sunset",
+    "Sky and water"
    ],
    "steps": 21
   },
@@ -51,7 +52,9 @@
    "blurb": "Stills or video from a safe distance, upwind of the smoke.",
    "tags": [
     "Night",
-    "Places"
+    "Places",
+    "Stills",
+    "Video"
    ],
    "steps": 25
   },
@@ -62,7 +65,9 @@
    "blurb": "The moon alone or over a landscape: long zoom, fast shutter, locked focus.",
    "tags": [
     "Night",
-    "Sky and water"
+    "Sky and water",
+    "Stills",
+    "Timelapse"
    ],
    "steps": 29
   },
@@ -72,7 +77,6 @@
    "title": "Moving Hyperlapse (any drone)",
    "blurb": "Interval photos while the drone travels: path, interval math and smooth movement.",
    "tags": [
-    "Hyperlapse",
     "Timelapse"
    ],
    "steps": 31
@@ -84,7 +88,9 @@
    "blurb": "Golden hour into night with a fixed exposure plan and a battery swap.",
    "tags": [
     "Night",
-    "Timelapse"
+    "Timelapse",
+    "Sunset",
+    "Places"
    ],
    "steps": 32
   },
@@ -95,7 +101,9 @@
    "blurb": "A property or building from daylight to lit evening, with a battery swap.",
    "tags": [
     "Night",
-    "Places"
+    "Places",
+    "Timelapse",
+    "Sunset"
    ],
    "steps": 30
   },
@@ -106,7 +114,8 @@
    "blurb": "Valley fog and low cloud at sunrise, with visibility rules first.",
    "tags": [
     "Sky and water",
-    "Timelapse"
+    "Timelapse",
+    "Sunrise"
    ],
    "steps": 27
   },
@@ -128,7 +137,8 @@
    "blurb": "Repeat visits that show fall color or any seasonal change.",
    "tags": [
     "Repeat visits",
-    "Places"
+    "Places",
+    "Timelapse"
    ],
    "steps": 24
   },
@@ -150,7 +160,8 @@
    "blurb": "City lights and car trails in single long-exposure stills.",
    "tags": [
     "Night",
-    "Places"
+    "Places",
+    "Stills"
    ],
    "steps": 26
   },
@@ -172,7 +183,8 @@
    "blurb": "One frame per visit from the same spot, for construction, land or seasons.",
    "tags": [
     "Repeat visits",
-    "Places"
+    "Places",
+    "Timelapse"
    ],
    "steps": 21
   },
@@ -183,7 +195,8 @@
    "blurb": "Season-long crop growth and short timelapses of planting and harvest.",
    "tags": [
     "Repeat visits",
-    "Places"
+    "Places",
+    "Timelapse"
    ],
    "steps": 27
   },
@@ -205,7 +218,8 @@
    "blurb": "City lights and traffic after dark, crisp or as light trails.",
    "tags": [
     "Night",
-    "Places"
+    "Places",
+    "Timelapse"
    ],
    "steps": 22
   },
@@ -216,7 +230,8 @@
    "blurb": "A moon timelapse in daylight or at moonrise, using long zoom.",
    "tags": [
     "Sky and water",
-    "Timelapse"
+    "Timelapse",
+    "Sunset"
    ],
    "steps": 21
   },
@@ -227,7 +242,8 @@
    "blurb": "Dark to daylight, with ND steps that run the opposite way from a sunset.",
    "tags": [
     "Timelapse",
-    "Sunrise"
+    "Sunrise",
+    "Sky and water"
    ],
    "steps": 36
   },

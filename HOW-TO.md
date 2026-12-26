@@ -17,31 +17,38 @@ Short guides for ten things people ask about: finding your way around the three 
 
 ## Find your way around
 
-The app has three main buttons at the very top, in the blue bar under the title: **Conditions**, **Checklist** and **Settings**. They stay at the same place on every screen, so you can flip between them without them moving under your thumb. Just under them is a row that switches between the parts of the screen you are in.
+The app has three main buttons at the very top: **Conditions**, **Checklist** and **Settings**. They are in the same place on every screen. The row under them switches between the parts of the screen you are in.
 
-- **Conditions** (*Weather & airspace*) is where it opens: the preflight weather card, the airspace and TFR buttons, and the place you're checking. The row under the buttons has **Weather** and **Airspace**; tap **Airspace** to jump to the airspace buttons and **Weather** to go back up.
-- **Checklist** (*Checks & log*) is your checklist. The row under the buttons shows your tabs (General, Mapping and Commercial, and your own). **✎ Customize** is beside the percentage at the top. **Print**, **PDF** and **Save flight record** are in a card at the bottom, and the blue **↓ Log the flight** button under your tabs jumps you there. The last button in that row, **Shot Cards**, opens your shot cards (see *Use shot cards* below).
-- **Settings** (*Back up*, or *Back up & restore* on a wider screen) has a two-part row under the buttons: **Preferences** and **Back up & restore**. A small red dot on the button means a backup is due. The **Back up & restore** link in the footer of every tab takes you straight to the backup half.
+- **Conditions** is where it opens. The row has **Weather** and **Airspace**, each on its own page. On **Weather**, one card at the top says whether the weather is within your limits, and why not if it isn't. Under it is a list of readings. Tap a reading for its details and source, or **Expand all** to open them all. The time of the last update is under the place name, and the round arrow refreshes it.
+- **Checklist** is your checklist. The row shows your tabs (General, Mapping and Commercial, and your own) and **Shot Cards**. The **three dots** beside the progress bar have **Customize this list**, **Uncheck all** and **Print, PDF or save a flight record**. **Expand all** opens every section, and then changes to **Collapse all**.
+- **Settings** has **Preferences** and **Back up & restore**. A small red dot means a backup is due.
 
-**Make the text bigger.** Open **Settings → Preferences** and, under **Appearance**, set **Text size** to **Large**. Everything in the app gets about 20% bigger, and the app remembers it on that device. Set it back to **Normal** the same way. It is included in **Back up & restore**. Saved PDFs and flight records are not affected; they use **PDF layout** in the same Settings screen.
+**The three dots at the top right** open a menu on every screen: **Help**, **What's new**, **Back up & restore**, **Send feedback**, **Buy me a coffee** and **About this app**. Help is inside the app, so it works with no signal once the app has loaded.
 
-On a long page, a small **↑ Top** button appears at the bottom right after you scroll a little. Tap it to go back to the top, where the three buttons are.
+**Make the text bigger.** Open **Settings** and, under **Look**, set **Text size** to **Large**. Everything in the app gets about 20% bigger, and the app remembers it on that device. Set it back to **Normal** the same way. It is included in **Back up & restore**. Saved PDFs and flight records are not affected; they use the **PDF** choices in Settings.
 
-The app remembers the tab you used last on that device. Tapping **Customize** in Settings takes you to the checklist so you can edit it. Backing up and restoring work the same from any tab, because they save everything the app has stored on that device.
+On a long page, a small **↑ Top** button appears after you scroll a little. Tap it to go back to the top, where the three buttons are.
 
-**Change the place you're checking.** On **Conditions**, tap **Change**, then tap the search box. Your saved places (the last 10) drop down; type to narrow them, or type a town, ZIP code, park or landmark name, or latitude, longitude and tap **Search**. Abbreviations work too: St Paul, Ft Worth, Mt Airy and N Charleston find Saint Paul, Fort Worth, Mount Airy and North Charleston. In Canada add the province (**Toronto ON**); in Australia add the state (**Sydney NSW**).
+The app remembers the tab you used last on that device. Tapping **Customize a list** in Settings takes you to the checklist so you can edit it. Backing up and restoring work the same from any tab, because they save everything the app has stored on that device.
+
+**Change the place you're checking.** On **Conditions**, tap **Change**, then tap the search box. The last 10 places you looked up drop down; type to narrow them, or type a town, ZIP code, park or landmark name, or latitude, longitude and tap **Search**. Abbreviations work too: St Paul, Ft Worth, Mt Airy and N Charleston find Saint Paul, Fort Worth, Mount Airy and North Charleston. In Canada add the province (**Toronto ON**); in Australia add the state (**Sydney NSW**).
+
+**Save a spot with your own name.** Tap **Change**, then **Save this spot**. To save where you are standing, tap **Use my location** first; it asks for a name. You can keep 10. Tap a saved spot to use it, the pencil to rename it, or the ✕ to remove it. The name also fills in as the site on your flight records, and saved spots are in your backup. **See this spot on a map** is in the same place.
 
 **Check the sky for this place in Afterglow.** On **Conditions**, under the Golden hour times, tap **Afterglow sky forecast and planner**. Afterglow opens with the place you are checking already chosen, so you can see tonight's sunset or tomorrow's sunrise forecast for the same spot. A phone or tablet opens it in the same tab: tap Back to return. In a Home Screen app it opens over this app: tap **X** to come back. Afterglow also has a **Drone Preflight Checklist** button that brings you back here with its place.
 
 **Coming from Afterglow.** If you tapped **Drone Preflight Checklist** in Afterglow, the app opens with the weather for that place. A note under the place name, "Spot from Afterglow", shows for a few seconds. To change the place, use **Change** as usual.
 
-**Change a limit from Conditions.** Tap the small ⚙ in the corner of the **Wind**, **Temperature**, **KP Index** or **Cloud Ceiling** tile. Once you have added a drone, the Wind, Temperature and KP gears are hidden (the Cloud Ceiling gear stays); tap the blue drone pill and choose **⚙ Edit drones & limits** instead. **Settings** opens at **Limits**; change the numbers, then tap **← Back to Conditions** at the top to return to the same spot.
+**Change a limit from Conditions.** Tap a reading, such as **Wind**, then tap **Change** beside **Your limits**. The page with that limit opens, and a blue bar at the top takes you back.
 
-**Set your own minimum cloud ceiling.** In **Settings → Limits**, under **Same for every drone**, type a ceiling in feet AGL (meters if you use metric) in **Minimum ceiling**. When the airport's reported ceiling is below your number, the **Cloud Ceiling** tile turns amber and adds *Below your … minimum*. Leave it blank to use the standard rules. It is your own limit, for example 1,000 ft when you want more room, and it never hides the cannot-fly line (500 ft or lower in the USA). Part 107 itself asks for 500 ft below clouds. Outside the USA, use it for your local rules.
+**Set your limits.** Open **Settings**, then **Drones & limits**, and tap **Edit**. Use minus and plus, or type a number, for wind, cold and heat. If you haven't added a drone, your limits are under **Any drone** (this was called **Default** before 4.6).
 
-**Fly more than one drone? Give each its own limits.** Open **Settings → Limits** and tap **Add a drone** (the button with the drone picture). Name it, then set its wind and cold/heat limits in the boxes below. The **Kp warning** and **Minimum ceiling** sit under **Same for every drone**, because they depend on the sky and where you fly, not on the aircraft. Your original limits stay as **Default**. Back on **Conditions**, tap the blue drone pill under the place name to pick which drone you're flying today; the tiles and the Best window use that drone's limits. The pill only shows once you've added a drone. Drones are not linked to checklist tabs. To remove one, select it in Settings → Limits and tap **Delete this drone**.
+**Fly more than one drone? Give each its own limits.** In **Drones & limits**, tap **Add a drone** and give it a name. Tap a drone to use its limits. Once you have added one, you can also switch under the place name on **Conditions**. Drones are not linked to checklist tabs. To remove one, tap **Edit**, then **Delete this drone**.
 
+**Same for every drone.** Kp and your cloud minimum depend on the sky, not the aircraft, so they are set once, lower on the same page.
 
+- **Show Kp on Conditions** turns the Kp reading and its warnings on or off. With it off you get no Kp warning, even in a solar storm.
+- **My own cloud minimum** adds a higher minimum of your own, in feet AGL (meters if you use metric). When the airport's reported ceiling is below your number, the **Cloud ceiling** reading turns amber. It never hides the standard warnings: amber below 1,000 ft and red at 500 ft or lower. Part 107 itself asks for 500 ft below clouds. Outside the USA, use it for your local rules.
 
 ---
 
@@ -49,18 +56,18 @@ The app remembers the tab you used last on that device. Tapping **Customize** in
 
 **Back it up after you make changes.** Your customized list lives only in that one browser on that one device. If the browser data gets cleared, you switch phones, or you open it somewhere else, your changes are gone and you'd have to rebuild them from scratch. A backup takes about a minute:
 
-1. Tap the **⚙ Settings** tab, then **💾 Back up & restore** (or tap the **💾 Back up & restore** link at the bottom of any tab).
+1. Tap the **three dots** at the top right, then **Back up & restore** (it is also at the top of **Settings**).
 2. Tap **Save file** (or **Copy code** and paste it into a note).
 3. Keep the file somewhere you'll find it, like a cloud folder.
 
-If you ever need it back, **Restore from file…** brings your whole setup back in one tap. Get in the habit of backing up every time you change something, not just when you move to a new device. That's what lets you experiment without worrying. After you change your list or settings (including Pilot, Drone and Reg. #), a red dot appears on the **⚙ Settings** tab, and a red reminder with a **Back up now** button appears there (once you press **Done**, if you were customizing) until you back up or dismiss it.
+If you ever need it back, **From file…** brings your whole setup back in one tap. Get in the habit of backing up every time you change something, not just when you move to a new device. That's what lets you experiment without worrying. After you change your list or settings (including Pilot, Drone and Reg. #), a red dot appears on the **Settings** tab, and a red reminder with a **Back up now** button appears there (once you press **Done**, if you were customizing) until you back up or dismiss it.
 
 Your checklist setup is stored on your device. If you get a new phone, clear your browser data, or want the same setup on a tablet, you'd have to rebuild it. A backup saves it so you can bring it back, or copy it to another device, in a minute.
 
 **What a backup includes**
 
 - Your tab names and icons, which tabs and items are hidden, the items you added, and the order you set
-- Your units, your region (USA or another country) and your saved places
+- Your units, your region (USA or another country), your limits and drones, your saved spots and the places you looked up
 - Your shot cards, if you have any (not the boxes you ticked on them)
 - Optionally, your current progress (the boxes you've ticked), which only restores if it hasn't expired (see Good to know)
 
@@ -68,18 +75,18 @@ It does not include saved flight records. Those are separate files that you keep
 
 **To back up**
 
-1. Tap the **⚙ Settings** tab, then **💾 Back up & restore** (or tap the **💾 Back up & restore** link at the bottom of any tab).
+1. Tap the **three dots** at the top right, then **Back up & restore** (it is also at the top of **Settings**).
 2. Leave **Include current progress** ticked if you're moving to another device today and want your ticks to come with you. Untick it to save only your setup, which is best for a backup you'll keep.
 3. Tap **Save file**. On an iPhone or iPad the Share sheet opens, so you can choose **Save to Files** or send it to yourself. In Chrome or Edge on a computer a Save dialog opens, so you choose the folder. In Safari or Firefox the browser takes over, and the app says **Backup started. If your browser asks, choose where to save it.** The file goes to your Downloads folder unless your browser is set to ask where to save.
 
-On a computer you can also tap **Share…** to send the backup code with AirDrop, Mail or Messages. To restore it, tap **Paste code…**, paste the code into the box and tap **Restore from code**.
+On a computer you can also tap **Share…** to send the backup code with AirDrop, Mail or Messages. To restore it, tap **From code…**, paste the code into the box and tap **Restore from code**.
 
-Or tap **Copy code**. The code is the same backup as text. Paste it into **Back up & restore** in another browser or app (for example, from Safari into your Home Screen app), or keep it somewhere safe, such as a note.
+Or tap **Copy code**. The app says **Code copied** and what to do next. The code is the same backup as text. Paste it into **Back up & restore** in another browser or app (for example, from Safari into your Home Screen app), or keep it somewhere safe, such as a note.
 
 **To restore**
 
-- **From a file:** tap **Restore from file…** and choose your backup. The page reloads with that setup.
-- **From a code:** tap **Paste code…**, paste the code into the box that opens (it says **Paste a backup code here**), then tap **Restore from code**.
+- **From a file:** tap **From file…** and choose your backup. The page reloads with that setup.
+- **From a code:** tap **From code…**, paste the code into the box that opens (it says **Paste a backup code here**), then tap **Restore from code**.
 
 **Move your setup to another device**
 
@@ -87,11 +94,11 @@ Back up on the first device, send the file or code to the second (AirDrop, email
 
 **Good to know**
 
-- **Progress expires, even in a backup.** Your ticks are kept for the time set under **Clear saved progress after** (12 hours unless you changed it; on the **Checklist** tab, tap **change** at the end of the "clears after" note to open that setting), counted from the last time you ticked something. If you restore a backup after that time has passed, the app restores your setup, leaves the old ticks out and tells you the progress has expired. So a backup with progress works for moving to another device today, not for storing for later.
-- **Restoring replaces everything on that device:** tabs, hidden and added items, units and saved places. If you want to keep what you have, save a backup of it first.
+- **Progress expires, even in a backup.** Your ticks are kept for the time set under **Clear progress after** in Settings (12 hours unless you changed it), counted from the last time you ticked something. If you restore a backup after that time has passed, the app restores your setup, leaves the old ticks out and tells you the progress has expired. So a backup with progress works for moving to another device today, not for storing for later.
+- **Restoring replaces everything on that device:** tabs, hidden and added items, limits, units and saved spots. If you want to keep what you have, save a backup of it first. (A backup made before 4.6 has no saved spots in it, so the ones on the device stay.) After a restore, a message lists what came back.
 - **Each place keeps its own copy.** Safari and the Home Screen icon on the same iPhone store their settings separately. You can back up from one and restore into the other. That's an easy way to move to the Home Screen app.
 - **You can restore on the same device too.** It's a quick way to undo a round of changes you regret, if you saved a backup first.
-- **Uncheck all and Restore original list are different.** **Uncheck all** on the main screen clears only your ticks, flags and N/A marks on that tab. **Restore original list**, in the customize panel, undoes your customizing on that tab: hidden items come back, items you added are removed and the tab name and icon are reset.
+- **Uncheck all and Restore original list are different.** **Uncheck all**, under the three dots on the checklist, clears only your ticks, flags and N/A marks on that tab. **Restore original list**, in the customize panel, undoes your customizing on that tab: hidden items come back, items you added are removed and the tab name and icon are reset.
 - **Your files are yours.** They're plain text files that stay on your device or wherever you put them. Nothing is sent to the website.
 
 ---
@@ -102,10 +109,10 @@ The app keeps one setup at a time on your device: your tab names and icons, whic
 
 **Example: a "Timelapse" setup**
 
-1. Tap **✎ Customize** at the top of the **✅ Checklist** tab (or **⚙ Settings**, then **Customize** in the **Your checklist & tab** row).
+1. On **Checklist**, tap the **three dots** beside the progress bar, then **Customize this list** (or **Settings**, then **Customize a list**).
 2. Rename a tab (for example, **Timelapse**) in the **Tab name** box. You can also change its icon: tap **Change ›** next to **Tab icon**, then pick a drone icon (and a color), type your own emoji, or choose **No icon**.
 3. Tap **Hide** on items you don't need, and add your own at the bottom of any section. Use **Hide this tab** on tabs you don't want to see. Tap **✓ Done**.
-4. In **💾 Back up & restore**, untick **Include current progress**, then tap **Save file**.
+4. In **Back up & restore**, untick **Include current progress**, then tap **Save file**.
 5. Rename the file so you can tell it apart, for example `uas-checklist-backup-TIMELAPSE.json`.
 
 **Tip: add a link to an item.** When you add an item, the optional **Link or app address** box makes it a shortcut that sits under the item's text. Use it for a **Check airspace** item that opens your airspace app, or a number to call. It works for more than websites:
@@ -131,7 +138,7 @@ Spaces aren't allowed in a link: write `%20` for a space, `%0A` for a new line a
 
 The item then shows **Open Air Control ›**, the shortcut's own name. Tapping it runs the shortcut, which opens your app. **Air Aware works the same way:** choose Air Aware in step 1, name the shortcut **Open Air Aware**, and use `shortcuts://run-shortcut?name=Open%20Air%20Aware`. The Shortcuts app may flash on screen first. On an iPhone, a box may ask whether to open the shortcut: confirm it (the Return key works) and the app opens. On an iPad it may open straight away. This works on iPhone and iPad only.
 
-**The shortcut opens the app, not your spot.** A Shortcut can't pass your location to Air Control. To see your location, use the **FAA UAS Facility Map** button on the **Conditions** tab: it opens centered on the place you set in the app.
+**The shortcut opens the app, not your spot.** A Shortcut can't pass your location to Air Control. To see your location, use the **FAA Facility Map** button on **Conditions**, under **Airspace**: it opens centered on the place you set in the app.
 
 **Tip: one tab for each drone.** If you fly more than one aircraft, make a tab for each. Open **Customize** on the tab you want to set up and tap **Clone another tab onto this one…**. Choose the tab to copy from, read the confirmation (it names both tabs, and the one you're on is the one that gets replaced), and tap **Replace**. Then rename the tab, pick its icon, and type its own **Drone** and **Reg. #** under **For records and PDFs saved from this tab**. **Undo** appears right after, and works until you leave or reload the page. **Restore original list** brings the tab's own list back. Back up afterwards.
 
@@ -169,7 +176,7 @@ I did the same thing for my other kinds of work: one backup file each for Genera
 
 **Make yours:** start from whatever tab is closest to your work. Hide what you never use, add the checks you keep forgetting, and write them in your own words and for your own gear. The best items come from the mistakes you've already made once.
 
-**To switch to it later:** tap the **⚙ Settings** tab, then **💾 Back up & restore**, then **Restore from file…**, and choose the file. The page reloads with that setup.
+**To switch to it later:** open **Back up & restore**, then **From file…**, and choose the file. The page reloads with that setup.
 
 **Good to know**
 
@@ -184,24 +191,28 @@ I did the same thing for my other kinds of work: one backup file each for Genera
 
 A **shot card** is a short checklist for one kind of shot, like a sunset timelapse or fireworks. Your preflight checklist covers the flight itself (airspace, wind, battery). A card covers only what is special about the shot, so run the checklist first and then open the card.
 
-**Open them.** Tap **Checklist**, then **Shot Cards**, the last button in the row under the three main buttons.
+**Open them.** Tap **Checklist**, then **Shot Cards**, the last button in the row under the three main buttons. The cards you used most recently come first.
 
-**Add a sample.** Tap **Samples**, tick the cards you want and tap **Add**. The 22 samples work with any drone. They cover sunrise and sunset timelapses, moving hyperlapse, night and day moon, fog, storms, clouds, water, city lights and traffic, night long exposure, crowds and events, farm and field, progress and seasonal repeat visits, cinematic video, follow and tracking, panoramas and fireworks, plus a Timelapse and Exposure Quick Reference (a reference card with no check boxes). Cards you already have are greyed out. With no signal only the built-in Sunset Timelapse sample is listed.
+**Add a sample.** Tap the **three dots** on Shot Cards, then **Look at the sample cards**. Tap one to read it before you add it, or tick the cards you want and add them together. The 22 samples work with any drone. They cover sunrise and sunset timelapses, moving hyperlapse, night and day moon, fog, storms, clouds, water, city lights and traffic, night long exposure, crowds and events, farm and field, progress and seasonal repeat visits, cinematic video, follow and tracking, panoramas and fireworks, plus a Timelapse and Exposure Quick Reference (a reference card with no check boxes). Cards you already have are greyed out. With no signal only the built-in Sunset Timelapse sample is listed.
 
 **Make your own.** Tap **New card**.
 
 1. Give it a title. Put the drone in brackets if the card is only for one, like *QuickShots (Mavic 4 Pro)*; the bracket shows as a small line under the title.
-2. Add a short description and tags (tags make buttons you can filter by).
+2. Add a short description and tags. Tap a tag you already use, or type a new one. Tags become the filters at the top of the list.
 3. Under **Quick settings** add up to eight big tiles, like *ISO* and *100*.
 4. Add sections. In each one, **Add a step** (has a check box), **Add a note** (plain text, no check box) or **Add a chip row** (small tags separated by commas, up to 12 letters each).
 5. Tick **Reference card** if it is for looking things up, not ticking off. It hides the progress bar.
-6. Tap **Save card**.
+6. Tap **Save card**. The bar with the save button stays on screen, so you don't have to scroll to the bottom.
+
+**Narrow a long list.** Tap a filter to see only cards with that tag. Tap a second one to narrow it more. The filters come from the tags on your cards.
+
+**Tag several cards at once.** Tap the **three dots**, then **Tag several cards**. Pick a tag or type a new one, tick the cards it belongs on, and save.
 
 **Use a card.** Tap it, open a section and tick the steps as you go. A bar shows how many are done. **Uncheck all** clears them. Your ticks stay on that device.
 
 **Change or remove.** Open a card and tap **Edit** or **Remove**. Removing a card only removes it from this device.
 
-**Move cards between devices, or share one.** On the Shot Cards tab, **Export cards** saves all your cards as one .json file, and **Import cards…** reads one or more .json files. A card with the same id as one you already have replaces it, so you can fix a card in one place and import it again. A file can be up to 2 MB and you can keep up to 300 cards. The same buttons are in **Settings → Back up & restore** under *Shot cards*.
+**Move cards between devices, or share one.** Under the **three dots** on Shot Cards, **Export cards** saves all your cards as one .json file, and **Import cards…** reads one or more .json files. A card with the same id as one you already have replaces it, so you can fix a card in one place and import it again. A file can be up to 2 MB and you can keep up to 300 cards.
 
 **Your backup includes them.** **Save file**, **Copy code** and **Share** include your shot cards. **Restore** adds or updates cards and never deletes any you already have. Your ticks are not included.
 
@@ -248,7 +259,7 @@ Still worth doing: the checklist's own tip to screenshot your mission brief. The
 
 ## Save a flight record
 
-Want a copy of what you checked, plus the details of the flight? Tap **Save flight record**, in the card at the bottom of the checklist, under **Print | PDF**. From the top, tap **↓ Print, PDF and Save flight record are at the bottom** to jump there.
+Want a copy of what you checked, plus the details of the flight? Tap **Save flight record**, at the bottom of the checklist. From the top, tap the **three dots** beside the progress bar, then **Print, PDF or save a flight record** to jump there.
 
 1. Tap **Save flight record**.
 2. Fill in what you want to keep: the customer, the site (type an address or place name, or leave it blank) and any notes. **More details** has boxes for airspace authorization (for example a LAANC reference, altitude and times), flight time and visual observer. Everything is optional.
@@ -257,11 +268,11 @@ Want a copy of what you checked, plus the details of the flight? Tap **Save flig
 
 The line above the buttons shows the PDF layout and paper size in use, for example **PDF: Compact · A4**. Tap **(change in Settings)** to go straight to them; what you typed stays in the box.
 
-You get one file, named like `flight-record-2026-10-06-1415-smith-roofing.pdf` (or `.txt` for text), that opens on any device. The PDF has real check boxes and page numbers. Items you flagged are listed as NEEDS ATTENTION. Items you hid are left out and items you added are included. The record is made on your device and isn't sent anywhere. To put your own name at the front of the file, such as `johnston-aerial`, type it in **Record file name starts with** at the bottom of **⚙ Settings**. The date, time and customer are still added.
+You get one file, named like `flight-record-2026-10-06-1415-smith-roofing.pdf` (or `.txt` for text), that opens on any device. The PDF has real check boxes and page numbers. Items you flagged are listed as NEEDS ATTENTION. Items you hid are left out and items you added are included. The record is made on your device and isn't sent anywhere. To put your own name at the front of the file, such as `johnston-aerial`, type it in **Record file name starts with** in **Settings**, under **Pilot and record details**. The date, time and customer are still added.
 
-Want your name and aircraft printed on every record? In **⚙ Settings**, type your name in **Default pilot**, your drone in **Default drone** and its registration number in **Default reg. #**. They are printed near the top of each saved record, and filled in on the checklist **PDF** too. They stay on that device, and **Back up & restore** carries them. Leave a box empty and nothing is printed for it.
+Want your name and aircraft printed on every record? In **Settings**, open **Pilot and record details** and type your name in **Default pilot**, your drone in **Default drone** and its registration number in **Default reg. #**. They are printed near the top of each saved record, and filled in on the checklist **PDF** too. They stay on that device, and **Back up & restore** carries them. Leave a box empty and nothing is printed for it.
 
-**Fly more than one drone?** Give each drone its own tab. Tap **✎ Customize** on the Checklist tab, and under **For records and PDFs saved from this tab** type that tab's **Pilot**, **Drone** and **Reg. #**. A box you leave empty uses the default from Settings. To start a new drone with the same list, use **Clone another tab onto this one…** (see "Make your own profiles"). Back up when you're done.
+**Fly more than one drone?** Give each drone its own tab. Tap the three dots beside the progress bar, then **Customize this list**, and under **For records and PDFs saved from this tab** type that tab's **Pilot**, **Drone** and **Reg. #**. A box you leave empty uses the default from Settings. To start a new drone with the same list, use **Clone another tab onto this one…** (see "Make your own profiles"). Back up when you're done.
 
 If you close the Share sheet without choosing anything, the Save record box stays open with what you typed. If you close the box by tapping outside it, what you typed comes back for the next 12 hours. It is cleared once you save or copy the record, or tap **Cancel**.
 
@@ -277,7 +288,7 @@ Do you rotate batteries, swap SD cards or change filters during a flight? A **pi
 
 **Set it up**
 
-1. Tap **✎ Customize** at the top of the **✅ Checklist** tab.
+1. On **Checklist**, tap the **three dots** beside the progress bar, then **Customize this list**.
 2. Find the **Battery installed**, **SD card inserted** or **Filters** line and tap **Pick list**. (On a line you added yourself, tap **Edit** instead.)
 3. Turn on **Pick from a list**. Type a short **Name on the record** (for example **Battery**) and your names separated by commas, up to 12: **#1, #2, #3**, or **Red, Blue, Green**, or **ND8, ND16, CPL**.
 4. Optional: **Count uses** shows how many times you picked each one and marks the one used least. **Allow more than one per flight** lets you add a second battery or filter.
@@ -302,15 +313,11 @@ Each tab has its own list, so your Mavic's batteries and your Neo's stay separat
 
 ## Print it and use a pencil
 
-You can print the checklist and take it to the site. Open the tab you want, scroll to the bottom of the checklist (or tap **↓ Print, PDF and Save flight record are at the bottom**), then tap **Print** in Safari. In the Home Screen app, open the page in Safari first, since the Home Screen app can't print. Check items off with a pencil during preflight and again after the flight. Print each tab you need, since only the open tab prints.
+You can print the checklist and take it to the site. Open the tab you want, scroll to the bottom of the checklist (or tap the **three dots** beside the progress bar, then **Print, PDF or save a flight record**), then tap **Print** in Safari. In the Home Screen app, open the page in Safari first, since the Home Screen app can't print. Check items off with a pencil during preflight and again after the flight. Print each tab you need, since only the open tab prints.
 
-**Print** uses your browser's page settings, so paper size and margins come from its print dialog. **Print** is always one column in large type, with every section open. It has no layout choice. If you want it compact, tap **PDF**, choose **Compact** in **⚙ Settings**, and print the PDF. For a different paper, tap **PDF** instead. Using the Home Screen app, or no printer? Tap **PDF** as well. It makes the same sheet as a PDF file, with your checked and flagged items marked and lines for date, time, site, pilot and visual observer, that you can save to Files, email or print later. It works in the Home Screen app too, and like printing it covers only the open tab.
+**Print** uses your browser's page settings, so paper size and margins come from its print dialog. **Print** is always one column in large type, with every section open. It has no layout choice. If you want it compact, tap **PDF**, choose **Compact** in **Settings**, under **PDF**, and print the PDF. For a different paper, tap **PDF** instead. Using the Home Screen app, or no printer? Tap **PDF** as well. It makes the same sheet as a PDF file, with your checked and flagged items marked and lines for date, time, site, pilot and visual observer, that you can save to Files, email or print later. It works in the Home Screen app too, and like printing it covers only the open tab.
 
-**Settings folded away?** The groups in **Preferences** (**Display**, **Limits**, **Flight records**, **PDF**) fold open and shut. Tap a heading to open it; the arrow shows which way it will go. **Display** starts open. The app remembers what you left open on that device.
-
-**Too much small print in Settings?** Tap **Hide setting descriptions** at the top of **Preferences** (or **Back up & restore**) to fold away the grey text under each setting. Tap **ⓘ Show setting descriptions** to bring it back. The app remembers your choice on that device, and it is saved with your backup. The note about saving is behind the small **About saving** line.
-
-**Choose how the PDF looks.** Open **⚙ Settings** and look for **PDF layout** and **PDF paper** near the bottom. **Compact** puts the items in two columns at a slightly smaller size, so a full checklist takes about half the pages (the General list is 2 pages instead of 4 on Letter). **Large print** keeps the bigger, one-column layout. **Letter** and **A4** pick the paper size. The first time, the app chooses Letter for English and North American browsers and A4 elsewhere, and then remembers your choice. It applies to the checklist **PDF** and to the PDF in a saved flight record, and **Back up & restore** carries it with your other settings. After you save a PDF, the message tells you which layout and paper it used.
+**Choose how the PDF looks.** Open **Settings** and tap **PDF**. **Compact** puts the items in two columns at a slightly smaller size, so a full checklist takes about half the pages (the General list is 2 pages instead of 4 on Letter). **Large print** keeps the bigger, one-column layout. **Letter** and **A4** pick the paper size. The first time, the app chooses Letter for English and North American browsers and A4 elsewhere, and then remembers your choice. It applies to the checklist **PDF** and to the PDF in a saved flight record, and **Back up & restore** carries it with your other settings. After you save a PDF, the message tells you which layout and paper it used.
 
 The app also works offline once it has loaded (see above), so paper is a choice, not a requirement. You can also save a flight record afterward and print that.
 
@@ -318,36 +325,36 @@ The app also works offline once it has loaded (see above), so paper is a choice,
 
 ## Use it outside the USA
 
-The first time you open the app it asks **Where do you fly?** Choose **Outside USA**. You can change this at any time from **Where you fly** under **⚙ Settings**.
+The first time you open the app it asks **Where do you fly?** Choose **Outside USA**. You can change this at any time from **Where you fly** under **Settings**.
 
 **What changes**
 
-- **Units:** distances show in km, temperatures in °C. The **Imperial / Metric** button next to the weather title switches them without changing your region. Wind starts as km/h; tap the unit on the Wind tile to change it (mph, km/h, m/s or knots).
+- **Units:** distances show in km, temperatures in °C. **Units** in **Settings** switches them without changing your region. Wind starts as km/h; tap the **Wind** reading and use **Show wind in** to change it (mph, km/h, m/s or knots).
 - **Checklist wording:** the items marked "(US)" are hidden: the TFR check, the LAANC item and the TFR recheck on site. The NOTAM item is reworded to point you to your country's aviation authority or NOTAM service. The **Local and state rules** item becomes **Local rules**, for your region.
 - **Ceiling warnings:** low-cloud notes say "check your local cloud and visibility rules" instead of quoting US rules.
 - **Night notice:** after sunset or before sunrise it says to check your local rules for night flying. The same line is printed on a saved flight record.
 - **Place search:** you can search by town, postal code (ZIP code in the USA, and a ZIP+4 works too), a place name such as a park, landmark or trail, or enter coordinates or a map link (see below). A state or country on its own isn't a place, so add it to a town instead. Add the country to search outside the USA, for example **Munich, Germany**. If nothing is found, landmarks, parks and trailheads are looked up on OpenStreetMap, so a trail or viewpoint name can work too.
-- **Typing coordinates:** use decimal degrees like **35.50, -78.66**, or degrees, minutes and seconds like **35°30'00"N 78°39'36"W** (a W or S letter sets the sign, so no minus is needed). The compact aviation style (**353000N 0783936W**) and a pasted Google Maps or Apple Maps link work too. Short links like maps.app.goo.gl can't be read: open the link and copy the long address from the browser bar. For a spot you typed, **Map** shows it on a map, and in the USA a line under it says what community it is near.
+- **Typing coordinates:** use decimal degrees like **35.50, -78.66**, or degrees, minutes and seconds like **35°30'00"N 78°39'36"W** (a W or S letter sets the sign, so no minus is needed). The compact aviation style (**353000N 0783936W**) and a pasted Google Maps or Apple Maps link work too. Short links like maps.app.goo.gl can't be read: open the link and copy the long address from the browser bar. For a spot you typed, **See this spot on a map** under **Change** shows it on a map, and in the USA a line under it says what community it is near.
 
 **What works worldwide**
 
-- Forecast weather, wind, visibility, dew point, sunrise/sunset times, golden hour windows and the best window of the next 12 daylight hours (or the next 12 hours, if you turn on **I fly at night** under **⚙ Settings**).
-- **More** on the Wind tile shows the forecast wind at 260 ft and 400 ft. It stays open or closed the way you leave it, and the saved PDF and flight record always list both heights.
-- The **Forecast** strip under the tiles (**24 hours** or **10 days**): swipe sideways to see each hour, and tap the small chip on its title to switch between Wind, Aloft, Temp, Visibility, Clouds and Rain. The unit sits beside the chip (**in mph**, **in °F**, **in SM**, **in mm**). For Wind and Aloft it is a picker, the same one as on the Wind tile, so changing it in either place changes both. Tap **10 days** at the right of its title for a day-by-day outlook (lighter days are a rough guide); tap a day for its summary. In the **24 hours** view, tap an hour for a line with every measure at that hour (wind and gusts, wind aloft, temperature, visibility, clouds, rain) and a verdict against your limits; tap it again to clear. The Rain chip counts the whole day, midnight to midnight, so a storm before sunrise still shows, and the line under the strip says when it falls (for example "about 1.31 in, mostly overnight before sunrise"). The place name the forecast is for is shown beside the switch, so you can check it without scrolling to the top. Your choices are remembered on this device.
-- On the Wind and Cloud Ceiling tiles, other airports within 30 miles can appear one per line: **Windier nearby** (only when their wind is outside your green band), **Lower nearby** and **Also reporting**. Obstructions and terrain can make it windier where you fly than any report shows.
-- On the Cloud Ceiling tile, **Model for your spot** shows the forecast cloud cover and low cloud for your location, as a guide next to the airport report.
-- On the Temperature tile, **Elevation** is how high your spot is, and **Density alt** estimates how thin the air acts at that temperature, humidity and pressure. Hot, humid days and high places push it up. When it is well above the elevation (bold), expect less lift and shorter flights.
-- **Keep screen on** (under **⚙ Settings**, default No): choose Yes to stop the screen locking while the app is open and in view. It uses more battery. If your phone or browser can't do this, the setting says so.
+- Forecast weather, wind, visibility, dew point, sunrise/sunset times, golden hour windows and the best window of the next 12 daylight hours (or the next 12 hours, if you turn on **I fly at night** under **Settings**).
+- Tap the **Wind** reading for the forecast wind at 260 ft and 400 ft. The saved PDF and flight record always list both heights.
+- The **Forecast** strip under the readings (**24 hours** or **10 days**): swipe sideways to see each hour, and tap the small chip on its title to switch between Wind, Aloft, Temp, Visibility, Clouds and Rain. The unit sits beside the chip (**in mph**, **in °F**, **in SM**, **in mm**). For Wind and Aloft it is a picker, the same one as in the Wind reading, so changing it in either place changes both. Tap **10 days** at the right of its title for a day-by-day outlook (lighter days are a rough guide); tap a day for its summary. In the **24 hours** view, tap an hour for a line with every measure at that hour (wind and gusts, wind aloft, temperature, visibility, clouds, rain) and a verdict against your limits; tap it again to clear. The Rain chip counts the whole day, midnight to midnight, so a storm before sunrise still shows, and the line under the strip says when it falls (for example "about 1.31 in, mostly overnight before sunrise"). The place name the forecast is for is shown beside the switch, so you can check it without scrolling to the top. Your choices are remembered on this device.
+- In the Wind and Cloud ceiling readings, other airports within 30 miles can appear one per line: **Windier nearby** (only when their wind is outside your green band), **Lower nearby** and **Also reporting**. Obstructions and terrain can make it windier where you fly than any report shows.
+- In the Cloud ceiling reading, the model line shows the forecast cloud cover and low cloud for your location, as a guide next to the airport report.
+- In the Temp reading, **Elevation** is how high your spot is, and **Density alt** estimates how thin the air acts at that temperature, humidity and pressure. Hot, humid days and high places push it up. When it is well above the elevation (bold), expect less lift and shorter flights.
+- **Keep screen on** (under **Settings**, default No): choose Yes to stop the screen locking while the app is open and in view. It uses more battery. If your phone or browser can't do this, the setting says so.
 - Radar, wherever RainViewer has coverage (the card tells you where it doesn't).
-- **Live air traffic nearby**, a button in the row under the weather, opens Flightradar24 at your flight spot in a new tab, so you can see aircraft near where you plan to fly. Under **⚙ Settings**, **Air traffic site** switches it to ADS-B Exchange instead. The choice is remembered on this device and saved with **Back up & restore**. Both are free third-party sites, and neither replaces watching the sky.
+- **Live air traffic nearby**, a button on the **Airspace** page, opens Flightradar24 at your flight spot in a new tab, so you can see aircraft near where you plan to fly. Under **Settings**, **Air traffic site** switches it to ADS-B Exchange instead. The choice is remembered on this device and saved with **Back up & restore**. Both are free third-party sites, and neither replaces watching the sky.
 - Airport reports (METAR) from airports near you.
 - The KP index.
 
-**Buttons under the weather, by country:**
+**Buttons on the Airspace page, by country:**
 
 - **The buttons follow the place you look up**, not just your **Where you fly** setting. When you search for a place and pick it, the app remembers its country. A US pilot who looks up a site in Australia gets Australia's button, and a pilot outside the USA who looks up a US site gets the US ones.
-- **🛩 Airspace chart — SkyVector** is always the top-left button. It has charts for many countries (its TFR overlay is US only, and it knows nothing about your country's drone rules).
-- **In the USA:** **FAA UAS Facility Map**, **TFRs — FAA.gov** and **NOTAMs — AIM** sit beside and below it.
+- **🛩 Airspace chart — SkyVector** is always the first button. It has charts for many countries (its TFR overlay is US only, and it knows nothing about your country's drone rules).
+- **In the USA:** **FAA Facility Map**, **TFRs — FAA.gov** and **NOTAMs — AIM** sit beside and below it.
 - **Countries with their own button:** **🇦🇺 Drone safety apps — CASA** (Australia, the regulator's list of verified drone safety apps), **🇦🇷 Drones — ANAC** (Argentina, rules and registration), **🇫🇷 Drones — DGAC** (France, the government's open-category drone page, with the restrictions map, registration and rules), **🇧🇪 Drone map — Droneguide** (Belgium, the official national map), **🇬🇧 Drone map — NATS** (the UK, the map the CAA points to) and **🇨🇦 Drone map — NRC** (Canada, the National Research Council's drone site selection tool). Since v4.1.2 there are also buttons for **🇦🇹 Austria** (Dronespace), **🇨🇭 Switzerland** (FOCA map), **🇮🇹 Italy** (D-Flight), **🇪🇸 Spain** (ENAIRE), **🇩🇰 Denmark** (dronezoner), **🇸🇪 Sweden** (LFV), **🇳🇴 Norway** (Avinor), **🇫🇮 Finland** (Traficom), **🇵🇱 Poland** (DroneRadar), **🇨🇿 Czech Republic** (DroneMap), **🇳🇱 Netherlands** (GoDrone), **🇩🇪 Germany** (dipul) and **🇮🇪 Ireland** (IAA). Some of these sites open in the local language. In these countries the FAA buttons are hidden, because they don't apply there.
 - **Any other country:** with **Outside USA** chosen, or a place picked from search in another country, you get **🌍 Find your aviation authority**, a list of national aviation authorities with their websites, and a line asking you to tell us which country to add. GPS and typed coordinates carry no country, so for them the app goes by the time zone and your setting.
 - These buttons are links to official pages. Pages can move, and none of them replaces the rules in your own country, so check before you fly.
@@ -358,11 +365,11 @@ The first time you open the app it asks **Where do you fly?** Choose **Outside U
 
 ## Check TFRs and NOTAMs before you fly (USA)
 
-**This section is for flying in the USA only.** TFRs and NOTAMs here are the FAA's. In countries outside the USA the **FAA UAS Facility Map**, **TFRs** and **NOTAMs** buttons are hidden, so use your own country's aviation authority and drone airspace app instead (see [Use it outside the USA](#use-it-outside-the-usa)).
+**This section is for flying in the USA only.** TFRs and NOTAMs here are the FAA's. In countries outside the USA the **FAA Facility Map**, **TFRs** and **NOTAMs** buttons are hidden, so use your own country's aviation authority and drone airspace app instead (see [Use it outside the USA](#use-it-outside-the-usa)).
 
 ### TFRs
 
-**An easier list on a phone:** under the TFRs and NOTAMs buttons there is a **TFR list (unofficial)** button. It opens atisalerts.com, which shows the FAA's TFRs grouped by state in a layout that fits a phone. It is not the FAA, it can lag, and it gives dates by day only, so use it to look around and then confirm on the FAA site before you fly.
+**An easier list on a phone:** under the TFRs and NOTAMs buttons there is a **TFR list** button, marked unofficial. It opens atisalerts.com, which shows the FAA's TFRs grouped by state in a layout that fits a phone. It is not the FAA, it can lag, and it gives dates by day only, so use it to look around and then confirm on the FAA site before you fly.
 
 The **⚠️ TFRs** button shows a count under its name, such as **NC: 3 · US: 12**: how many TFRs the FAA lists for your state, then how many are nationwide. It is a count only. It does not say whether one is near you, so open the list and check. The button opens the FAA's list for the whole country, so most of what you see will be far from you. To narrow it down:
 
@@ -373,15 +380,15 @@ The **⚠️ TFRs** button shows a count under its name, such as **NC: 3 · US: 
 
 **Use a bigger view.** Both FAA sites (TFRs and NOTAMs) are built for a computer screen. If a link opens inside the app, open it in your browser instead. On iPhone, tap the compass icon. On Android, look for **Open in browser** (or **Open in Chrome**) in the menu. Then turn your phone sideways, since landscape gives the list and the map much more room.
 
-**Easier on a phone: the Airspace chart button.** The **🛩 Airspace chart — SkyVector** button under the weather (always top left) opens a free aviation chart centered on your spot, and TFRs are drawn on it. Tap a TFR to open the FAA's details page for it. It works on phones and tablets without signing in. Two cautions: it is a pilot's sectional chart, so it is busy and not drone-specific, and it does not show every TFR the FAA lists (some, such as launch and security TFRs, can be missing). Use it for a quick look and still confirm against the FAA's TFR list above.
+**Easier on a phone: the Airspace chart button.** The **🛩 Airspace chart — SkyVector** button on the **Airspace** page (always first) opens a free aviation chart centered on your spot, and TFRs are drawn on it. Tap a TFR to open the FAA's details page for it. It works on phones and tablets without signing in. Two cautions: it is a pilot's sectional chart, so it is busy and not drone-specific, and it does not show every TFR the FAA lists (some, such as launch and security TFRs, can be missing). Use it for a quick look and still confirm against the FAA's TFR list above.
 
 **Easier on a phone: an FAA-approved airspace app.** The FAA's TFR list is built for a desktop screen. The FAA's B4UFLY service is delivered through FAA-approved apps from private companies, and these show airspace advisories, including TFRs, on a map around you. That's much easier to read at the launch site. Treat the map as a quick look, and still confirm against the FAA's current TFR and NOTAM pages, because an app can lag behind or miss a notice.
 
 ### FAA UAS Facility Map (the LAANC grid)
 
-The **🗺 FAA UAS Facility Map** button opens the FAA's UAS Facility Map, centered on the place you chose. Near airports in controlled airspace the map is split into grids, and each grid shows the highest altitude the FAA can approve automatically through LAANC. A grid showing 0 is not available for automatic approval.
+The **FAA Facility Map** button opens the FAA's UAS Facility Map, centered on the place you chose. Near airports in controlled airspace the map is split into grids, and each grid shows the highest altitude the FAA can approve automatically through LAANC. A grid showing 0 is not available for automatic approval.
 
-The button also reads the grid around your place and shows it on the button. It looks at every grid square within 3 miles, not just one, because the ceilings change from square to square near an airport. You'll see a range such as **0–400 ft nearby · LAANC** (amber, because some nearby squares are 0 ft and need FAA approval), a single number such as **400 ft · LAANC** (every nearby square matches and LAANC is available), **100 ft · no LAANC**, **0 ft · FAA approval** (every nearby square needs authorization) or **No grid nearby** (the FAA has no grid within 3 miles, which is common away from controlled airports). A city search uses the middle of town, so for the exact square, use **My location** or tap the button and look at the map. If the FAA's data service can't be reached, the button still opens the map but shows no line. This is a guide only. It does not show TFRs, and it does not replace LAANC or your airspace app, so check those before you fly.
+The button also reads the grid around your place and shows it on the button. It looks at every grid square within 3 miles, not just one, because the ceilings change from square to square near an airport. You'll see a range such as **0–400 ft nearby · LAANC** (amber, because some nearby squares are 0 ft and need FAA approval), a single number such as **400 ft · LAANC** (every nearby square matches and LAANC is available), **100 ft · no LAANC**, **0 ft · FAA approval** (every nearby square needs authorization) or **No grid nearby** (the FAA has no grid within 3 miles, which is common away from controlled airports). A city search uses the middle of town, so for the exact square, use **Use my location** or tap the button and look at the map. If the FAA's data service can't be reached, the button still opens the map but shows no line. This is a guide only. It does not show TFRs, and it does not replace LAANC or your airspace app, so check those before you fly.
 
 ### Reading NOTAMs
 

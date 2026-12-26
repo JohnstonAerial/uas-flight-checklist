@@ -4,9 +4,9 @@ A free, mobile-friendly drone preflight checklist web app with live weather cond
 
 **Use it now:** [checklist.johnstonaerial.com](https://checklist.johnstonaerial.com)
 
-📘 **New here?** Start with the [How-to guides](HOW-TO.md). You can also open them in the app with the gold **Help** button at the top of the page, or the **Help & guides** link at the bottom of any tab.
+📘 **New here?** Start with the [How-to guides](HOW-TO.md). In the app, tap the **three dots** at the top right, then **Help**. It works with no signal once the app has loaded.
 
-🆕 **Already use it?** See [What's new in v4.5.0](#whats-new-in-v450), or scroll to *What's new* further down for earlier versions. The app also has a **What's new** link at the bottom of any tab.
+🆕 **Already use it?** See [What's new in v4.6.0](#whats-new-in-v460), or scroll further down for earlier versions. **What's new** is also under the three dots in the app.
 
 ☕ **Free to use.** If it helps you, you can [buy me a coffee](https://buymeacoffee.com/JohnstonAerial).
 
@@ -16,15 +16,15 @@ A free, mobile-friendly drone preflight checklist web app with live weather cond
 
 <table>
   <tr>
-    <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/08-conditions-dark.png"><img src="screenshots/08-conditions-light.png" alt="The Conditions tab with Conditions, Checklist and Settings tabs on top, then live preflight conditions for Fayetteville, NC: wind, cloud ceiling, precipitation, visibility, the best flying window and the 24-hour forecast, the AfterGlow sky forecast button for that place, and the Airspace chart, FAA UAS Facility Map, TFRs and NOTAMs buttons with nearby airport codes" width="170"></picture><br><sub><b>Live conditions</b></sub></td>
-    <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/01-checklist-dark.png"><img src="screenshots/01-checklist-light.png" alt="The Checklist tab with custom mission tabs, the percentage and a Customize button, the four sections folded, then a card with Print, PDF and Save flight record, and the footer with the version" width="170"></picture><br><sub><b>Checklist</b></sub></td>
+    <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/08-conditions-dark.png"><img src="screenshots/08-conditions-light.png" alt="The Conditions screen for Coats, NC: a card that says Weather within your limits, then a list of readings for wind, cloud ceiling, visibility, rain, temperature, Kp and humidity, and the 24 hour forecast" width="170"></picture><br><sub><b>Live conditions</b></sub></td>
+    <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/01-checklist-dark.png"><img src="screenshots/01-checklist-light.png" alt="The Checklist screen with General, Mapping, Commercial and Shot Cards, the progress bar with Expand all and three dots, and the first section open" width="170"></picture><br><sub><b>Checklist</b></sub></td>
   </tr>
   <tr>
     <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/05-ready-to-fly-dark.png"><img src="screenshots/05-ready-to-fly-light.png" alt="Ready to fly banner after the pre-flight sections are complete" width="170"></picture><br><sub><b>&quot;Ready to fly&quot; banner</b></sub></td>
     <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/04-reorder-dark.png"><img src="screenshots/04-reorder-light.png" alt="Customize mode with drag handles, Hide buttons and the Editing your list bar" width="170"></picture><br><sub><b>Customize: drag, hide, add</b></sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/02-settings-dark.png"><img src="screenshots/02-settings-light.png" alt="The Settings tab with Settings and Back up & restore buttons, then Appearance, Where you fly, Keep screen on, Customize, Clear saved progress after, limits, Record file name and Default pilot, drone and reg. #, and the PDF layout" width="170"></picture><br><sub><b>Settings</b></sub></td>
+    <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/02-settings-dark.png"><img src="screenshots/02-settings-light.png" alt="The Settings screen with short rows: Drones and limits, Where you fly, Air traffic site, I fly at night, Customize a list, Clear progress after, Pilot and record details, PDF, Appearance, Text size and Units" width="170"></picture><br><sub><b>Settings</b></sub></td>
     <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/03-customize-dark.png"><img src="screenshots/03-customize-light.png" alt="Customize panel with tab name, Hide this tab and the Tab icon picker" width="170"></picture><br><sub><b>Rename tabs, pick an icon</b></sub></td>
   </tr>
   <tr>
@@ -32,7 +32,7 @@ A free, mobile-friendly drone preflight checklist web app with live weather cond
     <td align="center" width="50%"><img src="screenshots/07-printed.png" alt="Printed checklist with date, time, site and pilot lines to fill in" width="170"><br><sub><b>Print it for a pencil</b></sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/09-backup-restore-dark.png"><img src="screenshots/09-backup-restore-light.png" alt="Back up & restore on the Settings tab: Include current progress, Copy code and Save file, then Restore from file and Paste code, with the footer and version below" width="170"></picture><br><sub><b>Back up &amp; restore</b></sub></td>
+    <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/09-backup-restore-dark.png"><img src="screenshots/09-backup-restore-light.png" alt="Back up and restore, with Save file and Copy code, then From file and From code" width="170"></picture><br><sub><b>Back up &amp; restore</b></sub></td>
     <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/10-add-item-link-dark.png"><img src="screenshots/10-add-item-link-light.png" alt="A custom item added with a link, Check Airspace with Open airaware.aloft.ai, and below it the add box with Pack traffic cones typed and the optional link box empty" width="170"></picture><br><sub><b>Add an item, with or without a link</b></sub></td>
   </tr>
 </table>
@@ -96,6 +96,21 @@ Drone Preflight Checklist v3.7.12 · checklist.johnstonaerial.com
 Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out, and the **Pilot**, **Drone** and **Reg. #** lines come from the tab's own Customize boxes, or from the defaults in **⚙ Settings** when those are blank. Anything you leave blank is left out of the record.
 
 ---
+
+## What's new in v4.6.0
+
+**A cleaner look, and easier to use.** Your lists, ticks, limits, drones, shot cards and records carry over. Nothing to set up again.
+
+- **One card tells you about the weather.** At the top of **Conditions** it says if the weather is within your limits, and why not if it isn't. Tap any reading for its details, or **Expand all**. It is about weather only. It doesn't know the airspace.
+- **Update time under the place name**, so you can see how old the weather is without scrolling.
+- **Saved spots.** Under **Change**, keep up to 10 places with your own names, including where you are standing. The name fills in as the site on your flight records.
+- **Airspace has its own page** with the chart, FAA map, TFR, NOTAM and live air traffic links.
+- **An easier checklist.** Only the section you are on stays open and checked items get shorter. **Customize this list** and **Uncheck all** are under the three dots beside the progress bar. **Expand all** opens every section.
+- **Simpler Settings.** Short rows instead of a long page, with **Drones & limits** on its own page. **Default** is now called **Any drone**. You can turn **Kp** off there, but then you get no Kp warning.
+- **Better Shot Cards.** Recent cards come first. Pick more than one filter to narrow the list, read a sample before you add it, tag several cards at once, and save without scrolling to the bottom.
+- **Help inside the app.** Help, What's new, Back up & restore, feedback and About are under the three dots at the top right. These replace the gold Help button and the links at the bottom of each page.
+- **Clearer backup messages.** They show beside the button you tapped, and a restore lists what came back.
+- **Fixed:** golden hour no longer stops at midnight in the far north, and "Sun is down" no longer shows there while the sun is up.
 
 ## What's new in v4.5.8
 
@@ -1047,20 +1062,20 @@ Version 3 is a major update built around making the checklist *yours*:
   - The best window of the next 12 daylight hours, worked out from your own Wind limit
 - **Color-coded cards** — green means fine, orange means caution, red means serious. The wind card turns orange at about two-thirds of your wind limit and red at the limit (by default 23 mph sustained or 25 mph gusts; you can set your own in Settings). The cloud ceiling turns orange below 1,000 ft and red at 500 ft or lower (Cannot fly). Visibility is green at 3 statute miles (SM) or more and red below 3 SM. KP index turns orange at 4 and red at 5 unless you set your own in Settings. Temperature is orange at 40 °F or below and 95 °F or above, and red at 14 °F or below and 104 °F or above, unless you set your own in Settings. Fog risk is orange and turns red only when visibility is also under 3 miles. Precipitation is red when radar, an airport report or the forecast confirm it, and orange on radar echoes or a forecast alone
 - **Night notice** — after sunset or before sunrise, the weather card reminds you what night flying needs (in the USA, an anti-collision light visible for 3 miles; elsewhere, check your local rules), and the reminder is printed on the saved flight record
-- **Choose your flight site** — check weather for where you're going, not just where you are; recent sites are remembered on your device
+- **Choose your flight site** — check weather for where you're going, not just where you are; recent sites are remembered on your device, and you can save up to 10 spots with your own names
 - **One-tap buttons** for TFRs, NOTAMs, and NWS Radar (see [How-to guides](HOW-TO.md#check-tfrs-and-notams-before-you-fly-usa) for how to read them)
 - **Progress tracker** — percentage complete per tab, with a **ready to fly** banner when your pre-flight sections are done and a **flight complete** banner when everything is
-- **Works outside the USA** — the first time you open it, choose **USA** or **Outside USA**. Choosing outside the USA hides the items marked "(US)" (TFR and LAANC checks and the TFR recheck on site), rewords the NOTAM item so it isn't tied to a US website, hides the FAA buttons under the weather panel (SkyVector stays, and countries with their own drone resource get a button, such as Australia, Argentina, France, Belgium, the UK and Canada), and switches the weather to metric. Change it any time in **⚙ Settings**
-- **Customize the list** — open **⚙ Settings** and tap **Customize** (in the **Your checklist & tab** row) to hide items that don't apply where you fly, add your own items to any section, change or delete the ones you added with **Edit** and **Delete**, and drag items into the order you prefer. Hidden items don't count toward progress, and checks follow an item when you move it. **Restore original list** puts the tab back to the defaults
+- **Works outside the USA** — the first time you open it, choose **USA** or **Outside USA**. Choosing outside the USA hides the items marked "(US)" (TFR and LAANC checks and the TFR recheck on site), rewords the NOTAM item so it isn't tied to a US website, hides the FAA buttons on the Airspace page (SkyVector stays, and countries with their own drone resource get a button, such as Australia, Argentina, France, Belgium, the UK and Canada), and switches the weather to metric. Change it any time in **Settings**
+- **Customize the list** — on **Checklist**, tap the **three dots** beside the progress bar, then **Customize this list**, to hide items that don't apply where you fly, add your own items to any section, change or delete the ones you added with **Edit** and **Delete**, and drag items into the order you prefer. Hidden items don't count toward progress, and checks follow an item when you move it. **Restore original list** puts the tab back to the defaults
 - **Rename, re-icon or hide tabs** — in Customize mode, rename the tab you're on, give it a different icon (pick a drawn drone icon and color, type your own emoji, or choose none), set its own Pilot, Drone and Reg. #, clone another tab onto it, or hide it (at least one tab always stays), and bring hidden tabs back from any tab. Items you added can be copied to another tab with **Copy to…**. Renaming and changing the icon change only how the tab looks; use Hide and Add to change what's inside it
 - **Back up & restore** — see below
-- **Collapsible sections** — tap a section header to fold it up or open it, or use the **Expand | Collapse** buttons on the progress card. Finished sections fold themselves and the next unfinished one opens, and on your first visit only the first section of each tab is open. Each header shows its count (like 9/12), a ✓ when it's finished and an orange ⚠ if something in it needs attention, even when folded. Your fold state is remembered
+- **Collapsible sections** — tap a section header to fold it up or open it, or use **Expand all** / **Collapse all** beside the progress. Finished sections fold themselves and the next unfinished one opens, and on your first visit only the first section of each tab is open. Each header shows its count (like 9/12), a ✓ when it's finished and an orange ⚠ if something in it needs attention, even when folded. Your fold state is remembered
 - **Progress is saved on your device** — checks and flags survive a reload or an accidental app close, and expire so the next flight starts clean. The default is 12 hours; change it in Settings (1 hour, 4 hours, 12 hours, 24 hours or 3 days)
-- **Imperial / Metric toggle** — tap the units button in the weather panel to switch temperature, visibility and ceiling between °F/SM/ft and °C/km/m; your choice is remembered. Wind has its own unit: tap the unit on the Wind tile (mph, km/h, m/s or knots).
+- **Imperial / Metric toggle** — use **Units** in **Settings** to switch temperature, visibility and ceiling between °F/SM/ft and °C/km/m; your choice is remembered. Wind has its own unit: tap the **Wind** reading, then **Show wind in** (mph, km/h, m/s or knots).
 - **Weather shows its age** — the "Updated" line turns orange after 30 minutes, and weather auto-refreshes when you return to the app after 10+ minutes
 - **Flag items that need attention, or mark them N/A** — press and hold any item for a small menu. **Needs attention** marks it orange; flagged items don't count as complete until you resolve them: tap one to mark it done, or press and hold it again to clear the flag. **N/A for this flight** greys it out and takes it out of your progress; tap it to put it back
 - **Save a flight record** — tap **Save flight record** to keep a PDF or plain text copy of the checklist (what was checked, flagged items, optional weather, your pilot name, drone and registration number from Settings, site, customer, notes, optional GPS coordinates and a few optional details) as a file you can save, share or email. See [How-to guides](HOW-TO.md#save-a-flight-record)
-- **Print it, or save it as a PDF** — **Print** prints the open tab as a clean paper checklist, with your checked and flagged items marked and blank date, time, site and pilot lines, for use with a pencil. **PDF** makes the same sheet as a PDF file, with your pilot name, drone and registration filled in if you saved them in Settings, and works in the Home Screen app too. **Print** is one column in large type. For two columns or A4, use **PDF**. See [How-to guides](HOW-TO.md#print-it-and-use-a-pencil) The PDF is **Compact** (two columns, fewer pages) or **Large print**, on **Letter** or **A4**, as you choose in **⚙ Settings**.
+- **Print it, or save it as a PDF** — **Print** prints the open tab as a clean paper checklist, with your checked and flagged items marked and blank date, time, site and pilot lines, for use with a pencil. **PDF** makes the same sheet as a PDF file, with your pilot name, drone and registration filled in if you saved them in Settings, and works in the Home Screen app too. **Print** is one column in large type. For two columns or A4, use **PDF**. See [How-to guides](HOW-TO.md#print-it-and-use-a-pencil) The PDF is **Compact** (two columns, fewer pages) or **Large print**, on **Letter** or **A4**, as you choose in **Settings**.
 - **Works on any device** — phone, tablet, desktop, or dedicated controller screen
 - **Completely free** to host and run
 
@@ -1068,16 +1083,16 @@ Version 3 is a major update built around making the checklist *yours*:
 
 ## Back up & restore
 
-Your settings and progress are stored in the browser on the device you're using. They don't sync by themselves, and a checklist added to your Home Screen can keep its own separate copy from the browser tab (iPhones and iPads always do). It works the same on any phone, tablet or computer, in any current browser. **Back up & restore** (under the **⚙ Settings** tab: **💾 Back up & restore**) saves a copy of your setup. Use it to move to another device, to move from your browser to the Home Screen app (or back), to get your settings back on the same device after clearing your browser, or to keep several setups and switch between them. See [Make your own profiles](HOW-TO.md#make-your-own-profiles).
+Your settings and progress are stored in the browser on the device you're using. They don't sync by themselves, and a checklist added to your Home Screen can keep its own separate copy from the browser tab (iPhones and iPads always do). It works the same on any phone, tablet or computer, in any current browser. **Back up & restore** (under the three dots at the top right, and in **Settings**) saves a copy of your setup. Use it to move to another device, to move from your browser to the Home Screen app (or back), to get your settings back on the same device after clearing your browser, or to keep several setups and switch between them. See [Make your own profiles](HOW-TO.md#make-your-own-profiles).
 
 **To back up**
-1. Tap the **⚙ Settings** tab, then **💾 Back up & restore**
+1. Tap the **three dots** at the top right, then **Back up & restore**
 2. Choose whether to **Include current progress** (leave it off to move only your settings)
 3. Tap **Copy code** to copy a code you can paste into a message or note, **Save file** to save or share a small backup file, or (on a computer) **Share…** to send the code with AirDrop, Mail or Messages
 
 **To restore**
-1. Tap **💾 Back up & restore** where you want your setup: on a new device, in the Home Screen app, or on the same device
-2. Tap **Restore from file…** and choose your backup, or tap **Paste code…**, paste the code and tap **Restore from code**
+1. Tap **Back up & restore** where you want your setup: on a new device, in the Home Screen app, or on the same device
+2. Tap **From file…** and choose your backup, or tap **From code…**, paste the code and tap **Restore from code**
 3. Confirm — the checklist reloads, closes the cards and scrolls to the top, and a short message confirms it worked
 
 Restoring **replaces** that device's settings with the backup. A backup includes your region, units, tab names, tab icons and hidden tabs, hidden/added/reordered items, fold state, recent flight sites, progress retention, record file name, and your pilot name, drone and registration number — and, if you chose it, your checks and flags. Progress that has already expired is not restored.
@@ -1120,7 +1135,7 @@ Or simply download `index.html` and open it locally in any browser. The weather 
 8. Tap **Uncheck all** (bottom of the progress card) to clear all checks, flags and N/A marks on the current tab — it asks you to confirm first
 9. Tap **Save flight record** to keep a PDF or text copy of the flight, **PDF** to save the checklist as a printable file, or **Print** to print the tab (in Safari or a computer browser)
 
-**To make it yours:** open **⚙ Settings**, tap **Customize**, and hide items you don't need, add your own, drag items into your order, and rename, change the icon of, or hide whole tabs — then press **Done** in the bar at the bottom. Before you leave Settings, consider saving a backup. More in the [How-to guides](HOW-TO.md).
+**To make it yours:** on **Checklist**, tap the **three dots** beside the progress bar, then **Customize this list**, and hide items you don't need, add your own, drag items into your order, and rename, change the icon of, or hide whole tabs — then press **Done** in the bar at the bottom. Then save a backup. More in the [How-to guides](HOW-TO.md).
 
 ---
 
@@ -1165,7 +1180,7 @@ Yes. It's free to fork, and you can host your own copy and change the default it
 - **No account or login** — by design. Keeps it simple, private, and free.
 - **Backup codes need a recent browser** — codes are compressed using a feature of current browsers (Chrome, Edge, Firefox and Safari from roughly 2023 on, including iOS/iPadOS 16.4 and newer). On older browsers a backup still works but the code is longer.
 - **Weather defaults to your current GPS location** — to check a different flight site, tap **Change** on the weather panel and search for a town, postal code (ZIP code in the USA), a place name such as a park or landmark, or coordinates or a pasted map link. For a specific job site, a nearby town, coordinates or a map link is most exact. Cloud ceiling comes from the nearest METAR station, which can be several miles from the site (the station is shown on the panel). The **Radar — NWS** button opens the national map.
-- **Cloud ceiling depends on the METAR proxy** — if it is unreachable the Cloud Ceiling tile shows "No METAR data" and everything else still works.
+- **Cloud ceiling depends on the METAR proxy** — if it is unreachable the Cloud ceiling reading shows "No METAR data" and everything else still works.
 - **Altitude and speed limits** — defaults shown are US FAA limits, and cloud ceiling depends on a nearby airport's weather report, which can be missing in areas with few airports. Always verify the regulations for your country and airspace class, and use Customize to hide or replace items that don't match.
 - **Printing needs a browser** — **Print** works in Safari, other browsers and on computers, but not in the iPhone or iPad Home Screen app, because iOS doesn't allow printing from there. Open the page in Safari to print, or tap **PDF**, which works in the Home Screen app
 - **Records stay on your device** — **Save flight record** makes a PDF or a plain text (`.txt`) file, and nothing is uploaded anywhere. You can also copy it as text
@@ -1175,7 +1190,7 @@ Yes. It's free to fork, and you can host your own copy and change the default it
 
 ## Feedback & bugs
 
-Suggestions are very welcome. Tap **✉ Send feedback** at the bottom of any tab to send an email, or open an **[Issue](https://github.com/JohnstonAerial/uas-flight-checklist/issues)** on this repository (the **Issues** tab at the top of this page). If something looks wrong, please include:
+Suggestions are very welcome. Tap the **three dots** at the top right, then **Send feedback**, to send an email, or open an **[Issue](https://github.com/JohnstonAerial/uas-flight-checklist/issues)** on this repository (the **Issues** tab at the top of this page). If something looks wrong, please include:
 
 - Your device and browser (for example "Pixel 8, Chrome" or "iPhone 15, Safari")
 - Whether you opened it in the browser or from a Home Screen icon
@@ -1188,7 +1203,7 @@ You can also reach Johnston Aerial through the links under *Credits*.
 
 ## Customization
 
-This is a single HTML file — everything is in `index.html`. Without touching any code you can hide, add, reorder and rename from **⚙ Settings**. If you fork it, you can also:
+This is a single HTML file — everything is in `index.html`. Without touching any code you can hide, add, reorder and rename from **Customize this list**. If you fork it, you can also:
 
 - Add your own company name and branding in the header
 - Change the default checklist items to match your operation
