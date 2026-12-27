@@ -393,6 +393,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .add-row button { font-family: inherit; font-size: 13px; color: #fff; background: var(--blue-mid); border: none; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
   .cust-row { max-width: 600px; margin: 0 auto 10px; padding: 0 16px; text-align: center; font-size: 11px; color: var(--text-light); }
   .cust-btn { font-family: inherit; font-size: 12px; color: var(--link); background: none; border: 1px solid var(--border); border-radius: 14px; padding: 4px 12px; cursor: pointer; }
+  .cust-row .cust-actions { justify-content: flex-start !important; text-align: left; }   /* 4.6.2: Done lives in the bar at the bottom only */
   .cust-btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; }
   .panel.editing .cust-toggle, .panel.editing .sec-all { display: none; }
   .cust-actions { display: flex; justify-content: center; gap: 16px; margin-top: 12px; }
@@ -416,6 +417,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .newbar { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: calc(100% - 32px); max-width: 576px; margin: 10px auto 0; padding: 6px 6px 6px 12px; background: var(--card); border: 1px solid var(--link); border-radius: 12px; font-size: 13px; line-height: 1.4; color: var(--text); text-align: left; }   /* 4.4.17: one-time "New" bar after an update */
   .newbar .nb-t { flex: 1 1 auto; min-width: 0; }
   .newbar .nb-t a { color: var(--link); font-weight: 600; white-space: nowrap; }
+  .newbar .nb-l { display: flex; flex-wrap: wrap; gap: 0 22px; } .newbar .nb-l a { display: inline-flex; align-items: center; min-height: 40px; }
   .newbar .nb-x { flex: 0 0 auto; font: inherit; font-size: 16px; line-height: 1; min-width: 34px; min-height: 34px; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
   .pc-mini { display: flex; flex-wrap: wrap; gap: 2px 8px; justify-content: space-between; align-items: center; flex: 1 1 100%; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 2px; }
   .pc-mini .reset-inline::before { content: '\21BA\00a0'; } .pc-mini .sec-all::before { content: '\21D5\00a0'; }
@@ -500,6 +502,12 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .rec-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.5); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 5vh 12px 24px; -webkit-overflow-scrolling: touch; }
   .rec-box { width: 100%; max-width: 420px; background: var(--card); color: var(--text); border-radius: 16px; padding: 18px 18px 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); }
   .rec-box h2 { font-size: 17px; margin: 0 0 12px; }
+  /* 4.6.2: Save flight record: the title row with Close stays in sight while the form scrolls */
+  .rec-overlay.rec-form { padding-top: 0; } .rec-form .rec-box { margin-top: 5vh; padding-top: 0; }
+  .rec-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -18px; padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 6px 18px; background: var(--card); border-radius: 16px 16px 0 0; }
+  .rec-top h2 { margin: 0; }
+  .rec-x { font: inherit; font-size: 15px; font-weight: 600; color: var(--link); background: none; border: 0; min-height: 44px; min-width: 44px; padding: 0 10px; cursor: pointer; }
+  .rec-box .rec-clear { color: var(--text-muted); min-height: 32px; margin-top: 10px; } .rec-box .rec-clear[hidden] { display: none; }
   .rec-pdfnote { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; margin: 14px 0 -4px; text-align: center; }
   .rec-pdfnote button { font: inherit; color: var(--link); background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
   .pdfset { padding: 8px 16px 12px; border-top: 1px solid var(--border); text-align: left; }
@@ -847,6 +855,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   /* 4.2.13: floating Top button once you have scrolled down */
   .to-top { position: fixed; right: 10px; bottom: calc(34px + env(safe-area-inset-bottom, 0px)); z-index: 45; font-family: inherit; font-size: 12px; font-weight: 700; color: #fff; background: #2563EB; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 7px 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.35); cursor: pointer; opacity: 0; pointer-events: none; -webkit-transform: translateZ(0); transform: translateZ(0); will-change: opacity; transition: opacity .2s; }   /* 4.3.0: no visibility/transform toggling: Safari on Mac and iPad did not repaint a fixed button until you touched the page */
   .to-top.show { opacity: 1; pointer-events: auto; }
+  #fabAll { right: auto; left: 10px; }
+  .to-top { box-sizing: border-box; min-width: 9em; text-align: center; white-space: nowrap; }   /* 4.6.2: the two floating buttons match, and keep their size when the words change */
   body:has(.panel.editing) .to-top { bottom: calc(106px + env(safe-area-inset-bottom, 0px)); }
   @media print { .to-top { display: none !important; } }
   /* 4.2.13: the strip under the title is the same height on Conditions, Checklist and Settings so the buttons below never move */
@@ -936,10 +946,23 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-loc-btn[hidden] { display: none !important; }
   .wx-loc-btn { flex-shrink: 0; text-decoration: none; font-size: 12px; color: var(--link); cursor: pointer; background: none; border: 1px solid var(--border); border-radius: 14px; font-family: inherit; padding: 3px 10px; }
   .wx-picker { background: var(--section-bg); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  /* 4.6.2: the x in every other text box */
+  :root { --xi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23d9dce3'/%3E%3Cpath d='M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8' stroke='%231c1c1e' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E"); } :root[data-theme="dark"] { --xi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%233a3a3c'/%3E%3Cpath d='M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8' stroke='%23ffffff' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E"); } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --xi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%233a3a3c'/%3E%3Cpath d='M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8' stroke='%23ffffff' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E"); } }
+  .xt:not(:placeholder-shown):not(:disabled) { padding-right: 38px !important; background-image: var(--xi) !important; background-repeat: no-repeat !important; background-size: 20px 20px !important; background-position: right 11px center !important; }
+  textarea.xt:not(:placeholder-shown):not(:disabled) { background-position: right 11px top 11px !important; }
+  /* 4.6.2: an x inside a search box, only while something is typed */
+  .cx{ position:relative; display:flex; flex:1 1 auto; min-width:0; }
+  .cx input{ flex:1 1 auto; width:100%; min-width:0; padding-right:44px !important; -webkit-appearance:none; appearance:none; }
+  .cx input::-webkit-search-cancel-button, .cx input::-webkit-search-decoration{ -webkit-appearance:none; appearance:none; display:none; }
+  .cx .cx-b{ position:absolute; right:0; top:0; bottom:0; width:44px; min-height:0; margin:0; padding:0; border:0; background:none; box-shadow:none; color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .cx .cx-b svg{ width:20px; height:20px; padding:3px; box-sizing:border-box; border-radius:50%; background:var(--border); }
+  .cx input:placeholder-shown + .cx-b{ display:none; }
+  .cx textarea{ flex:1 1 auto; width:100%; min-width:0; padding-right:44px; } .cx textarea:placeholder-shown + .cx-b{ display:none; } .cx textarea + .cx-b{ bottom:auto; height:44px; }
+  .xfer-code .cx { margin-top: 6px; } .xfer-code .cx .xfer-box { margin: 0; width: 100%; padding-right: 44px; } .body-bak .xfer-code .cx { margin: 0 16px; }
   .wx-search { display: flex; gap: 6px; }
   .wx-q-hint { font-size: 12px; color: var(--text-muted); margin: 6px 2px 0; }
   .wx-search input { flex: 1; min-width: 0; font-size: 16px; font-family: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); }
-  .wx-search button { font-size: 13px; font-family: inherit; padding: 0 12px; border: none; border-radius: 8px; background: var(--blue); color: #fff; cursor: pointer; }
+  .wx-search > button { font-size: 13px; font-family: inherit; padding: 0 12px; border: none; border-radius: 8px; background: var(--blue); color: #fff; cursor: pointer; }
   .wx-result { display: block; width: 100%; text-align: left; font-family: inherit; font-size: 14px; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 6px; cursor: pointer; }
   .wx-result small { display: block; color: var(--text-muted); font-size: 11px; margin-top: 1px; }
   .wx-note { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
@@ -1094,7 +1117,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .tab-lbl { display: inline; }
     .tab.active { display: block; padding: 6px 0 0; font-size: 13pt; text-align: left; color: #000 !important; border: 0; }
     .progress-bar-wrap, #wx-panel, #region-card, .settings, .cust-row, .edit-note, .progress-card, .complete-banner, .flag-hint, .saved-note, .coffee-note, .foot-links,
-    .newbar, .edit-bar, .toast, .item-menu, .item-link, .rec-overlay, .rec-btn, .pc-btns, .pc-mini, .add-row, .item-x, .item-ed, .cust-acts, .cust-copy, .cust-edit, .item-grip, .sec-meta, .sec-arrow, .xfer { display: none !important; }
+    .lim-back, .newbar, .edit-bar, .toast, .item-menu, .item-link, .rec-overlay, .rec-btn, .pc-btns, .pc-mini, .add-row, .item-x, .item-ed, .cust-acts, .cust-copy, .cust-edit, .item-grip, .sec-meta, .sec-arrow, .xfer { display: none !important; }
     .content { max-width: none; padding: 0; margin: 0; }
     .panel { padding: 0; }
     .print-fields { display: block; margin: 0 0 4px; }
@@ -1301,6 +1324,10 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .wx-strip .hs-seg button { padding: 5px 10px; }
   .wx-strip .hs-title .hs-chip { padding: 4px 18px 4px 9px; }
   .wx-strip .hs-h { font-size: 11.5px; }
+  /* 4.6.2: the place picker */
+  .hs-title .hs-loc .hs-chip { margin: 0; max-width: 100%; box-sizing: border-box; text-align: left; }
+  .hs-title .hs-loc .hs-lab { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #wx-body.fc-swap * { visibility: hidden; } #wx-body.fc-swap .wx-item, #wx-body.fc-swap .wx-strip, #wx-body.fc-swap .hs-title, #wx-body.fc-swap .hs-title *, #wx-body.fc-swap .hs-cap { visibility: visible; } #wx-body.fc-swap .hs-title select { pointer-events: none; }
   .wx-strip .hs-c { font-size: 14px; border-radius: 9px; }
   .wx-strip .hs-c small { font-size: 11px; }
   .wx-strip .hs-key, .wx-strip .hs-cap { font-size: 12px; }
@@ -1538,8 +1565,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .body-bak .xfer-btns { padding: 2px 15px 14px; } .body-bak .xfer-btns .cust-btn { min-height: 46px; border-radius: 14px; font-weight: 600; }
     .body-bak .shot-count { padding: 0 15px 10px; }
   }
-  @media screen { body.view-set.has-back .content { padding-top: 68px; } .lim-back button { max-width: 576px; border-radius: 14px; font-family: inherit; } .lim-back small { display: none; } }
-  /* 4.6.0: Settings as short rows with pages of their own */
+  @media screen { body.has-back .content { padding-top: 68px; } body.view-wx.has-back #wx-panel { margin-top: 62px; } body.view-wx.has-back .content { padding-top: 0; } .lim-back button { max-width: 576px; border-radius: 14px; font-family: inherit; } .lim-back small { display: none; } }
+  /* 4.6.0j: Settings as short rows with pages of their own */
   @media screen {
     .panel:not(.editing) .body-set > :not(.sx) { display: none !important; }
     .panel.editing .sx { display: none; }
@@ -1589,7 +1616,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .sx .sx-i::placeholder { color: var(--text-light); } .sx-r:has(.sx-i) .n { flex: 0 0 auto; }
     .sx button:focus-visible, .sx-r:focus-within:has(select:focus-visible), .sx input:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
     .sx .fn-ex { margin-bottom: 4px; }
-    body.view-set.has-back .newbar { display: none; }
+    body.has-back .newbar { display: none; }
   }
   @media screen and (max-width: 300px) { .sx-r { flex-wrap: wrap; } .sx .st { margin-left: auto; } }
   /* 4.6.0: three dots in the header, update time under the place, Help / What's new / About as pages */
@@ -1623,6 +1650,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .in-l a::after, .in-s a::after { margin-top: 0; transform: rotate(-45deg); }
     .in-c details[open] summary { font-weight: 700; } .in-c details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
     .in-c p { margin: 0; padding: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); } .in-c p b { color: var(--text); font-weight: 600; }
+    .in-bak { border: 1px solid var(--link); } .in-bak summary { font-size: 15.5px; font-weight: 700; } .in-bak summary svg { flex: none; width: 24px; height: 24px; } .in-bak summary::after { margin-top: -4px; } .in-bak[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+    .in-bak ul { margin: 0; padding: 0 0 14px 18px; } .in-bak li { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); } .in-bak li b { color: var(--text); font-weight: 600; }
     .in-n { padding: 12px 0 0; font-size: 14px; } .in-n p { padding: 4px 0 13px; }
     .in-go { display: block; min-height: 44px; margin: -8px 0 6px; padding: 0; border: 0; background: none; color: var(--link); font-family: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
     .in-l a, .in-s a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; box-sizing: border-box; color: var(--text); font-size: 14px; text-decoration: none; }
@@ -1658,7 +1687,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .shot-tag:disabled { opacity: .4; cursor: default; }
   .shot-ed.has-bar, .tg-box { padding-bottom: 84px; }
   .ed-bar { transition: transform .15s; } .ed-bar.kb { padding-bottom: 10px !important; } .ed-bar .shot-row { flex-wrap: nowrap; } .ed-bar .shot-btn { flex: none; min-height: 46px; } .ed-bar .pri { flex: 1; } .ed-bar .pri:disabled { opacity: .45; } .ed-bar .shot-ed-msg { padding: 0 2px 8px; }
-  .tg-new { align-items: flex-end; flex-wrap: nowrap; margin: 0; } .tg-new label.f { flex: 1; min-width: 0; } .tg-new .shot-btn { flex: none; min-height: 44px; }
+  .tg-new { align-items: flex-end; flex-wrap: nowrap; margin: 0; } .tg-new label.f { flex: 1; min-width: 0; } .tg-new .shot-btn { flex: none; min-height: 0; height: 46px; } .shot-ed .tg-new input[type=text] { height: 46px; }
   .tg-box .shot-gh { margin-top: 14px; }
   .tg-row { display: flex; align-items: center; gap: 13px; min-height: 54px; padding: 8px 0; box-sizing: border-box; border-top: 1px solid var(--border); cursor: pointer; } .tg-row:first-child { border-top: 0; }
   .tg-row input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--blue); } .tg-row span { min-width: 0; } .tg-row b { display: block; font-size: 14.5px; font-weight: 600; } .tg-row small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--text-muted); } .tg-row.done { opacity: .55; cursor: default; }
@@ -1671,7 +1700,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.6.1</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.6.2</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -1696,7 +1725,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   </div>
 </div>
 
-<button type="button" class="to-top" id="to-top" aria-label="Back to the top" onclick="window.__topToTop()">↑ Top</button>
+<button type="button" class="to-top" id="fabAll" tabindex="-1">Expand all</button>
+<button type="button" class="to-top" id="to-top" aria-label="Back to the top" onclick="window.__topTap()">↑ Top</button>
 
 
 <div class="print-fields" aria-hidden="true">
@@ -1717,7 +1747,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="wx-upd" id="wx-upd" hidden></div>
   <div class="wx-picker" id="wx-picker" hidden>
     <form class="wx-search" onsubmit="searchSite(event)">
-      <input id="wx-q" type="search" placeholder="Town, ZIP, or place" autocomplete="off" autocapitalize="words" enterkeyhint="search">
+      <span class="cx"><input id="wx-q" type="search" placeholder="Town, ZIP, or place" autocomplete="off" autocapitalize="words" enterkeyhint="search"><button type="button" class="cx-b" aria-label="Clear the search" onclick="clearSiteSearch()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
       <button type="submit">Search</button>
     </form>
     <div class="wx-q-hint" id="wx-q-hint">Or type coordinates, like <b>35.50, -78.66</b> (degrees, minutes, seconds work too), or paste a full Google or Apple Maps link</div>
@@ -2654,8 +2684,16 @@ function condGo(w) {
   // 4.6.0: the button shows after a little scrolling (60 px; it was 350, then 140)
   // 4.3.0: how far down the page is, whichever element the browser scrolls (window, <html> or <body>), so the Top button also shows on Safari/Mac
   function scrollPos() { return Math.max(window.pageYOffset || 0, document.documentElement ? document.documentElement.scrollTop : 0, document.body ? document.body.scrollTop : 0); }
-  function topBtn() { try { const b = document.getElementById('to-top'); if (b) b.classList.toggle('show', scrollPos() > 60); } catch (e) {} }
-  // 4.3.1: on a tall window the Log the flight button has nothing to jump to, so it steps aside
+  function topBtn() { try { const b = document.getElementById('to-top'); if (!b) return; const on = scrollPos() > 60, c = on && listOpen(); b.classList.toggle('show', on); if (c !== topIsClose) { topIsClose = c; b.textContent = c ? '\u2715 Close' : '\u2191 Top'; b.setAttribute('aria-label', c ? 'Close the place list and go back to the top' : 'Back to the top'); } } catch (e) {} }
+  // 4.6.2: while the open place list fills the screen and its own Close link has scrolled away, the Top button closes the list
+  var topIsClose = false;
+  function listOpen() {
+    const p = document.getElementById('wx-picker'), l = document.querySelector('.wx-loc-btns .wx-loc-btn'); if (!p || p.hidden || !l) return false;
+    const r = p.getBoundingClientRect(), k = l.getBoundingClientRect(); if (!r.height || r.bottom < 140) return false;
+    const h = document.elementFromPoint(k.left + k.width / 2, k.top + k.height / 2); return !(h && (h === l || l.contains(h)));
+  }
+  window.__topTap = function () { if (topIsClose) { toggleLocPicker(); const l = document.querySelector('.wx-loc-btns .wx-loc-btn'); if (l) l.focus({ preventScroll: true }); } window.__topToTop(); topBtn(); };
+  // 4.3.1c: on a tall window the Log the flight button has nothing to jump to, so it steps aside
   var pillH = 46;
   function syncFit() { try {
     const vh = window.innerHeight, b = document.body;
@@ -3448,6 +3486,7 @@ function editTipShow() { document.querySelectorAll('.edit-note').forEach(n => n.
 function toggleEdit(btn) {
   const panelEl = btn.closest('.panel');
   const on = panelEl.classList.toggle('editing');
+  if (on && typeof shotClose === 'function') shotClose();   // 4.6.2: started from Settings with Shot Cards last open, the cards covered the list being customized
   if (on) setTimeout(() => { const r = panelEl.querySelector('.cust-row'); if (r) window.scrollTo({ top: Math.max(0, r.getBoundingClientRect().top + window.scrollY - 76), behavior: 'smooth' }); }, 60);
   if (!on) {
     flushAddRows(panelEl);
@@ -3562,7 +3601,7 @@ document.querySelectorAll('.panel').forEach(panelEl => {
     '<div class="tab-note">Renaming changes the tab\'s name and icon only.</div>' +
     '<div class="tab-clone"><button type="button" class="cust-btn" onclick="cloneOpen(this)">Clone another tab onto this one\u2026</button><div class="clone-box" hidden></div></div>' +
     '<div class="tab-hidden-list"></div>' +
-    '<div class="cust-actions"><button type="button" class="cust-btn primary" onclick="toggleEdit(this)">✓ Done</button><button type="button" class="cust-btn" onclick="restoreDefaults(this)">Restore original list</button></div></div>';
+    '<div class="cust-actions"><button type="button" class="cust-btn" onclick="restoreDefaults(this)">Restore original list</button></div></div>';
   panelEl.querySelector('.keep-row').after(row);
   refreshCust(panelEl);
 });
@@ -3905,6 +3944,7 @@ function makeBkBanner(openBak) {
   d.querySelector('.bk-x').onclick = bkClear;
   return d;
 }
+function xferClearBox(b) { const t = b.parentElement.querySelector('.xfer-box'); t.value = ''; xferClearMsg(b.closest('.xfer')); t.focus(); }   // 4.6.2
 function makeXfer() {
   const d = document.createElement('div');
   d.className = 'xfer';
@@ -3920,7 +3960,7 @@ function makeXfer() {
     '<button type="button" class="cust-btn xfer-paste" aria-expanded="false" onclick="xferPaste(this)">From code\u2026</button>' +
     '<input type="file" class="xfer-file" accept=".json,application/json,text/plain" hidden onchange="xferFileChosen(this)"></div>' +
     '<div class="xfer-code" hidden>' +
-    '<textarea class="xfer-box" rows="2" placeholder="Paste a backup code here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>' +
+    '<span class="cx"><textarea class="xfer-box" rows="2" placeholder="Paste a backup code here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><button type="button" class="cx-b" aria-label="Clear the code" onclick="xferClearBox(this)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>' +
     '<div class="xfer-btns rc"><button type="button" class="cust-btn" onclick="xferRestore(this)">Restore from code</button></div></div>' +
     '<div class="xfer-msg" role="status"></div>';
   return d;
@@ -4296,9 +4336,9 @@ function bigTextApply() {
 }
 function bigTextSet(on) { try { if (on) localStorage.setItem(BT_KEY, '1'); else localStorage.removeItem(BT_KEY); } catch (e) {} bigTextApply(); }
 bigTextApply();
-// 4.4.17: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own. RELEASE RULES: (1) A fix release never changes NEW_ID, the bar text or the README 'What's new' heading; only the version number and cache version change. (2) Put fix notes in a 'Fixed in x.y.z' list at the bottom of the existing What's new section, so the bar's link still lands on the feature story. (3) Change NEW_ID only for a new feature; if a device may not have seen the earlier news yet, the bar text names both (for example 'New: Shot Cards, and ...'), never just the latest.
+// 4.4.17a: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own. RELEASE RULES: (1) A fix release never changes NEW_ID, the bar text or the README 'What's new' heading; only the version number and cache version change. (2) Put fix notes in a 'Fixed in x.y.z' list at the bottom of the existing What's new section, so the bar's link still lands on the feature story. (3) Change NEW_ID only for a new feature; if a device may not have seen the earlier news yet, the bar text names both (for example 'New: Shot Cards, and ...'), never just the latest.
 var GUIDE_URL = 'https://github.com/JohnstonAerial/uas-flight-checklist';   // the full guide
-var NEW_ID = '4.6.0', NEW_KEY = 'uasNewSeen';
+var NEW_ID = '4.6.2', NEW_KEY = 'uasNewSeen';
 function newHelpUrl() { return GUIDE_URL + '#whats-new-in-v' + NEW_ID.replace(/\./g, ''); }
 (function () {
   let seen = null;
@@ -4312,10 +4352,10 @@ function newHelpUrl() { return GUIDE_URL + '#whats-new-in-v' + NEW_ID.replace(/\
   }
   const hdr = document.querySelector('.header'); if (!hdr) return;
   const bar = document.createElement('div'); bar.className = 'newbar'; bar.setAttribute('role', 'status');
-  bar.innerHTML = '<div class="nb-t"><b>New:</b> a cleaner look. Help and backups are under the three dots. <a href="#">What\u2019s new \u203A</a></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
+  bar.innerHTML = '<div class="nb-t"><b>New: Help that takes you there.</b> Tap an answer\u2019s link and it opens the right page.<span class="nb-l"><a href="#" data-i="help">Open Help \u203A</a><a href="#" data-i="new">What\u2019s new \u203A</a></span></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
   const done = () => { try { localStorage.setItem(NEW_KEY, NEW_ID); } catch (e) {} bar.remove(); };
   bar.querySelector('.nb-x').onclick = done;
-  const a = bar.querySelector('a'); a.onclick = e => { e.preventDefault(); done(); infoOpen('new'); };
+  bar.querySelectorAll('a').forEach(a => { a.onclick = e => { e.preventDefault(); done(); infoOpen(a.dataset.i); }; });
   hdr.after(bar);
 })();
 function trafficSet(s) { try { if (s === 'adsbx') localStorage.setItem('uasTraffic', 'adsbx'); else localStorage.removeItem('uasTraffic'); } catch (e) {} trafficApply(); }
@@ -4509,6 +4549,35 @@ let stripDay = null;   // the day tapped in the 10-day view (not remembered)
 let stripHour = null;   // 4.4.12: the hour tapped in the 24-hour view, by its forecast time (not remembered)
 function stripViewSet(v) { stripView = v; store('wxStripView', v); if (lastDraw) lastDraw(); }
 function stripSpanSet(s) { stripSpan = s === '10d' ? '10d' : '12h'; stripDay = null; stripHour = null; store('wxStripSpan', stripSpan); if (lastDraw) lastDraw(); }
+// 4.6.2: the place name on the Forecast card is a picker of your saved spots, so two places can be compared without going back up. It changes the place for the whole page.
+function fcPlaceHtml() {
+  const cl = t => String(t).replace(/[<>&"]/g, ''), now = cl(site ? site.name : 'My location'), all = loadSpots();
+  const at = site ? spotAt(site.lat, site.lon) : -1, op = (v, t, on) => '<option value="' + v + '"' + (on ? ' selected' : '') + '>' + cl(t) + '</option>';
+  return '<span class="hs-loc"><span class="ws-chip hs-chip"><span class="hs-lab">' + now + '</span><select class="hs-sel" id="fc-place" aria-label="Place for the forecast and the whole page" onchange="fcPlace(this.value)">' + (site && at < 0 ? op('cur', site.name, true) : '') + op('me', 'My location', !site) + spotOrder(all.map((x, i) => [x, i])).map(x => op(x[1], x[0].name, x[1] === at)).join('') + (all.length ? '' : op('add', 'Save a spot to compare\u2026')) + '</select></span></span>';
+}
+let fcStay = null;   // where the Forecast card was on the screen, while the new place loads
+function fcPlace(v) {
+  if (v === 'add') {   // 4.6.2: no saved spots yet, so this line goes to Change or save at the top
+    const f = document.getElementById('fc-place'); if (f) f.value = site ? 'cur' : 'me';
+    if (document.getElementById('wx-picker').hidden) toggleLocPicker(); const t = document.querySelector('.wx-loc-btns .wx-loc-btn');
+    window.scrollTo({ top: 0, behavior: 'instant' }); if (t && document.activeElement !== document.getElementById('wx-q')) t.focus({ preventScroll: true }); return;
+  }
+  if (v === 'cur') return; const s = v === 'me' ? null : loadSpots()[+v]; if (v !== 'me' && !s) return;
+  const b = document.getElementById('wx-body'), st = b.querySelector('.wx-strip'), row = st.querySelector('.hs-row');
+  fcStay = { top: st.getBoundingClientRect().top, left: row ? row.scrollLeft : 0, end: Date.now() + 30000, drawn: false };
+  b.style.minHeight = b.offsetHeight + 'px'; b.classList.add('fc-swap');   // the old place's readings are hidden, never shown under the new name
+  st.querySelector('.hs-loc .hs-lab').textContent = s ? s.name : 'My location'; const c = st.querySelector('.hs-cap'); if (c) c.textContent = 'Loading\u2026'; srSay('Loading ' + (s ? s.name : 'My location'));
+  chooseSite(s);
+}
+function fcHold() {
+  if (!fcStay) return; if (Date.now() > fcStay.end) { fcStay = null; return; }
+  const st = document.querySelector('#wx-body:not(.fc-swap) .wx-strip'); if (!st) return;
+  if (!fcStay.drawn) { fcStay.drawn = true; fcStay.end = Date.now() + 4000; const r = st.querySelector('.hs-row'), f = document.getElementById('fc-place'); if (r) r.scrollLeft = fcStay.left; if (f) f.focus({ preventScroll: true }); }   // then 4 more seconds, since alerts can arrive late above it
+  if (fcStay.moved) { fcStay = null; return; }
+  const d = st.getBoundingClientRect().top - fcStay.top; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+}
+new MutationObserver(() => { const b = document.getElementById('wx-body'); if (b.classList.contains('fc-swap')) { b.classList.remove('fc-swap'); } if (b.querySelector('.wx-strip')) b.style.minHeight = ''; else if (fcStay && !b.querySelector('.wx-loading')) { b.style.minHeight = ''; fcStay = null; b.scrollIntoView({ block: 'center' }); } fcHold(); }).observe(document.getElementById('wx-body'), { childList: true });
+setInterval(fcHold, 150); ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(e => window.addEventListener(e, () => { if (fcStay) fcStay.moved = true; }, { passive: true }));
 function stripHourPick(t) {
   const row = document.querySelector('.hs-row'), left = row ? row.scrollLeft : 0;
   stripHour = stripHour === t ? null : t;
@@ -4793,7 +4862,7 @@ function hourStripHtml(om, hIdx) {
   }
   const seg = '<span class="hs-seg" role="group" aria-label="Forecast range"><button type="button" class="' + (dayMode ? '' : 'on') + '" aria-pressed="' + (!dayMode) + '" onclick="stripSpanSet(\'12h\')">24 hours</button><button type="button" class="' + (dayMode ? 'on' : '') + '" aria-pressed="' + dayMode + '" onclick="stripSpanSet(\'10d\')">10 days</button></span>';
   const opts = views.map(v => '<option value="' + v[0] + '"' + (v[0] === view ? ' selected' : '') + '>' + vIcon[v[0]] + ' ' + v[1] + '</option>').join('');
-  return '<div class="wx-strip"><div class="hs-title">Forecast <span class="ws-chip hs-chip"><span class="hs-lab">' + (view === 'wind' ? WIND_IMG : view === 'alt' ? ALOFT_IMG : ({ temp: TEMP_IMG, vis: VIS_IMG, cloud: CEIL_IMG, rain: RAIN_IMG })[view] || vIcon[view]) + '\u00A0' + name + '</span><select class="hs-sel" aria-label="Hourly forecast view" onchange="stripViewSet(this.value)">' + opts + '</select></span> ' + (unitLab ? '<span class="hs-unit">in ' + (view === 'wind' || view === 'alt' ? windChipHtml() : unitLab) + '</span> ' : '') + seg + '<span class="hs-loc">' + String(site ? site.name : 'My location').replace(/[<>&"]/g, '') + '</span></div><div class="hs-cap">' + capTxt + '</div><div class="hs-row" role="group" aria-label="Hour by hour ' + name + ' forecast, scrolls sideways" tabindex="0">' + cells + '</div><div class="hs-key">' + keyTxt + '</div></div>';
+  return '<div class="wx-strip"><div class="hs-title">Forecast <span class="ws-chip hs-chip"><span class="hs-lab">' + (view === 'wind' ? WIND_IMG : view === 'alt' ? ALOFT_IMG : ({ temp: TEMP_IMG, vis: VIS_IMG, cloud: CEIL_IMG, rain: RAIN_IMG })[view] || vIcon[view]) + '\u00A0' + name + '</span><select class="hs-sel" aria-label="Hourly forecast view" onchange="stripViewSet(this.value)">' + opts + '</select></span> ' + (unitLab ? '<span class="hs-unit">in ' + (view === 'wind' || view === 'alt' ? windChipHtml() : unitLab) + '</span> ' : '') + seg + fcPlaceHtml() + '</div><div class="hs-cap">' + capTxt + '</div><div class="hs-row" role="group" aria-label="Hour by hour ' + name + ' forecast, scrolls sideways" tabindex="0">' + cells + '</div><div class="hs-key">' + keyTxt + '</div></div>';
 }
 // 4.6.0: Conditions as one short list. Tap a reading for its details; a reading in amber or red opens by itself, so a warning is never behind a tap.
 // What you opened or closed by hand is kept until that reading changes colour or the app is reopened.
@@ -5508,7 +5577,7 @@ function spotAt(lat, lon) { return loadSpots().findIndex(x => Math.abs(x.lat - l
 const spotKey = x => x.lat.toFixed(4) + ',' + x.lon.toFixed(4);
 function spotUsed(x) { const k = spotKey(x), a = recall(SPOT_USE, []); store(SPOT_USE, [k].concat((Array.isArray(a) ? a : []).filter(y => y !== k)).slice(0, SPOTS_MAX)); }
 function spotOrder(list) { const a = recall(SPOT_USE, []), r = x => { const i = Array.isArray(a) ? a.indexOf(spotKey(x[0])) : -1; return i < 0 ? 999 : i; }; return list.sort((x, y) => r(x) - r(y) || y[1] - x[1]); }
-function writeSpots(a) { store(SPOTS_KEY, a.slice(0, SPOTS_MAX)); }
+function writeSpots(a) { store(SPOTS_KEY, a.slice(0, SPOTS_MAX)); if (lastDraw) try { lastDraw(); } catch (e) {} }
 function addSpot(name, lat, lon, cc) { const a = loadSpots(), n = spotName(name); if (!n || a.length >= SPOTS_MAX) return false; const o = { name: n, lat: lat, lon: lon }; if (cc) o.cc = cc; a.push(o); writeSpots(a); spotUsed(o); return true; }
 let spotAll = false, spotEdit = -1, spotNew = null;   // the spot being renamed; the unnamed place waiting for a name
 function renderChips(keep) {
@@ -5649,6 +5718,9 @@ function parseCoords(q) {
   return parseCoordsText(q);
 }
 
+function clearSiteSearch() {   // 4.6.2. A fresh results box, so a search still on its way cannot fill the list again
+  const q = document.getElementById('wx-q'), o = document.getElementById('wx-results'); o.replaceWith(o.cloneNode(false)); q.value = ''; q.dispatchEvent(new Event('input')); q.focus();
+}
 async function searchSite(e) {
   e.preventDefault();
   const q = document.getElementById('wx-q').value.trim().replace(/^(\d{5})[\s\-\u2010-\u2015]?\d{4}$/, '$1');   // 4.5.7: ZIP+4 searches as the 5-digit ZIP
@@ -5842,6 +5914,7 @@ async function loadWeather() {
   const key = site ? site.lat + ',' + site.lon : 'gps';
   // Keep showing the last good reading (dimmed) while refreshing the same place; otherwise show Loading
   if (goodDraw && goodKey === key && lastWeatherAt) body.style.opacity = '0.55';
+  else if (body.classList.contains('fc-swap')) body.style.opacity = '';   // 4.6.2: the Forecast card says Loading itself
   else { body.style.opacity = ''; body.innerHTML = '<div class="wx-status wx-loading">Loading...</div>'; }
   updateLocLabel();
 
@@ -6831,7 +6904,7 @@ function recDraftGet() {
 }
 function recDraftSave(ov) {
   const v = {}; let any = false;
-  REC_DRAFT_IDS.forEach(k => { const el = ov.querySelector('#rec-' + k); if (el && el.value.trim()) { v[k] = el.value; any = true; } });
+  REC_DRAFT_IDS.forEach(k => { const el = ov.querySelector('#rec-' + k); if (el && el.value.trim() && !(k === 'site' && el.value.trim() === recSiteDefault().trim())) { v[k] = el.value; any = true; } });   // the site filled in for you is not something you typed
   try { if (any) localStorage.setItem(REC_DRAFT_KEY, JSON.stringify({ at: Date.now(), v: v })); else localStorage.removeItem(REC_DRAFT_KEY); } catch (e) {}
 }
 function recDraftClear() { try { localStorage.removeItem(REC_DRAFT_KEY); } catch (e) {} }
@@ -6922,14 +6995,14 @@ async function recCopy(text) {
     const ok = document.execCommand('copy'); ta.remove(); return !!ok;
   } catch (e) { return false; }
 }
-function openRecord(btn) {
+function openRecord(btn, keep) {
   closeRecord();
   recOpener = btn || null;
   const prefs = recPrefs();
-  const ov = document.createElement('div'); ov.className = 'rec-overlay';
+  const ov = document.createElement('div'); ov.className = 'rec-overlay rec-form';
   ov.innerHTML =
     '<div class="rec-box" role="dialog" aria-modal="true" aria-labelledby="rec-title">' +
-    '<h2 id="rec-title">Save flight record</h2>' +
+    '<div class="rec-top"><h2 id="rec-title">Save flight record</h2><button type="button" class="rec-x">Close</button></div>' +
     '<label class="rec-lbl" for="rec-cust">Customer (optional)</label><input type="text" id="rec-cust" autocomplete="off" autocapitalize="words" maxlength="120">' +
     '<label class="rec-lbl" for="rec-site">Site</label><input type="text" id="rec-site" autocomplete="off" maxlength="160" placeholder="Address or place name">' +
     '<label class="rec-lbl" for="rec-notes">Notes (optional)</label><textarea id="rec-notes" rows="3" maxlength="2000"></textarea>' +
@@ -6943,20 +7016,28 @@ function openRecord(btn) {
     '<label class="rec-check" id="rec-gps-row"><input type="checkbox" id="rec-gps"> Include GPS coordinates</label>' +
     '<div class="rec-hint" id="rec-gps-hint"></div>' +
     '<div class="rec-pdfnote" id="rec-pdfnote"></div>' +
-    '<div class="rec-actions rec-actions-2"><button type="button" class="rec-cancel">Cancel</button><button type="button" class="rec-pdf">Save PDF</button><button type="button" class="rec-save">Save text</button></div>' +
+    '<div class="rec-actions rec-actions-2"><button type="button" class="rec-cancel">Close</button><button type="button" class="rec-pdf">Save PDF</button><button type="button" class="rec-save">Save text</button></div>' +
     '<button type="button" class="rec-copy" id="rec-copy">Copy as text instead</button>' +
+    '<button type="button" class="rec-copy rec-clear" id="rec-clear" hidden>Clear the form</button>' +
     '</div>';
   document.body.appendChild(ov);
   const $ = (id) => ov.querySelector(id);
   $('#rec-pdfnote').innerHTML = 'PDF: ' + (pdfLayout() === 'compact' ? 'Compact' : 'Large print') + ' · ' + (pdfPaper() === 'a4' ? 'A4' : 'Letter') + ' <button type="button" id="rec-pdfgo">(change in Settings)</button>';
   $('#rec-pdfgo').onclick = () => {                    // typed text is already kept as a draft; close the dialog and open Settings at the PDF block
-    recOpener = null; closeRecord();
-    setView('set', true); setSection('tg-set'); sxGo('pdf');
+    const keep = { wx: $('#rec-wx').checked, un: $('#rec-un').checked, gps: $('#rec-gps').checked, more: $('#rec-more').open, y: ov.scrollTop };
+    recOpener = null; closeRecord(); window.recPdfOpen(btn, keep);
   };
   $('#rec-site').value = recSiteDefault();
   const draft = recDraftGet();
   if (draft) REC_DRAFT_IDS.forEach(k => { if (typeof draft[k] === 'string') $('#rec-' + k).value = draft[k]; });
-  ov.addEventListener('input', () => recDraftSave(ov));
+  // 4.6.2: closing always keeps what was typed (12 hours). Clear the form, there only when something is typed, is the one way to throw it away, and it asks.
+  if (keep) setTimeout(() => { ov.scrollTop = keep.y; const f = $('#rec-pdfgo'); if (f) f.focus({ preventScroll: true }); }, 0);   // back from Settings: the ticks and the place in the form are as you left them
+  const clrSync = () => { $('#rec-clear').hidden = !REC_DRAFT_IDS.some(k => { const v = $('#rec-' + k).value.trim(); return v && !(k === 'site' && v === recSiteDefault().trim()); }); };
+  ov.addEventListener('input', () => { recDraftSave(ov); clrSync(); }); clrSync();
+  $('#rec-clear').onclick = () => {
+    if (!confirm('Clear everything typed in this form?')) return;
+    REC_DRAFT_IDS.forEach(k => { $('#rec-' + k).value = k === 'site' ? recSiteDefault() : ''; }); recDraftClear(); clrSync(); ov.scrollTop = 0; $('.rec-x').focus(); srSay('Form cleared');
+  };
   $('#rec-wx').checked = prefs.weather;
   $('#rec-un').checked = prefs.unchecked;
   $('#rec-more').open = prefs.more || !!(draft && (draft.laanc || draft.ft || draft.vo));
@@ -6968,7 +7049,8 @@ function openRecord(btn) {
     ? 'Adds the latitude and longitude the weather is using: your phone\'s location, or the flight site you chose. Accurate to about 35 feet (11 m).'
     : 'Location not available.';
   ov.addEventListener('click', (e) => { if (e.target === ov) closeRecord(); });
-  $('.rec-cancel').onclick = () => { recDraftClear(); closeRecord(); };
+  $('.rec-cancel').onclick = $('.rec-x').onclick = closeRecord;
+  if (keep) { $('#rec-wx').checked = keep.wx; $('#rec-un').checked = keep.un; $('#rec-gps').checked = gpsOk && keep.gps; $('#rec-more').open = keep.more; }
   let curFmt = prefs.fmt;
   const showFmt = () => {                      // the last-used format is the filled button on the right
     const pb = $('.rec-pdf'), tb = $('.rec-save'), pdfFirst = curFmt === 'pdf';
@@ -7010,7 +7092,7 @@ function openRecord(btn) {
     return finishSave(pdf, recPdfName(fnPrefix(), o));
   };
   document.addEventListener('keydown', recKey);
-  setTimeout(() => { const f = $('#rec-cust'); if (f) f.focus(); }, 50);
+  if (!keep) setTimeout(() => { const f = $('#rec-cust'); if (f) f.focus(); }, 50);
 }
 // Printing shrinks the page, and some browsers leave you partway down the checklist afterwards: remember the place and go back to it
 (function () {
@@ -7130,7 +7212,16 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     document.body.appendChild(bar);
     sxGo(kind === 'wind' || kind === 'temp' ? 'drone:' + drData().sel : 'drones', kind === 'kp' || kind === 'ceil' ? kind : '');
   };
-  // 4.2.2: "change" after "clears after 12 hours" opens Preferences at Clear saved progress after, with a bar back to the checklist
+  // 4.6.2: "change in Settings" on Save flight record opens the PDF page, with a bar back to the form as it was
+  window.recPdfOpen = function (btn, keep) {
+    const y0 = window.scrollY, prev = (document.body.className.match(/view-(wx|ck)/) || [0, 'ck'])[1];
+    clearBar(); setView('set', true); setSection('tg-set');
+    const bar = document.createElement('div'); bar.id = 'lim-back'; bar.className = 'lim-back';
+    bar.innerHTML = '<button type="button">\u2190 Back to flight record<small>PDF</small></button>';
+    bar.querySelector('button').onclick = () => { setView(prev, true); setTimeout(() => { window.scrollTo(0, y0); openRecord(btn, keep); }, 30); };
+    document.body.appendChild(bar); sxGo('pdf');
+  };
+  // 4.2.2a: "change" after "clears after 12 hours" opens Preferences at Clear saved progress after, with a bar back to the checklist
   document.addEventListener('click', function (e) {
     const c = e.target.closest && e.target.closest('.saved-chg'); if (!c) return;
     e.preventDefault();
@@ -7456,27 +7547,34 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Weather and limits', [
       ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
       ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading, or <b>Expand all</b>, to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
-      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list; tap the \u2715 to clear one.'],
-      ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. Or tap the star beside a recent place. With My location showing, it saves where you are standing and asks for a name. You can keep 50; the ones you used last come first. Tap the pencil to rename one. The name also fills in as the site on your flight records.'],
+      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list; tap the \u2715 to clear one.', 'Open Change or save', 'spot'],
+      ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. Or tap the star beside a recent place. With My location showing, it saves where you are standing and asks for a name. You can keep 50; the ones you used last come first. Tap the pencil to rename one. The name also fills in as the site on your flight records.', 'Open Change or save', 'spot'],
       ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
       ['How do I add or switch drones?', 'In <b>Drones &amp; limits</b>, tap <b>Add a drone</b> and give it a name. Tap a drone to use its limits. Once you have added one, you can also switch under the place name on <b>Conditions</b>.', 'Open Drones & limits', 'drones'],
       ['What is Kp, and can I turn it off?', 'Kp measures how disturbed the Earth\u2019s magnetic field is. A high Kp can affect GPS and the compass. You can turn it off, but then you get no warning, even in a solar storm.', 'Open the Kp switch', 'drones', 'kp'],
-      ['Where are TFRs and NOTAMs?', 'On <b>Conditions</b>, tap <b>Airspace</b>. In the USA it has links to the official TFR, NOTAM and FAA map pages. In other countries it shows what is available there. Check them before every flight.']]],
+      ['Where are TFRs and NOTAMs?', 'On <b>Conditions</b>, tap <b>Airspace</b>. In the USA it has links to the official TFR, NOTAM and FAA map pages. In other countries it shows what is available there. Check them before every flight.', 'Open Airspace', 'air']]],
     ['Checklist and records', [
-      ['How do I change the checklist?', 'On <b>Checklist</b>, tap the three dots beside the progress bar, then <b>Customize</b>. You can hide items, add your own, drag them into order and rename the tab. Tap <b>Done</b> when you finish, then back up.'],
+      ['How do I change the checklist?', 'On <b>Checklist</b>, tap the three dots beside the progress bar, then <b>Customize</b>. You can hide items, add your own, drag them into order and rename the tab. Tap <b>Done</b> when you finish, then back up.', 'Open Customize', 'cust'],
+      ['Can I copy a list to another tab, or hide a tab?', 'Yes, both are in <b>Customize</b>. To copy, open the tab you want to replace and tap <b>Clone another tab onto this one</b>. It asks before it replaces anything. To hide a tab you do not use, tap <b>Hide this tab</b>. Its list is kept, and you can bring it back from <b>Customize</b> on any other tab.', 'Open Customize', 'cust'],
       ['How do I flag an item or skip it?', 'Press and hold the item. Choose <b>Needs attention</b> to mark it amber, or <b>N/A</b> to leave it out of this flight.'],
       ['When do my checks clear?', 'By themselves, 12 hours after your last tick, so the next flight starts clean. You can change the time. To clear them now, tap the three dots on the checklist, then <b>Uncheck all</b>.', 'Change the time', 'main', 'clear'],
-      ['How do I save a flight record?', 'At the bottom of the checklist, tap <b>Save flight record</b>. Fill in what you want to keep, then save it as a PDF or text. The record is made on your device and is not sent to us.'],
-      ['Can I track which battery I used?', 'Yes. In <b>Customize</b>, find <b>Battery installed</b> and tap <b>Pick list</b>. Type your battery names, and turn on <b>Count uses</b> if you want to rotate them evenly. SD cards and filters work the same way.'],
-      ['What are Shot Cards?', 'Short checklists for one kind of shot, like a sunset timelapse. On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to read and add ready-made ones. Tap more than one filter to narrow a long list.'],
-      ['How do I make a Shot Card filter?', 'Filters come from the tags on your cards. On <b>Shot Cards</b>, tap the three dots, then <b>Tag several cards</b>. Pick a tag or type a new one, tick the cards and save.']]],
+      ['How do I save a flight record?', 'At the bottom of the checklist, tap <b>Save flight record</b>. Fill in what you want to keep, then save it as a PDF or text. The record is made on your device and is not sent to us.', 'Open Save flight record', 'record'],
+      ['Can I track which battery I used?', 'Yes. In <b>Customize</b>, find <b>Battery installed</b> and tap <b>Pick list</b>. Type your battery names, and turn on <b>Count uses</b> if you want to rotate them evenly. SD cards and filters work the same way.', 'Open Customize at the battery', 'cust', 'batt'],
+      ['What are Shot Cards?', 'Short checklists for one kind of shot, like a sunset timelapse. On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to read and add ready-made ones. Tap more than one filter to narrow a long list.', 'Open Shot Cards', 'shots'],
+      ['How do I make a Shot Card filter?', 'Filters come from the tags on your cards. On <b>Shot Cards</b>, tap the three dots, then <b>Tag several cards</b>. Pick a tag or type a new one, tick the cards and save.', 'Open Tag several cards', 'tagr']]],
     ['Your phone and backups', [
       ['How do I put it on my Home Screen?', 'On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Add to Home screen</b>. On an iPhone or iPad the icon keeps its own copy of your settings, so back up in Safari and restore in the icon.'],
+      ['Does it send notifications?', 'No. The checklist never sends alerts, so there is nothing to turn on. Open it before each flight to see the weather as it is now.'],
       ['Does it work with no signal?', 'The checklist does, once you have opened the app with a signal. Weather, maps and place search need a signal. Open it once at home before a trip.'],
-      ['How do I move to a new phone?', 'Tap <b>Save file</b> in Back up &amp; restore, send the file to the new phone, and restore it there. Back up after changes too. If the browser\u2019s data is cleared, a backup is the only way to get your setup back.', 'Open Back up & restore', 'bak'],
+      ['How do I move to a new phone or tablet?', 'Tap <b>Save file</b> in Back up &amp; restore, send the file to the new phone, and restore it there. If the browser\u2019s data is cleared, a backup is the only way to get your setup back.', 'Open Back up & restore', 'bak'],
       ['Does the app keep my information?', 'There is no account. Your checks, settings and records stay on your device. To get the weather, the app sends the location you are checking to the weather services. The public website counts visits, without cookies or personal information.'],
       ['Can I use it outside the USA?', 'Yes. Set <b>Where you fly</b> to Outside USA. The US-only items go away and the units change to metric. Check your own country\u2019s drone rules.', 'Open the setting', 'main', 'region']]]];
   const NEWS = [
+    ['Help that takes you there', 'Most answers now have a link that opens the right page, and Back to Help returns you to the same answer. Backing up comes first.'],
+    ['Compare two places', 'On the Forecast card, tap the place name to switch between your saved spots without going back to the top.'],
+    ['A safer flight record', 'Closing Save flight record keeps what you typed for 12 hours. Clear the form is there when you want to start over.'],
+    ['Easier to use', 'An \u2715 clears any text box. Close and Expand all float at the bottom when you scroll.'],
+    ['Fixed in 4.6.2', 'Customize a list in Settings opens your list again, even when Shot Cards was the last thing you had open.'],
     ['A cleaner look', 'One card at the top tells you if the weather is within your limits, and why not. Tap any reading for the details.'],
     ['Update time at the top', 'See when the weather was last updated, right under the place name.'],
     ['Saved spots', 'Keep up to 50 places under Change or save, with your own names. You can save where you are standing, too.'],
@@ -7487,7 +7585,10 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Help inside the app', 'Help, What\u2019s new, backups and feedback are under the three dots at the top.'],
     ['Fixed', 'Golden hour no longer stops at midnight in the far north, and \u201CSun is down\u201D no longer shows there while the sun is up.']];
   const V = {
-    help: () => '<h2>Help</h2>' + Q.map((g, a) => '<h3>' + g[0] + '</h3><div class="in-c">' + g[1].map((q, b) => '<details data-q="' + a + '-' + b + '"><summary>' + q[0] + '</summary><p>' + q[1] + '</p>' + (q[2] ? '<button type="button" class="in-go" data-to="' + q[3] + '" data-mark="' + (q[4] || '') + '">' + q[2].replace('&', '&amp;') + ' \u203A</button>' : '') + '</details>').join('') + '</div>').join('') +
+    // 4.6.2: always open, and first: nothing else in Help matters as much if a phone is lost or a browser is cleared
+    help: () => '<h2>Help</h2><details class="in-c in-bak" data-q="bak" open><summary>' + BAK_IMG + '<span>Back up your setup</span></summary><p>Everything you set up lives only on this device. If it is lost, or the browser is cleared, a backup is the only way to get it back.</p><ul><li><b>Back up whenever you change something</b> you would hate to lose: a checklist, your drones and limits, saved spots or Shot Cards.</li>' +
+      '<li><b>Each browser and each Home Screen icon keeps its own copy.</b> They do not share with each other or with your other devices.</li><li><b>To match your devices,</b> save a file on one, send it to the other and restore it there. Restoring replaces the settings, tabs and lists there, and adds or updates Shot Cards.</li>' +
+      '<li><b>Keep the file somewhere else too,</b> like iCloud Drive, Google Drive or an email to yourself.</li></ul><button type="button" class="in-go" data-to="bak" data-mark="">Open Back up &amp; restore \u203A</button></details>' + Q.map((g, a) => '<h3>' + g[0] + '</h3><div class="in-c">' + g[1].map((q, b) => '<details data-q="' + a + '-' + b + '"><summary>' + q[0] + '</summary><p>' + q[1] + '</p>' + (q[2] ? '<button type="button" class="in-go" data-to="' + q[3] + '" data-mark="' + (q[4] || '') + '">' + q[2].replace('&', '&amp;') + ' \u203A</button>' : '') + '</details>').join('') + '</div>').join('') +
       '<div class="in-c in-l">' + ext(GUIDE_URL + '/blob/main/HOW-TO.md', 'Full guide on GitHub') + '</div>',
     new: () => '<h2>What\u2019s new in 4.6</h2><div class="in-c">' + NEWS.map(n => '<div class="in-n"><b>' + n[0] + '</b><p>' + n[1] + '</p></div>').join('') + '</div><div class="in-c in-l">' + ext(GUIDE_URL + '#readme', 'Earlier versions on GitHub') + '</div>',
     about: () => '<h2>About this app</h2><div class="in-c"><div class="in-n"><b>Drone Preflight Checklist ' + appVer() + '</b><p>Made by Johnston Aerial. Built by a Part 107 pilot, for pilots. Free to use, no account, and open source.</p></div>' +
@@ -7501,12 +7602,31 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     pg.querySelector('.in-b').onclick = () => { close(); window.scrollTo(0, y0); };
   }
   window.infoOpen = function (k) { if (!at) y0 = window.scrollY; show(k); window.scrollTo(0, 0); };
+  // 4.6.2: Help links to places outside Settings. Each one opens the place and returns what Back to Help has to put back.
+  const shotsOn = () => document.body.classList.contains('shots-on'), PLACES = {
+    spot() { const air = document.body.classList.contains('cond-air'), pk = document.getElementById('wx-picker'), was = !pk.hidden; setView('wx', true); condGo('wx'); if (!was) toggleLocPicker(); window.scrollTo(0, 0); return () => { if (!was && !pk.hidden) toggleLocPicker(); if (air) condGo('air'); }; },
+    air() { const air = document.body.classList.contains('cond-air'); setView('wx', true); condGo('air'); return () => { if (!air) condGo('wx'); }; },
+    cust(mark) {
+      const sh = shotsOn(), pn = document.querySelector('.panel.active'), was = pn.classList.contains('editing'); setView('ck', true); if (was) shotClose(); else toggleEdit(pn.querySelector('.cust-toggle'));
+      if (mark === 'batt') setTimeout(() => {   // the battery line, with its section open
+        const it = [...pn.querySelectorAll('.item')].find(i => /^\s*Battery installed/.test((i.querySelector('.item-text') || i).textContent)); if (!it || !pn.classList.contains('editing') || at) return;
+        const sec = it.closest('.section'); if (sec && !it.offsetHeight) { const h = sec.querySelector('.section-header'); if (h) h.click(); }
+        setTimeout(() => { if (at || !it.offsetHeight) return; window.scrollTo({ top: Math.max(0, it.getBoundingClientRect().top + window.scrollY - 190), behavior: 'instant' }); it.classList.remove('lim-flash-row'); void it.offsetWidth; it.classList.add('lim-flash-row'); }, 120);
+      }, 450);
+      return () => { const e = document.querySelector('.panel.editing'); if (e && !was) toggleEdit(e.querySelector('.cust-toggle')); if (sh) document.body.classList.add('shots-on'); };
+    },
+    shots() { const sh = shotsOn(); setView('ck', true); window.shotShow(); return () => { if (!sh) shotClose(); }; },
+    tagr() { const sh = shotsOn(); setView('ck', true); window.shotShow(true); return () => { window.shotTagEnd(); if (!sh) shotClose(); }; }
+  };
   pg.addEventListener('click', e => {
     const b = e.target.closest('.in-go'); if (!b) return;
-    const q = b.closest('details').dataset.q, y = window.scrollY, view = (document.body.className.match(/view-(wx|ck|set)/) || [0, 'wx'])[1], keep = y0, old = document.getElementById('lim-back'); if (old) old.remove();
-    setView('set', true); if (b.dataset.to === 'bak') { setSection('tg-bak'); window.scrollTo(0, 0); } else { setSection('tg-set'); sxGo(b.dataset.to, b.dataset.mark); }
+    const q = b.closest('details').dataset.q, y = window.scrollY, view = (document.body.className.match(/view-(wx|ck|set)/) || [0, 'wx'])[1], keep = y0, old = document.getElementById('lim-back'), to = b.dataset.to;
+    if (to === 'record') { openRecord(b); return; }   // opens on top of Help, so its Close comes back here
+    if (old) old.remove();
+    const undo = PLACES[to] ? PLACES[to](b.dataset.mark) : null;
+    if (undo) ; else if (setView('set', true), to === 'bak') { setSection('tg-bak'); window.scrollTo(0, 0); } else { setSection('tg-set'); sxGo(b.dataset.to, b.dataset.mark); }
     const bar = document.createElement('div'); bar.id = 'lim-back'; bar.className = 'lim-back'; bar.innerHTML = '<button type="button">\u2190 Back to Help</button>';
-    bar.querySelector('button').onclick = () => { bar.remove(); setView(view, true); y0 = keep; show('help'); const d = pg.querySelector('[data-q="' + q + '"]'); if (d) d.open = true; window.scrollTo(0, y); };
+    bar.querySelector('button').onclick = () => { bar.remove(); if (undo) undo(); setView(view, true); y0 = keep; show('help'); const d = pg.querySelector('[data-q="' + q + '"]'); if (d) d.open = true; window.scrollTo(0, y); };
     document.body.appendChild(bar);
   });
   const _sv = setView; setView = function () { close(); return _sv.apply(this, arguments); };
@@ -7820,13 +7940,15 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     bk.onclick = function () { if (!ok()) return; st.tagr = null; render(); window.scrollTo(0, 0); };
     var hd = el('div', 'shot-hd'); hd.appendChild(el('h2', 'shot-h', 'Tag several cards')); hd.appendChild(el('div', 'shot-intro', 'Pick a tag or type a new one, then tick the cards it belongs on.')); wrap.appendChild(hd);
     var b1 = el('div', 'shot-card shot-ed-box shot-ed'), tb = el('div', 'shot-tags wrap'), inp = field('New tag', '', false, function () {}), ti = inp.querySelector('input'), use = el('button', 'shot-btn', 'Use'), nr = el('form', 'shot-row tg-new');
-    ti.maxLength = 24; ti.placeholder = 'Timelapse'; use.type = 'submit'; nr.appendChild(inp); nr.appendChild(use); b1.appendChild(tb); b1.appendChild(nr); wrap.appendChild(b1);
+    ti.maxLength = 24; ti.placeholder = 'Type a new tag'; use.type = 'submit';
+    var tx = el('span', 'cx'), tc = el('button', 'cx-b'); tc.type = 'button'; tc.setAttribute('aria-label', 'Clear the new tag'); tc.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>'; tc.onclick = function (e) { e.preventDefault(); ti.value = ''; ti.focus(); }; ti.parentNode.insertBefore(tx, ti); tx.appendChild(ti); tx.appendChild(tc);
+    nr.appendChild(inp); nr.appendChild(use); b1.appendChild(tb); b1.appendChild(nr); wrap.appendChild(b1);
     var box = el('div', 'tg-box'), bar = el('div', 'shot-pick-bar fix ed-bar'); wrap.appendChild(box); wrap.appendChild(bar);
     function set(t) { t = t && sameTag(t, allTags()); if (t === T.tag || !ok()) return; T.tag = t; T.sel = {}; cards.forEach(function (c) { if (hasTag(c, t)) T.sel[c.id] = 1; }); paint(); }
     nr.onsubmit = function (e) { e.preventDefault(); var t = str(ti.value.replace(/[,\s]+/g, ' ').trim(), 24); if (!t) { ti.focus(); return; } ti.value = ''; ti.blur(); set(t); };
     function paint() {
       var tags = allTags(); if (T.tag && tags.indexOf(T.tag) < 0) tags.unshift(T.tag); tb.textContent = '';
-      tags.forEach(function (n) { var on = n === T.tag, bt = el('button', 'shot-tag' + (on ? ' on' : ''), n); bt.type = 'button'; bt.setAttribute('aria-pressed', String(on)); bt.onclick = function () { set(n); }; tb.appendChild(bt); });
+      tags.forEach(function (n) { var on = n === T.tag, bt = el('button', 'shot-tag' + (on ? ' on' : ''), n); bt.type = 'button'; bt.setAttribute('aria-pressed', String(on)); bt.onclick = function () { set(on ? '' : n); }; tb.appendChild(bt); });   // 4.6.2: tap the picked tag again to let it go
       box.textContent = ''; if (!T.tag) { foot(); return; }
       box.appendChild(el('h3', 'shot-gh', 'Cards with ' + T.tag)); var g = el('div', 'shot-card shot-group'); box.appendChild(g);
       cards.slice().sort(function (a, b) { return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1; }).forEach(function (c) {
@@ -7924,7 +8046,8 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       wrap.appendChild(em); return;
     }
     var s = el('input', 'shot-search'); s.type = 'search'; s.placeholder = 'Search cards or settings'; s.value = st.q; s.setAttribute('aria-label', 'Search shot cards');
-    wrap.appendChild(s);
+    var cx = el('span', 'cx'), cb = el('button', 'cx-b'); cb.type = 'button'; cb.setAttribute('aria-label', 'Clear the search'); cb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+    cb.onclick = function () { s.value = ''; s.oninput(); s.focus(); }; cx.appendChild(s); cx.appendChild(cb); wrap.appendChild(cx);
     var tg = el('div', 'shot-tags'), box = el('div', 'shot-box'); wrap.appendChild(tg); wrap.appendChild(box);
     var all = allTags(), rank = tagRank;
     function row(x) {
@@ -8054,6 +8177,9 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     document.body.classList.add('shots-on'); render(); window.scrollTo(0, 0);
   };
   window.shotClose = function () { document.body.classList.remove('shots-on'); };
+  // 4.6.2: opened from Help. A card being edited is left as it is.
+  window.shotShow = function (tag) { if (st.edit) { document.body.classList.add('shots-on'); return; } window.shotOpen(); if (tag && !st.tagr && cards.length > 1) openTagger(); };
+  window.shotTagEnd = function () { if (st.tagr && !st.tagr.tag && !Object.keys(st.tagr.sel).some(function (k) { return st.tagr.sel[k]; })) { st.tagr = null; if (!st.edit) render(); } };
   // Used by Restore: add or update cards by id, never remove any
   window.shotMerge = function (arr) {
     if (!Array.isArray(arr)) return 0; var n = 0;
@@ -8143,6 +8269,50 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     });
   });
   sync();
+})();
+
+// 4.6.2: Expand all / Collapse all at the bottom left, across from Top, once the page's own link has scrolled away. It taps that link and keeps the card you were looking at in place.
+(function () {
+  var b = document.getElementById('fabAll'), t = 0; if (!b) return;
+  function pos() { return Math.max(window.pageYOffset || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0); }
+  function link() { return [].slice.call(document.querySelectorAll('.x-all')).filter(function (x) { return x.offsetParent !== null; })[0] || null; }
+  function items(l) { return [].slice.call(l.id === 'cr-all' ? document.querySelectorAll('#wx-body .wx-item') : l.closest('.shot-head') ? l.closest('.shot-head').parentElement.querySelectorAll('details') : l.closest('.panel').querySelectorAll('.section:not(.all-hidden)')); }
+  function cover() { var c = 0; [].slice.call(document.querySelectorAll('.header, .tabs')).forEach(function (x) { if (x.offsetParent === null) return; var p = getComputedStyle(x).position, r = x.getBoundingClientRect(); if ((p === 'sticky' || p === 'fixed') && r.top <= 2) c = Math.max(c, r.bottom); }); return Math.max(0, c); }
+  function placeListUp() { return document.getElementById('to-top').textContent.indexOf('Close') >= 0; }
+  function tick() {
+    t = 0; var on = false;
+    try {
+      var l = pos() > 60 && !placeListUp() ? link() : null, it = l ? items(l) : [], c = cover();
+      on = it.length > 1 && l.getBoundingClientRect().bottom <= c + 2 && it[it.length - 1].getBoundingClientRect().bottom > c + 40;
+      if (on && b.textContent !== l.textContent) b.textContent = l.textContent;
+    } catch (e) {}
+    b.classList.toggle('show', on); b.tabIndex = on ? 0 : -1;
+  }
+  function soon() { if (!t) t = requestAnimationFrame(tick); }
+  b.addEventListener('click', function () {
+    var l = link(); if (!l) return; var c = cover(), a = items(l).filter(function (x) { return x.getBoundingClientRect().bottom > c + 4; })[0], y = a ? a.getBoundingClientRect().top : 0;
+    l.click(); b.blur();
+    function hold() { if (!a || !a.isConnected) return; var r = a.getBoundingClientRect(), d = r.top - y; if (r.bottom - d < cover() + 40) d = r.top - cover() - 8; if (Math.abs(d) > 1) window.scrollTo(0, pos() + d); }   // a long open card that closed goes to the top of the view
+    hold(); requestAnimationFrame(function () { hold(); requestAnimationFrame(function () { hold(); tick(); }); });
+  });
+  window.addEventListener('scroll', soon, { passive: true }); ['resize', 'load', 'pageshow'].forEach(function (e) { window.addEventListener(e, soon); });
+  setInterval(tick, 500);
+})();
+
+// 4.6.2: the airspace authorization box asks first too, like the notes: its reference number is hard to get back.
+// 4.6.2: every one-line text box, and the notes boxes, get an x at the right end while there is something in them. It is drawn in the box itself, so no layout changes. Search and paste boxes have their own button.
+(function () {
+  var SEL = 'input[type=text], #rec-notes, .shot-ed-box > label.f textarea', Z = 40;
+  function mark(root) { [].slice.call((root || document).querySelectorAll(SEL)).forEach(function (i) { if (i.classList.contains('xt') || i.readOnly || i.closest('.cx, .shot-ed-it, .shot-ed-pair')) return;   // a row in the shot card editor has its own x that removes the row
+      if (!i.placeholder) i.placeholder = ' '; i.classList.add('xt'); }); }
+  function onX(e) { var i = e.target; if (!i || !i.classList || !i.classList.contains('xt') || !i.value || i.disabled) return null; var r = i.getBoundingClientRect(); return e.clientX > r.right - Z && e.clientX <= r.right && (i.tagName !== 'TEXTAREA' || e.clientY < r.top + Z) ? i : null; }
+  mark(); new MutationObserver(function () { mark(); }).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('click', function (e) {
+    var i = onX(e); if (!i) return; e.preventDefault(); e.stopPropagation();
+    if ((i.tagName === 'TEXTAREA' || i.id === 'rec-laanc') && i.value.trim().length > 12 && !confirm('Clear this text?')) return;
+    i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); if (i.isConnected) i.dispatchEvent(new Event('change', { bubbles: true })); if (i.isConnected) i.focus();
+  }, true);
+  document.addEventListener('mousemove', function (e) { var i = e.target; if (i && i.classList && i.classList.contains('xt')) i.style.cursor = onX(e) ? 'pointer' : ''; }, { passive: true });
 })();
 </script>
 </body>

@@ -97,6 +97,17 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 
 ---
 
+## What's new in v4.6.2
+
+- **Help takes you there.** Most answers in **Help** now have a link that opens the right page, and **Back to Help** returns you to the same answer. Backing up comes first, and there are new answers on copying or hiding a tab and on notifications (the checklist never sends any).
+- **Compare two places from the Forecast card.** Tap the place name there to switch between your saved spots without going back to the top. It changes the place for the whole page.
+- **A safer flight record.** **Close**, at the top and the bottom of **Save flight record**, keeps what you typed for 12 hours. **Clear the form** is there when you want to start over, and it asks first. If you open the PDF choices from there, a bar takes you back to the form.
+- **An ✕ clears any text box.** Notes and airspace authorization ask first, so you don't lose a reference number by accident.
+- **Close and Expand all float at the bottom** when you scroll, so you don't have to go back up for them.
+- **Shot Cards:** in **Tag several cards**, tap a picked tag again to let it go.
+- **One Done button** while you customize a list, in the bar at the bottom.
+- **Fixed:** **Customize a list** in Settings opened behind Shot Cards when that was the last thing you had open.
+
 ## What's new in v4.6.0
 
 **A cleaner look, and easier to use.** Your lists, ticks, limits, drones, shot cards and records carry over. Nothing to set up again.

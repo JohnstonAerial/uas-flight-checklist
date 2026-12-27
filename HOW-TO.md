@@ -23,17 +23,21 @@ The app has three main buttons at the very top: **Conditions**, **Checklist** an
 - **Checklist** is your checklist. The row shows your tabs (General, Mapping and Commercial, and your own) and **Shot Cards**. The **three dots** beside the progress bar have **Customize this list**, **Uncheck all** and **Print, PDF or save a flight record**. **Expand all** opens every section, and then changes to **Collapse all**.
 - **Settings** has **Preferences** and **Back up & restore**. A small red dot means a backup is due.
 
-**The three dots at the top right** open a menu on every screen: **Help**, **What's new**, **Back up & restore**, **Send feedback**, **Buy me a coffee** and **About this app**. Help is inside the app, so it works with no signal once the app has loaded.
+**The three dots at the top right** open a menu on every screen: **Help**, **What's new**, **Back up & restore**, **Send feedback**, **Buy me a coffee** and **About this app**. Help is inside the app, so it works with no signal once the app has loaded. Most answers have a link that opens the right page, and **Back to Help** brings you back to the same answer.
 
 **Make the text bigger.** Open **Settings** and, under **Look**, set **Text size** to **Large**. Everything in the app gets about 20% bigger, and the app remembers it on that device. Set it back to **Normal** the same way. It is included in **Back up & restore**. Saved PDFs and flight records are not affected; they use the **PDF** choices in Settings.
 
-On a long page, a small **↑ Top** button appears after you scroll a little. Tap it to go back to the top, where the three buttons are.
+On a long page, a small **↑ Top** button appears after you scroll a little. Tap it to go back to the top, where the three buttons are. **Expand all** (or **Collapse all**) floats at the bottom left on pages that have it. While a long list of places is open, the Top button says **Close** and closes the list.
+
+While there is something in a text box, an **✕** at its right end clears it. Notes and airspace authorization ask first.
 
 The app remembers the tab you used last on that device. Tapping **Customize a list** in Settings takes you to the checklist so you can edit it. Backing up and restoring work the same from any tab, because they save everything the app has stored on that device.
 
 **Change the place you're checking.** On **Conditions**, tap **Change or save**. The places you saved and the last 10 you looked up are listed; type in the search box to narrow them, or type a town, ZIP code, park or landmark name, or latitude, longitude and tap **Search**. Abbreviations work too: St Paul, Ft Worth, Mt Airy and N Charleston find Saint Paul, Fort Worth, Mount Airy and North Charleston. In Canada add the province (**Toronto ON**); in Australia add the state (**Sydney NSW**).
 
 **Save a spot with your own name.** Tap **Change or save**, then **Save this spot**. To save where you are standing, tap **Use my location** first, then **Save where I'm standing**; it asks for a name. You can also tap the ☆ beside a recent place to save it, or its ✕ to clear it from the list. You can keep 50. The ones you used last come first, and **Show all** opens the rest. Tap a saved spot to use it, the pencil to rename it, or the ✕ to remove it. When you are done looking, tap **Close**. The name also fills in as the site on your flight records, and saved spots are in your backup. **See this spot on a map** is in the same place, for **My location** too.
+
+**Compare two places.** On the **Forecast** card, tap the place name and pick one of your saved spots. The whole page changes to that place and you stay where you are, so you can go back and forth. If you have no saved spots yet, the list has a line that takes you to **Change or save**.
 
 **Check the sky for this place in Afterglow.** On **Conditions**, under the Golden hour times, tap **Afterglow sky forecast and planner**. Afterglow opens with the place you are checking already chosen, so you can see tonight's sunset or tomorrow's sunrise forecast for the same spot. A phone or tablet opens it in the same tab: tap Back to return. In a Home Screen app it opens over this app: tap **X** to come back. Afterglow also has a **Drone Preflight Checklist** button that brings you back here with its place.
 
@@ -266,7 +270,7 @@ Want a copy of what you checked, plus the details of the flight? Tap **Save flig
 3. Choose whether to include the weather conditions, the items you didn't check, and your GPS coordinates (off unless you tick it).
 4. Tap **Save PDF** or **Save text**. The one you used last is the filled button at the left of the row, and the app remembers it. PDF is the filled button until you choose text. On an iPhone or iPad the Share sheet opens, so you can choose **Save to Files**, AirDrop, Mail or Messages. On a computer, **PDF** opens a box with **Download** (saves to your Downloads folder) and **Share…**; text records go to your Downloads folder.
 
-The line above the buttons shows the PDF layout and paper size in use, for example **PDF: Compact · A4**. Tap **(change in Settings)** to go straight to them; what you typed stays in the box.
+The line above the buttons shows the PDF layout and paper size in use, for example **PDF: Compact · A4**. Tap **(change in Settings)** to go straight to them; what you typed stays in the form, and **Back to flight record** at the top takes you back to it.
 
 You get one file, named like `flight-record-2026-10-06-1415-smith-roofing.pdf` (or `.txt` for text), that opens on any device. The PDF has real check boxes and page numbers. Items you flagged are listed as NEEDS ATTENTION. Items you hid are left out and items you added are included. The record is made on your device and isn't sent anywhere. To put your own name at the front of the file, such as `johnston-aerial`, type it in **Record file name starts with** in **Settings**, under **Pilot and record details**. The date, time and customer are still added.
 
@@ -274,7 +278,7 @@ Want your name and aircraft printed on every record? In **Settings**, open **Pil
 
 **Fly more than one drone?** Give each drone its own tab. Tap the three dots beside the progress bar, then **Customize this list**, and under **For records and PDFs saved from this tab** type that tab's **Pilot**, **Drone** and **Reg. #**. A box you leave empty uses the default from Settings. To start a new drone with the same list, use **Clone another tab onto this one…** (see "Make your own profiles"). Back up when you're done.
 
-If you close the Share sheet without choosing anything, the Save record box stays open with what you typed. If you close the box by tapping outside it, what you typed comes back for the next 12 hours. It is cleared once you save or copy the record, or tap **Cancel**.
+If you close the Share sheet without choosing anything, the Save record box stays open with what you typed. **Close**, at the top and the bottom, or a tap outside the box, keeps what you typed for the next 12 hours. It is cleared once you save or copy the record. To start over, tap **Clear the form**; it asks first.
 
 Prefer to paste it into a note or email? Tap **Copy as text instead**. The record is copied to your clipboard and no file is made. That doesn't change which button is filled.
 
