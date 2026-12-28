@@ -20,14 +20,14 @@ Short guides for ten things people ask about: finding your way around the three 
 The app has three main buttons at the very top: **Conditions**, **Checklist** and **Settings**. They are in the same place on every screen. The row under them switches between the parts of the screen you are in.
 
 - **Conditions** is where it opens. The row has **Weather** and **Airspace**, each on its own page. On **Weather**, one card at the top says whether the weather is within your limits, and why not if it isn't. Under it is a list of readings. Tap a reading for its details and source, or **Expand all** to open them all. The time of the last update is under the place name, and the round arrow refreshes it.
-- **Checklist** is your checklist. The row shows your tabs (General, Mapping and Commercial, and your own) and **Shot Cards**. The **three dots** beside the progress bar have **Customize this list**, **Uncheck all** and **Print, PDF or save a flight record**. **Expand all** opens every section, and then changes to **Collapse all**.
+- **Checklist** is your checklist. The row shows your tabs (General, Mapping and Commercial, and your own) and **Shot Cards**. The **three dots** beside the progress bar have **Customize this list**, **Uncheck all** and **Print, PDF or save a flight record**. **Expand all** opens every section, and then changes to **Collapse all**. The last section, **Back home**, is for what you do after you get back: charging, saving your files and cleaning up. If you haven't started it, a flight record leaves it out.
 - **Settings** has **Preferences** and **Back up & restore**. A small red dot means a backup is due.
 
 **The three dots at the top right** open a menu on every screen: **Help**, **What's new**, **Back up & restore**, **Send feedback**, **Buy me a coffee** and **About this app**. Help is inside the app, so it works with no signal once the app has loaded. Most answers have a link that opens the right page, and **Back to Help** brings you back to the same answer.
 
 **Make the text bigger.** Open **Settings** and, under **Look**, set **Text size** to **Large**. Everything in the app gets about 20% bigger, and the app remembers it on that device. Set it back to **Normal** the same way. It is included in **Back up & restore**. Saved PDFs and flight records are not affected; they use the **PDF** choices in Settings.
 
-On a long page, a small **↑ Top** button appears after you scroll a little. Tap it to go back to the top, where the three buttons are. **Expand all** (or **Collapse all**) floats at the bottom left on pages that have it. While a long list of places is open, the Top button says **Close** and closes the list.
+On a long page, a small **↑ Top** button appears after you scroll a little. Tap it to go back to the top, where the three buttons are. If anything is open, **Collapse all** floats at the bottom left and closes it, however many are open. The small arrow beside it has **Expand all**. While a long list of places is open, the Top button says **Close** and closes the list.
 
 While there is something in a text box, an **✕** at its right end clears it. Notes and airspace authorization ask first.
 
@@ -148,6 +148,10 @@ The item then shows **Open Air Control ›**, the shortcut's own name. Tapping i
 
 **When an update adds new items.** New checklist items appear on every tab, including tabs you have customized or cloned, and they start out shown. If you don't want one, tap **Hide** on it in **Customize**, or drag it to where it fits. Your ticks, hidden items and order are not reset.
 
+**Move an item to another section.** In **Customize**, tap **Move to…** on the item and pick the section. It goes to the bottom of that section, and you can drag it into place from there. Dragging on its own works within one section. It moves on this tab only, and **Undo** shows for a few seconds.
+
+**Work on one section at a time.** While you customize, tap a section heading to fold it or open it. **Collapse all** floats at the bottom left when you scroll down. Your folds on the checklist itself stay as they were when you tap **Done**.
+
 **Copy one item to another tab.** Each item you added has a **Copy to…** button in **Customize**. Choose the tab, and the item and its link are copied into the same section. If that tab already has the item, it tells you instead of adding a second one.
 
 **Switch tabs while customizing.** The bar at the bottom of the screen shows the tab you're editing, and small tab buttons on it jump to another tab, so you don't have to scroll up.
@@ -160,7 +164,7 @@ I shoot repeat timelapses: same spot, same flight path, session after session, s
 
 - I **renamed** one tab to **Timelapse**.
 - I **hid the other two tabs**, so the app opens straight to this checklist.
-- I **hid the standard items** on that tab and **added my own**, about 60 of them across the four sections.
+- I **hid the standard items** on that tab and **added my own**, about 60 of them across the sections.
 
 Here is a sample of what I put in, to show the idea:
 
@@ -193,7 +197,7 @@ I did the same thing for my other kinds of work: one backup file each for Genera
 
 ## Use shot cards
 
-A **shot card** is a short checklist for one kind of shot, like a sunset timelapse or fireworks. Your preflight checklist covers the flight itself (airspace, wind, battery). A card covers only what is special about the shot, so run the checklist first and then open the card.
+A **shot card** is a checklist and reference card for one kind of shot, like a sunset timelapse or fireworks. Your preflight checklist covers the flight itself (airspace, wind, battery). A card covers only what is special about the shot, so run the checklist first and then open the card.
 
 **Open them.** Tap **Checklist**, then **Shot Cards**, the last button in the row under the three main buttons. The cards you used most recently come first.
 

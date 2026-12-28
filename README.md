@@ -6,7 +6,7 @@ A free, mobile-friendly drone preflight checklist web app with live weather cond
 
 📘 **New here?** Start with the [How-to guides](HOW-TO.md). In the app, tap the **three dots** at the top right, then **Help**. It works with no signal once the app has loaded.
 
-🆕 **Already use it?** See [What's new in v4.6.0](#whats-new-in-v460), or scroll further down for earlier versions. **What's new** is also under the three dots in the app.
+🆕 **Already use it?** See [What's new in v4.6.3](#whats-new-in-v463), or scroll further down for earlier versions. **What's new** is also under the three dots in the app.
 
 ☕ **Free to use.** If it helps you, you can [buy me a coffee](https://buymeacoffee.com/JohnstonAerial).
 
@@ -21,7 +21,7 @@ A free, mobile-friendly drone preflight checklist web app with live weather cond
   </tr>
   <tr>
     <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/05-ready-to-fly-dark.png"><img src="screenshots/05-ready-to-fly-light.png" alt="Ready to fly banner after the pre-flight sections are complete" width="170"></picture><br><sub><b>&quot;Ready to fly&quot; banner</b></sub></td>
-    <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/04-reorder-dark.png"><img src="screenshots/04-reorder-light.png" alt="Customize mode with drag handles, Hide buttons and the Editing your list bar" width="170"></picture><br><sub><b>Customize: drag, hide, add</b></sub></td>
+    <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/04-reorder-dark.png"><img src="screenshots/04-reorder-light.png" alt="Customize mode with drag handles, Hide and Move to buttons, and the Editing bar" width="170"></picture><br><sub><b>Customize: drag, hide, add</b></sub></td>
   </tr>
   <tr>
     <td align="center" width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/02-settings-dark.png"><img src="screenshots/02-settings-light.png" alt="The Settings screen with short rows: Drones and limits, Where you fly, Air traffic site, I fly at night, Customize a list, Clear progress after, Pilot and record details, PDF, Appearance, Text size and Units" width="170"></picture><br><sub><b>Settings</b></sub></td>
@@ -96,6 +96,16 @@ Drone Preflight Checklist v3.7.12 · checklist.johnstonaerial.com
 Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out, and the **Pilot**, **Drone** and **Reg. #** lines come from the tab's own Customize boxes, or from the defaults in **⚙ Settings** when those are blank. Anything you leave blank is left out of the record.
 
 ---
+
+## What's new in v4.6.3
+
+- **A Back home section** on every tab, for what you do after you get back. **Let batteries cool before charging** and **Put batteries on charger when home** moved there from Post-flight, so you can finish Post-flight at the site. On Mapping and Commercial, the upload and wrap-up steps moved there too.
+- **Four new items in Back home:** recharge the controller, phone or tablet and strobes; save your files to permanent storage with a second copy; clear the SD cards once the copies are checked; clean the drone and lens. They show on every tab, and you can hide any you don't want. Your ticks, order and hidden items are not reset.
+- **Move an item to another section.** In **Customize**, tap **Move to…** on the item and pick the section. **Undo** shows for a few seconds, and **Restore original list** puts everything back.
+- **Fold sections while you customize.** Tap a section heading, so you can work on one section at a time.
+- **Collapse all from anywhere.** Scroll down with something open and **Collapse all** floats at the bottom left. The small arrow beside it has **Expand all**.
+- **Flight records** leave out Back home if you haven't started it.
+- **Fixed:** in the **Compact** PDF, one heading was printed on top of another. Some lists now fit on fewer pages.
 
 ## What's new in v4.6.2
 
@@ -1086,7 +1096,7 @@ Version 3 is a major update built around making the checklist *yours*:
 - **One-tap buttons** for TFRs, NOTAMs, and NWS Radar (see [How-to guides](HOW-TO.md#check-tfrs-and-notams-before-you-fly-usa) for how to read them)
 - **Progress tracker** — percentage complete per tab, with a **ready to fly** banner when your pre-flight sections are done and a **flight complete** banner when everything is
 - **Works outside the USA** — the first time you open it, choose **USA** or **Outside USA**. Choosing outside the USA hides the items marked "(US)" (TFR and LAANC checks and the TFR recheck on site), rewords the NOTAM item so it isn't tied to a US website, hides the FAA buttons on the Airspace page (SkyVector stays, and countries with their own drone resource get a button, such as Australia, Argentina, France, Belgium, the UK and Canada), and switches the weather to metric. Change it any time in **Settings**
-- **Customize the list** — on **Checklist**, tap the **three dots** beside the progress bar, then **Customize this list**, to hide items that don't apply where you fly, add your own items to any section, change or delete the ones you added with **Edit** and **Delete**, and drag items into the order you prefer. Hidden items don't count toward progress, and checks follow an item when you move it. **Restore original list** puts the tab back to the defaults
+- **Customize the list** — on **Checklist**, tap the **three dots** beside the progress bar, then **Customize this list**, to hide items that don't apply where you fly, add your own items to any section, change or delete the ones you added with **Edit** and **Delete**, drag items into the order you prefer, and use **Move to…** to put one in another section. Hidden items don't count toward progress, and checks follow an item when you move it. **Restore original list** puts the tab back to the defaults
 - **Rename, re-icon or hide tabs** — in Customize mode, rename the tab you're on, give it a different icon (pick a drawn drone icon and color, type your own emoji, or choose none), set its own Pilot, Drone and Reg. #, clone another tab onto it, or hide it (at least one tab always stays), and bring hidden tabs back from any tab. Items you added can be copied to another tab with **Copy to…**. Renaming and changing the icon change only how the tab looks; use Hide and Add to change what's inside it
 - **Back up & restore** — see below
 - **Collapsible sections** — tap a section header to fold it up or open it, or use **Expand all** / **Collapse all** beside the progress. Finished sections fold themselves and the next unfinished one opens, and on your first visit only the first section of each tab is open. Each header shows its count (like 9/12), a ✓ when it's finished and an orange ⚠ if something in it needs attention, even when folded. Your fold state is remembered

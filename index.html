@@ -321,7 +321,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .panel.editing .item:has(> .cust-copy) { flex-wrap: wrap; }
   .item > .cust-copy { flex: 0 0 100%; }
   .panel.editing .item-pk { display: inline-block; align-self: center; }
-  .item-pk + .item-x { margin-left: 6px; }
+  .it-side { display: none; } .panel.editing .it-side { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex: none; align-self: center; margin-left: auto; text-align: center; } .it-side .item-x { margin: 0; } .item-pk + .it-side { margin-left: 6px !important; }
+  .toast.mv-toast { display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; bottom: calc(160px + env(safe-area-inset-bottom, 0px)); padding: 6px 8px 6px 16px; } .toast.mv-toast button { font: inherit; font-weight: 700; color: #0F6E56; background: #fff; border: 0; border-radius: 14px; min-height: 32px; padding: 4px 14px; cursor: pointer; }
   .item-pk.on { background: var(--blue); border-color: var(--blue); color: #fff; }
   .item.has-pk { flex-wrap: wrap; }
   .pk-row { flex: 0 0 100%; box-sizing: border-box; padding: 2px 0 2px 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; cursor: default; }
@@ -858,6 +859,10 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   #fabAll { right: auto; left: 10px; }
   .to-top { box-sizing: border-box; min-width: 9em; text-align: center; white-space: nowrap; }   /* 4.6.2: the two floating buttons match, and keep their size when the words change */
   body:has(.panel.editing) .to-top { bottom: calc(106px + env(safe-area-inset-bottom, 0px)); }
+  /* the small arrow beside Collapse all, when only some are open: it holds the other choice */
+  #fabAll.sp { min-width: 0; border-right: 0; border-radius: 999px 0 0 999px; }
+  #fabMore { right: auto; min-width: 42px; padding-left: 0; padding-right: 2px; border-left: 1px solid rgba(0,0,0,0.3); border-radius: 0 999px 999px 0; } #fabMore::after { content: ""; position: absolute; inset: -8px -6px -8px 0; }
+  #fabOth { right: auto; left: calc(10px + env(safe-area-inset-left, 0px)); padding-top: 11px; padding-bottom: 11px; transform: translateY(calc(-100% - 8px)); }
   @media print { .to-top { display: none !important; } }
   /* 4.2.13: the strip under the title is the same height on Conditions, Checklist and Settings so the buttons below never move */
   .tabs, .tabs-cond, .tabs-set { box-sizing: border-box; height: 68px; overflow-y: hidden; }
@@ -1479,6 +1484,11 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .sec-count.done, .sec-count.attn { font-weight: 600; }
     .sec-arrow { width: 8px; height: 8px; margin: 4px 3px 0 0; font-size: 0; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: rotate(225deg); }
     .section.collapsed .sec-arrow { transform: rotate(45deg); margin-top: -4px; }
+    /* 4.6.3: while customizing, sections fold on their own (ed-fold). All open when you start, and the folds you use on the checklist itself are not touched. */
+    .panel.editing .section .sec-arrow { transform: rotate(225deg); margin-top: 4px; }
+    .panel.editing .section.ed-fold .sec-arrow { transform: rotate(45deg); margin-top: -4px; }
+    .panel.editing .section.ed-fold .section-header { border-radius: 16px; }
+    .panel.editing .section.ed-fold .section-card, .panel.editing .section.ed-fold .add-row { display: none; }
     .panel .item { padding-left: 15px; padding-right: 15px; border-bottom-width: 1px; }
     .item.checked, .item.na { background: var(--card); }
     .check-circle { border-color: var(--text-light); }
@@ -1700,7 +1710,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.6.2</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.6.3</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -1726,6 +1736,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
 </div>
 
 <button type="button" class="to-top" id="fabAll" tabindex="-1">Expand all</button>
+<button type="button" class="to-top" id="fabMore" tabindex="-1" aria-label="More choices" aria-expanded="false" aria-controls="fabOth">▴</button>
+<button type="button" class="to-top" id="fabOth" tabindex="-1">Expand all</button>
 <button type="button" class="to-top" id="to-top" aria-label="Back to the top" onclick="window.__topTap()">↑ Top</button>
 
 
@@ -1923,16 +1935,26 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Inspect drone after landing — props, body, gimbal, no damage</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Review captured images on controller — confirm coverage, no gaps</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Transfer/back up data before leaving site — copy all files to a backup drive and verify the file count</div></div>
-      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Upload deliverables via your platform portal</div></div>
-      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Confirm upload complete and submission accepted in platform app</div></div>
-      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Mark mission complete in platform app — do not leave job open</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Let site contact know you're finished — if you notified them</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Pack the drone, controller and all gear — cases and bags zipped and latched</div></div>
-      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Let batteries cool before charging — a hot battery should rest first</div></div>
-      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Put batteries on charger when home — don't leave discharged</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">If something went wrong — save the flight log and screen recording and note firmware versions before you touch damaged gear</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Report significant incidents to the manufacturer and to the authority where you fly, if required</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Log the flight — site, flight time and any issues (tap Save flight record)</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">Back home</div>
+    <div class="section-card">
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Let batteries cool before charging — a hot battery should rest first</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Put batteries on charger when home — don't leave discharged</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Controller, phone/tablet and strobe lights recharged — ready for next time</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Files saved to permanent storage — plus a second backup copy</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Upload deliverables via your platform portal</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Confirm upload complete and submission accepted in platform app</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Mark mission complete in platform app — do not leave job open</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">SD cards cleared — only after opening a few files to confirm they copied</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Drone and lens cleaned — list anything worn or running low to replace</div></div>
     </div>
   </div>
 </div>
@@ -2066,14 +2088,24 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Review image count — matches expected total for coverage area</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Spot check images on controller — sharp, correct angle, no gaps</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Transfer/back up data before leaving site — copy all files to a backup drive and verify the file count</div></div>
-      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Upload to your processing platform</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Let site contact know you're finished — if you notified them</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Pack the drone, controller and all gear — cases and bags zipped and latched</div></div>
-      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Let batteries cool before charging — a hot battery should rest first</div></div>
-      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Put batteries on charger when home — don't leave discharged</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">If something went wrong — save the flight log and screen recording and note firmware versions before you touch damaged gear</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Report significant incidents to the manufacturer and to the authority where you fly, if required</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Log the flight — site, flight time and any issues (tap Save flight record)</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">Back home</div>
+    <div class="section-card">
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Let batteries cool before charging — a hot battery should rest first</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Put batteries on charger when home — don't leave discharged</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Controller, phone/tablet and strobe lights recharged — ready for next time</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Files saved to permanent storage — plus a second backup copy</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Upload to your processing platform</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">SD cards cleared — only after opening a few files to confirm they copied</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Drone and lens cleaned — list anything worn or running low to replace</div></div>
     </div>
   </div>
 
@@ -2193,11 +2225,21 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Transfer/back up footage if needed — copy files to backup drive</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Let site contact know you're finished — if you notified them</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Pack the drone, controller and all gear — cases and bags zipped and latched</div></div>
-      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Let batteries cool before charging — a hot battery should rest first</div></div>
-      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Put batteries on charger when home — don't leave discharged</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">If something went wrong — save the flight log and screen recording and note firmware versions before you touch damaged gear</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Report significant incidents to the manufacturer and to the authority where you fly, if required</div></div>
       <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Log the flight — site, flight time and any issues (tap Save flight record)</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">Back home</div>
+    <div class="section-card">
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Let batteries cool before charging — a hot battery should rest first</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Put batteries on charger when home — don't leave discharged</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Controller, phone/tablet and strobe lights recharged — ready for next time</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Files saved to permanent storage — plus a second backup copy</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">SD cards cleared — only after opening a few files to confirm they copied</div></div>
+      <div class="item" onclick="toggle(this)"><div class="check-circle"><svg class="check-icon" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="item-text">Drone and lens cleaned — list anything worn or running low to replace</div></div>
     </div>
   </div>
 
@@ -2583,6 +2625,8 @@ document.querySelectorAll('.panel').forEach(pn => {
   const go = () => pn.querySelectorAll('.item-text').forEach(itSplit); go();
   new MutationObserver(ms => { if (ms.some(m => (m.target.classList && m.target.classList.contains('item-text')) || [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches('.item, .item-text, .section') || n.querySelector('.item-text'))))) go(); }).observe(pn, { childList: true, subtree: true });
 });
+function isBackHome(sec) { return /^back home$/i.test(sec.querySelector('.section-header').firstChild.textContent.trim()); }
+function homeWaits(sec) { return isBackHome(sec) && !sec.querySelector('.item.checked:not(.is-hidden), .item.flagged:not(.is-hidden), .item.na:not(.is-hidden)'); }   // a record saved at the site leaves out a Back home list you have not started
 function updateProgress(panel) {
   const p = document.getElementById('panel-' + panel);
   if (typeof pkSyncPanel === 'function') pkSyncPanel(p);
@@ -2608,9 +2652,11 @@ function updateProgress(panel) {
     preLeft += sc.querySelectorAll('.item:not(.checked):not(.na):not(.is-hidden):not(.region-hidden)').length;
   });
   const allDone = total > 0 && checked === total;
+  const hm = secs.find(isBackHome), open = x => x.querySelectorAll('.item:not(.checked):not(.na):not(.is-hidden):not(.region-hidden)').length;
+  const landed = !allDone && !!hm && checked > 0 && open(hm) > 0 && secs.filter(x => x !== hm).every(x => !open(x));   // 4.6.3: everything up to leaving the site is done
   const preReady = !allDone && preTotal > 0 && preLeft === 0;
-  done.textContent = allDone ? '✓ Flight complete — all checks done' : '✓ Pre-flight checks complete — ready to fly';
-  done.classList.toggle('show', allDone || preReady);
+  done.textContent = allDone ? '✓ Flight complete — all checks done' : landed ? '✓ Flight done — finish Back home when you get there' : '✓ Pre-flight checks complete — ready to fly';
+  done.classList.toggle('show', allDone || landed || preReady);
   updateSectionMeta(p);
 }
 
@@ -2721,7 +2767,7 @@ function showPanel(panel, tab) {
     const pst = prevP.querySelector('.settings'), nst = nextP.querySelector('.settings');
     const wasEditing = prevP.classList.contains('editing'), wasOpen = !!(pst && pst.classList.contains('open'));
     prevP.classList.remove('editing'); if (pst) pst.classList.remove('open');
-    if (wasEditing) nextP.classList.add('editing');
+    if (wasEditing) { nextP.classList.add('editing'); edSync(prevP); edSync(nextP); }
     if (nst && wasOpen) nst.classList.add('open');
     if (wasEditing || wasOpen) { const t = nextP.querySelector('.tg-set'); if (t) t.setAttribute('aria-expanded', 'true'); if (typeof refreshCust === 'function') refreshCust(nextP); }
   }
@@ -2878,7 +2924,7 @@ if (region === 'intl') applyRegion('intl', false);
 // ── Customize: hide items that don't apply where you fly, or add your own (saved on this device) ──
 const CUSTOM_KEY = 'uasCustomItems';
 let cust = (function () { try { return JSON.parse(localStorage.getItem(CUSTOM_KEY)) || {}; } catch (e) { return {}; } })();
-function custSave() { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(cust)); } catch (e) {} }
+function custSave() { if (typeof moveToastEl !== 'undefined' && moveToastEl) { moveToastEl.remove(); moveToastEl = null; } try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(cust)); } catch (e) {} }
 (function migrateCust() {          // follow reworded items (hidden and custom order); saved once if anything changed
   let changed = false;
   Object.keys(cust).forEach(id => {
@@ -2894,6 +2940,7 @@ function custSave() { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(cust
         if (JSON.stringify(n) !== JSON.stringify(c.order[sec])) { c.order[sec] = n; changed = true; }
       });
     }
+    if (c.moved && typeof c.moved === 'object') Object.keys(c.moved).forEach(k => { const n = renameKey(pid, k); if (n !== k) { if (!(n in c.moved)) c.moved[n] = c.moved[k]; delete c.moved[k]; changed = true; } });
   });
   if (changed) custSave();
 })();
@@ -2910,7 +2957,70 @@ function orderKeys(card) {
   const seen = {};
   return [...card.querySelectorAll(':scope > .item')].map(it => { const t = itemTextOf(it); seen[t] = (seen[t] || 0) + 1; return [t + '#' + seen[t], it]; });
 }
+// 4.6.3: Move to… puts an item in another section of the same tab. A built-in item is remembered by its key in c.moved; one you added just gets a new section. Each built-in item knows the card it came from.
+const HOME_CARD = new WeakMap();
+function sendHome(panelEl) {               // built-in items back in the section and order they ship in
+  const by = new Map(); panelEl.querySelectorAll('.item:not(.custom)').forEach(it => { const h = HOME_CARD.get(it); if (h) { if (!by.has(h)) by.set(h, []); by.get(h).push(it); } });
+  by.forEach((its, card) => { its.sort((a, b) => a.dataset.i - b.dataset.i); const first = card.querySelector(':scope > .item.custom'); its.forEach(it => card.insertBefore(it, first && first.parentElement === card ? first : null)); });
+}
+function applyMoves(panelEl) {
+  const c = cust[panelEl.id]; if (!c || !c.moved) return;
+  const secs = [...panelEl.querySelectorAll('.section')], keys = [...baseKeyMap(panelEl)];
+  keys.forEach(([it, k]) => { if (!Object.prototype.hasOwnProperty.call(c.moved, k)) return; const sec = secs.find(x => sectionTitleOf(x) === c.moved[k]); if (sec && !sec.contains(it)) sec.querySelector('.section-card').appendChild(it); });
+}
+function itemMove(e, btn) {
+  e.stopPropagation();
+  const it = btn.closest('.item'); if (!it) return;
+  const old = it.querySelector(':scope > .cust-copy'), was = old && old.classList.contains('cust-move'); if (old) old.remove(); if (was) return;
+  const panelEl = it.closest('.panel'), from = it.closest('.section');
+  const box = document.createElement('div'); box.className = 'cust-copy cust-move';
+  box.addEventListener('click', ev => ev.stopPropagation()); box.addEventListener('pointerdown', ev => ev.stopPropagation());
+  const lab = document.createElement('div'); lab.className = 'cc-label'; lab.textContent = 'Move this item to which section?'; box.appendChild(lab);
+  const msg = document.createElement('div'); msg.className = 'cc-msg bad'; msg.hidden = true;
+  [...panelEl.querySelectorAll('.section')].filter(x => x !== from).forEach(sec => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'item-ed'; b.textContent = sectionTitleOf(sec);
+    b.onclick = () => { const m = moveItem(it, sec); if (m) { msg.textContent = m; msg.hidden = false; } }; box.appendChild(b);
+  });
+  const cl = document.createElement('button'); cl.type = 'button'; cl.className = 'item-ed'; cl.style.color = 'var(--text-muted)'; cl.textContent = 'Close'; cl.onclick = () => box.remove(); box.append(cl, msg);
+  it.appendChild(box);
+}
+function showItem(it) {
+  const sec = it.closest('.section'); if (sec.classList.contains('ed-fold')) edFold(sec, false);
+  requestAnimationFrame(() => { window.scrollTo({ top: Math.max(0, it.getBoundingClientRect().top + window.scrollY - Math.min(260, window.innerHeight * 0.35)), behavior: 'instant' }); it.classList.remove('lim-flash-row'); void it.offsetWidth; it.classList.add('lim-flash-row'); });
+}
+function moveItem(it, sec) {               // returns a message if it can't be moved
+  const panelEl = it.closest('.panel'), c = custFor(panelEl.id), from = it.closest('.section'), text = itemTextOf(it), to = sectionTitleOf(sec);
+  const custom = it.classList.contains('custom'), snap = JSON.stringify(c), next = it.nextElementSibling;
+  if (custom) {
+    if ((c.added || []).some(a => a.sec === to && a.text === text)) return 'You already have this item in ' + to + '.';
+    const rec = (c.added || []).find(a => a.sec === sectionTitleOf(from) && a.text === text); if (!rec) return 'This item could not be moved.';
+    rec.sec = to;
+  } else {
+    const k = baseKeyMap(panelEl).get(it), home = HOME_CARD.get(it); c.moved = c.moved || {};
+    if (home && home.closest('.section') === sec) delete c.moved[k]; else c.moved[k] = to;
+    if (!Object.keys(c.moved).length) delete c.moved;
+  }
+  const box = it.querySelector(':scope > .cust-copy'); if (box) box.remove();
+  const y = window.scrollY, wasFold = sec.classList.contains('ed-fold');
+  sec.querySelector('.section-card').appendChild(it);
+  saveOrder(panelEl, sec); refreshCust(panelEl); showItem(it);
+  moveToast('Moved to ' + to, () => {
+    if (!it.isConnected) return;
+    cust[panelEl.id] = JSON.parse(snap); const card = from.querySelector('.section-card'); card.insertBefore(it, next && next.parentElement === card ? next : null);
+    if (wasFold) edFold(sec, true); custSave(); saveProgress(); refreshCust(panelEl); window.scrollTo({ top: y, behavior: 'instant' }); showItem(it);
+  });
+  return '';
+}
+var moveToastEl = null;
+function moveToast(text, undo) {
+  if (moveToastEl) moveToastEl.remove();
+  const t = moveToastEl = document.createElement('div'); t.className = 'toast mv-toast'; t.setAttribute('role', 'status');
+  const s = document.createElement('span'); s.textContent = '\u2713 ' + text; const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo';
+  const end = () => { t.remove(); if (moveToastEl === t) moveToastEl = null; };
+  b.onclick = () => { end(); undo(); }; t.append(s, b); document.body.appendChild(t); setTimeout(end, 9000);
+}
 function applyOrder(panelEl) {
+  applyMoves(panelEl);
   const c = cust[panelEl.id];
   if (!c || !c.order) return;
   panelEl.querySelectorAll('.section').forEach(sec => {
@@ -3037,13 +3147,14 @@ function addItemButton(it) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'item-x';
   b.setAttribute('onclick', 'itemX(event, this)');
+  const mv = document.createElement('button'); mv.type = 'button'; mv.className = 'item-ed item-mv'; mv.textContent = 'Move to\u2026'; mv.setAttribute('onclick', 'itemMove(event, this)');
   if (it.classList.contains('custom')) {
     const acts = document.createElement('div'); acts.className = 'cust-acts';
     const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'item-ed'; ed.textContent = 'Edit';
     ed.setAttribute('onclick', 'itemEdit(event, this)');
     const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'item-ed item-cp'; cp.textContent = 'Copy to\u2026';
     cp.setAttribute('onclick', 'itemCopy(event, this)');
-    acts.appendChild(cp); acts.appendChild(ed); acts.appendChild(b); it.appendChild(acts);
+    acts.append(mv, cp, ed, b); it.appendChild(acts);
   } else {
     if (PK_BUILTIN.test(itemTextOf(it))) {
       const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'item-ed item-pk'; pb.textContent = 'Pick list';
@@ -3051,7 +3162,7 @@ function addItemButton(it) {
       const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'item-ed item-pkcp'; cb.textContent = 'Copy to\u2026'; cb.hidden = true;
       cb.setAttribute('onclick', 'itemCopy(event, this)'); it.appendChild(cb); it.appendChild(pb);
     }
-    it.appendChild(b);
+    const side = document.createElement('div'); side.className = 'it-side'; side.append(b, mv); it.appendChild(side);
   }
   labelItemButton(it);
 }
@@ -3202,6 +3313,7 @@ function rebuildCust(panelEl) {            // redraw a tab's customizations from
   const c = custFor(panelEl.id), secs = [...panelEl.querySelectorAll('.section')];
   panelEl.querySelectorAll('.item.custom').forEach(it => it.remove());
   panelEl.querySelectorAll('.item.is-hidden').forEach(it => it.classList.remove('is-hidden'));
+  sendHome(panelEl);
   (c.added || []).forEach(a => {
     const sec = secs.find(x => sectionTitleOf(x) === a.sec) || secs[secs.length - 1];
     if (sec) sec.querySelector('.section-card').appendChild(makeItem(a.text, a.url));
@@ -3219,7 +3331,7 @@ function cloneItems(srcPid) {            // what the source tab shows now, per s
 function cloneTab(panelEl, srcPid) {
   const data = cloneItems(srcPid), secs = [...panelEl.querySelectorAll('.section')], c = custFor(panelEl.id);
   panelEl.querySelectorAll('.item.custom').forEach(it => it.remove());
-  c.hidden = []; c.added = []; c.order = {};
+  c.hidden = []; c.added = []; c.order = {}; delete c.moved; sendHome(panelEl);
   baseKeyMap(panelEl).forEach((k, it) => { it.classList.remove('checked', 'flagged', 'na'); it.classList.add('is-hidden'); c.hidden.push(k); });
   data.forEach((items, i) => {
     const sec = secs[Math.min(i, secs.length - 1)], name = sectionTitleOf(sec), card = sec.querySelector('.section-card');
@@ -3495,7 +3607,8 @@ function toggleEdit(btn) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (document.body.classList.contains('view-set')) setView('set', true);   // Done pressed on the Settings view: reopen Preferences instead of leaving it blank
   }
-  refreshCust(panelEl);
+  if (on) panelEl.querySelectorAll('.ed-fold').forEach(s => s.classList.remove('ed-fold'));   // all open to start with
+  refreshCust(panelEl); edSync(panelEl);
 }
 const TAB_SVGS = { 'svg:drone-top': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><circle cx="25" cy="7" r="4.5"/><circle cx="7" cy="25" r="4.5"/><circle cx="25" cy="25" r="4.5"/><path d="M10.2 10.2L13 13M21.8 10.2L19 13M10.2 21.8L13 19M21.8 21.8L19 19"/><rect x="12" y="12" width="8" height="8" rx="2" fill="currentColor"/></svg>', 'svg:drone-side': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M19 8h10M8 8v5M24 8v5M8 13l3 1M24 13l-3 1M10 18l-3 7M22 18l3 7M5 25h5M22 25h5"/><rect x="11" y="12" width="10" height="6" rx="2" fill="currentColor"/><circle cx="16" cy="21.5" r="2.5" fill="currentColor"/></svg>', 'svg:drone-mavic': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14L4.5 9.5M21 14l6.5-4.5M1.5 8h6M24.5 8h6"/><rect x="9.5" y="12.5" width="13" height="7" rx="3" fill="currentColor"/><circle cx="16" cy="24" r="3" fill="currentColor"/><path d="M13 19.5v1M19 19.5v1"/></svg>', 'svg:drone-fpv': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5L23.5 23.5M23.5 8.5L8.5 23.5"/><circle cx="7" cy="7" r="4.5"/><circle cx="25" cy="7" r="4.5"/><circle cx="7" cy="25" r="4.5"/><circle cx="25" cy="25" r="4.5"/><rect x="12.5" y="11" width="7" height="10" rx="2" fill="currentColor"/><path d="M14 8.5h4"/></svg>', 'svg:drone-whoop': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><circle cx="8" cy="24" r="6"/><circle cx="24" cy="24" r="6"/><path d="M12.5 12.5L14.5 14.5M19.5 12.5L17.5 14.5M12.5 19.5L14.5 17.5M19.5 19.5L17.5 17.5"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="currentColor"/></svg>', 'svg:drone-wing': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3.5c1.6 0 2.2 2 2.2 4.5v15.5l-2.2 2.5-2.2-2.5V8c0-2.5.6-4.5 2.2-4.5z" fill="currentColor"/><path d="M18 12.5l11.5 5.5v2.5L18 17M14 12.5L2.5 18v2.5L14 17M13.5 26.5H9.5v1.8l6.5-1.3 6.5 1.3v-1.8h-4"/></svg>', 'svg:drone-hex': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="3.6" fill="currentColor"/><path d="M16 16L27 16M16 16L21.5 25.5M16 16L10.5 25.5M16 16L5 16M16 16L10.5 6.5M16 16L21.5 6.5"/><circle cx="27" cy="16" r="3"/><circle cx="21.5" cy="25.5" r="3"/><circle cx="10.5" cy="25.5" r="3"/><circle cx="5" cy="16" r="3"/><circle cx="10.5" cy="6.5" r="3"/><circle cx="21.5" cy="6.5" r="3"/></svg>', 'svg:drone-inspire': '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h-6.5M29.5 4H23M6 4v9M26 4v9M6 13l5 2M26 13l-5 2"/><rect x="10" y="12" width="12" height="7" rx="2.5" fill="currentColor"/><circle cx="16" cy="23.5" r="3.3" fill="currentColor"/><path d="M9 28l-2 2M23 28l2 2M7 30h4M21 30h4"/></svg>' };
 const TAB_COLORS = [['#2563EB', 'Blue'], ['#0F9D75', 'Green'], ['#E8590C', 'Orange'], ['#DC2626', 'Red'], ['#9333EA', 'Purple'], ['#0891B2', 'Teal'], ['#DB2777', 'Pink'], ['#6B7280', 'Gray']];
@@ -3525,7 +3638,7 @@ function setTabIcon(el, val) {
 }
 function restoreDefaults(btn) {
   const panelEl = btn.closest('.panel'), c = cust[panelEl.id], pid = panelEl.id.replace('panel-', '');
-  const hasItems = c && ((c.hidden || []).length || (c.added || []).length || (c.order && Object.keys(c.order).length) || (c.pk && Object.keys(c.pk).length)), hasName = !!tabsCfg.names[pid] || (pid in tabsCfg.icons) || !!(tabsCfg.iconColor || {})[pid];
+  const hasItems = c && ((c.hidden || []).length || (c.added || []).length || (c.order && Object.keys(c.order).length) || (c.pk && Object.keys(c.pk).length) || (c.moved && Object.keys(c.moved).length)), hasName = !!tabsCfg.names[pid] || (pid in tabsCfg.icons) || !!(tabsCfg.iconColor || {})[pid];
   if (!hasItems && !hasName) return;
   const nh = c ? (c.hidden || []).length : 0, na = c ? (c.added || []).length : 0, hasOrder = !!(c && c.order && Object.keys(c.order).length);
   const parts = [];
@@ -3533,12 +3646,14 @@ function restoreDefaults(btn) {
   if (na) parts.push('removes the ' + na + ' item' + (na === 1 ? '' : 's') + ' you added');
   const nb = c && c.pk ? Object.keys(c.pk).length : 0;
   if (nb) parts.push('removes your pick list' + (nb === 1 ? '' : 's') + ' on the original lines and their counts');
+  const nm = c && c.moved ? Object.keys(c.moved).length : 0;
+  if (nm) parts.push('puts ' + nm + ' moved item' + (nm === 1 ? '' : 's') + ' back');
   if (hasOrder) parts.push('resets the order');
   if (hasName) parts.push('resets the tab name and icon');
   const what = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0];
   if (!confirm('Restore this tab to the original list? This ' + what + '. Other tabs and your ticks are not changed.')) return;
   panelEl.querySelectorAll('.item.custom').forEach(i => i.remove());
-  panelEl.querySelectorAll('.section-card').forEach(card => [...card.querySelectorAll(':scope > .item')].sort((a, b) => a.dataset.i - b.dataset.i).forEach(it => card.appendChild(it)));
+  sendHome(panelEl);
   panelEl.querySelectorAll('.item.is-hidden').forEach(i => i.classList.remove('is-hidden'));
   delete cust[panelEl.id];
   panelEl.querySelectorAll('.item').forEach(it => { pkMarkBtn(it); pkRender(it); });
@@ -3560,7 +3675,7 @@ function fillLinkLib() {
 }
 document.querySelectorAll('.panel').forEach(panelEl => {
   const c = cust[panelEl.id];
-  panelEl.querySelectorAll('.section-card').forEach(card => card.querySelectorAll(':scope > .item').forEach((it, i) => { it.dataset.i = i; }));
+  panelEl.querySelectorAll('.section-card').forEach(card => card.querySelectorAll(':scope > .item').forEach((it, i) => { it.dataset.i = i; HOME_CARD.set(it, card); }));
   panelEl.querySelectorAll('.item').forEach(addItemButton);
   panelEl.querySelectorAll('.section').forEach(sec => {
     const form = document.createElement('form');
@@ -3647,9 +3762,11 @@ function setCollapsed(sec, on, save) {
   if (!on && i >= 0) list.splice(i, 1);
   if (save) collapseSave();
 }
+function edFold(sec, on) { sec.classList.toggle('ed-fold', on); sec.querySelector('.section-header').setAttribute('aria-expanded', String(!on)); }   // 4.6.3: only while customizing
+function edSync(panelEl) { const ed = panelEl.classList.contains('editing'); panelEl.querySelectorAll('.section').forEach(s => s.querySelector('.section-header').setAttribute('aria-expanded', String(!s.classList.contains(ed ? 'ed-fold' : 'collapsed')))); }
 function toggleSection(head) {
   const sec = head.closest('.section');
-  if (sec.closest('.panel.editing')) return;          // everything stays open while customizing
+  if (sec.closest('.panel.editing')) { edFold(sec, !sec.classList.contains('ed-fold')); return; }
   const willFold = !sec.classList.contains('collapsed');
   sec.classList.remove('auto-folded');
   setCollapsed(sec, willFold, true);
@@ -3710,6 +3827,7 @@ function foldFinishedOnLoad() { document.querySelectorAll('.panel').forEach(star
 
 function setAllSections(btn, fold) {          // Expand (fold = false) or Collapse (fold = true) every section on this tab
   const panelEl = btn.closest('.panel');
+  if (panelEl.classList.contains('editing')) { panelEl.querySelectorAll('.section').forEach(s => edFold(s, fold)); return; }
   panelEl.querySelectorAll('.section').forEach(s => setCollapsed(s, fold, false));
   collapseSave(); syncAllButton(panelEl);
   try { if (fold) localStorage.removeItem(OPEN_KEY); else localStorage.setItem(OPEN_KEY, '1'); } catch (e) {}
@@ -4265,6 +4383,7 @@ document.querySelectorAll('.panel').forEach(panelEl => {
     '<div class="en-line"><b>Clone:</b> <b>Clone another tab onto this one</b> copies another tab\'s whole list over this tab. Back up first. Undo is offered right after.</div>' +
     '<div class="en-line"><b>Copy:</b> on an item you added, <b>Copy to…</b> puts a copy on another tab. On a line with a pick list it copies the list.</div>' +
     '<div class="en-line"><b>Hide:</b> tap Hide on items you don\'t need.</div>' +
+    '<div class="en-line"><b>Move:</b> drag \u2261 within a section, or tap <b>Move to\u2026</b> for another section.</div>' +
     '<div class="en-line"><b>New items:</b> when an update adds checklist items, they appear on every tab, including tabs you have customized or cloned. Hide or drag any you don\'t want.</div>' +
     '<div class="en-line"><b>Add:</b> type a checklist item in the box at the bottom of any section (add a link or app address if you like), then tap Add item.</div>' +
     '<div class="en-line"><b>Pick list:</b> on <b>Battery installed</b>, <b>SD card inserted</b> or <b>Filters</b> (or <b>Edit</b> on a line you added), tap <b>Pick list</b> to choose which battery, card or filter you used each flight. It shows on the flight record. Switch on <b>Count uses</b> to rotate batteries evenly.</div>' +
@@ -4338,7 +4457,7 @@ function bigTextSet(on) { try { if (on) localStorage.setItem(BT_KEY, '1'); else 
 bigTextApply();
 // 4.4.17a: a one-time "New" bar after an update, with a link to what's new. Shown once per NEW_ID on each device, never to a brand-new visitor (who has no saved settings yet), and not part of Back up and restore. Change NEW_ID only for a release with something people would not find on their own. RELEASE RULES: (1) A fix release never changes NEW_ID, the bar text or the README 'What's new' heading; only the version number and cache version change. (2) Put fix notes in a 'Fixed in x.y.z' list at the bottom of the existing What's new section, so the bar's link still lands on the feature story. (3) Change NEW_ID only for a new feature; if a device may not have seen the earlier news yet, the bar text names both (for example 'New: Shot Cards, and ...'), never just the latest.
 var GUIDE_URL = 'https://github.com/JohnstonAerial/uas-flight-checklist';   // the full guide
-var NEW_ID = '4.6.2', NEW_KEY = 'uasNewSeen';
+var NEW_ID = '4.6.3', NEW_KEY = 'uasNewSeen';
 function newHelpUrl() { return GUIDE_URL + '#whats-new-in-v' + NEW_ID.replace(/\./g, ''); }
 (function () {
   let seen = null;
@@ -4352,7 +4471,7 @@ function newHelpUrl() { return GUIDE_URL + '#whats-new-in-v' + NEW_ID.replace(/\
   }
   const hdr = document.querySelector('.header'); if (!hdr) return;
   const bar = document.createElement('div'); bar.className = 'newbar'; bar.setAttribute('role', 'status');
-  bar.innerHTML = '<div class="nb-t"><b>New: Help that takes you there.</b> Tap an answer\u2019s link and it opens the right page.<span class="nb-l"><a href="#" data-i="help">Open Help \u203A</a><a href="#" data-i="new">What\u2019s new \u203A</a></span></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
+  bar.innerHTML = '<div class="nb-t"><b>New: a Back home section.</b> Charging moved there from Post-flight, with saving your files.<span class="nb-l"><a href="#" data-i="help">Open Help \u203A</a><a href="#" data-i="new">What\u2019s new \u203A</a></span></div><button type="button" class="nb-x" aria-label="Dismiss">\u2715</button>';
   const done = () => { try { localStorage.setItem(NEW_KEY, NEW_ID); } catch (e) {} bar.remove(); };
   bar.querySelector('.nb-x').onclick = done;
   bar.querySelectorAll('a').forEach(a => { a.onclick = e => { e.preventDefault(); done(); infoOpen(a.dataset.i); }; });
@@ -4874,8 +4993,8 @@ function crRow(key, ico, label, val, cls, note, more) {
 }
 // 4.6.0: one link opens or closes every reading; it says Collapse all only when they are all open
 function crAllSync() { const a = [...document.querySelectorAll('#wx-body .cr-x')]; xName(document.getElementById('cr-all'), a.length && a.every(x => !x.hidden)); }
-function crAll() {
-  const a = [...document.querySelectorAll('#wx-body .wx-item')].filter(i => i.querySelector('.cr-x')), on = !a.every(i => !i.querySelector('.cr-x').hidden);
+function crAll(want) {
+  const a = [...document.querySelectorAll('#wx-body .wx-item')].filter(i => i.querySelector('.cr-x')), on = typeof want === 'boolean' ? want : !a.every(i => !i.querySelector('.cr-x').hidden);
   a.forEach(i => { if (i.querySelector('.cr-x').hidden === on) crToggle(i.querySelector('.cr-h')); }); crAllSync();
 }
 (function () { const b = document.getElementById('wx-body'); if (b) new MutationObserver(crAllSync).observe(b, { childList: true }); })();
@@ -6629,6 +6748,7 @@ function buildRecord(o) {
   let total = 0, done = 0, flagged = 0, nas = 0;
   const secLines = [];
   panelEl.querySelectorAll('.section').forEach(sec => {
+    if (!o.unchecked && homeWaits(sec)) return;
     const hdr = sec.querySelector('.section-header');
     const name = hdr ? recClean(hdr.firstChild ? hdr.firstChild.textContent : hdr.textContent) : 'Items';
     const rows = [];
@@ -6688,7 +6808,7 @@ function PdfDoc(footer, title, opts) {
   opts = opts || {};
   this.footer = footer; this.title = title || 'Document';
   this.W = opts.paper === 'a4' ? 595 : 612; this.H = opts.paper === 'a4' ? 842 : 792;
-  this.compact = !!opts.compact;                       // compact = two columns, smaller type (checklist PDFs only)
+  this.tight = !!opts.tight; this.compact = !!opts.compact;                       // compact = two columns, smaller type (checklist PDFs only)
   this.mx = this.compact ? 40 : 46; this.top = this.compact ? 44 : 50; this.bot = this.compact ? 46 : 52;
   this.colOn = false; this.colIdx = 0; this.colMax = 0; this.colW = (this.W - this.mx * 2 - 20) / 2; this.colTop = this.top;
   this.pages = []; this.newPage();
@@ -6747,9 +6867,9 @@ PdfDoc.prototype = {
   h2(s) { this.ensure(34); this.y += 10; this.text(pdfEnc(s.toUpperCase()), this.mx, this.y + 10, 10.5, true); this.y += 15; this.rule(this.y, 1.2, 0); this.y += 6; },
   sub(s, keepWith) {
     if (this.compact) {                                // compact section heading, drawn in the current column
-      const x = this.colX(), cw = this.colWidth();
+      const cw = this.colWidth();
       const hl = this.wrap(s.toUpperCase(), 9.5, true, cw);           // long headings wrap inside the column
-      this.ensure(10 + hl.length * 11.5 + (keepWith || 0)); this.y += 6;
+      this.ensure(10 + hl.length * 11.5 + (keepWith || 0)); this.y += 6; const x = this.colX();   // 4.6.3: read after ensure, which can move to the next column (the heading was printed over the first one)
       hl.forEach(l => { this.text(l, x, this.y + 9, 9.5, true); this.y += 11.5; });
       this.y += 0.5; this.rule(this.y, 0.8, 0.35, x, x + cw); this.y += 2; this.colMax = Math.max(this.colMax, this.y);
       return;
@@ -6763,7 +6883,7 @@ PdfDoc.prototype = {
   },
   item(st, s) {
     if (this.compact) {                                // compact row: 9 pt text, tight spacing, current column
-      const F = 9, LEAD = 11.3, PAD = 3.4, ind = 19, cw = this.colWidth(), lines = this.wrap(s, F, false, cw - ind), h = lines.length * LEAD + PAD + 1;
+      const F = 9, LEAD = this.tight ? 10.7 : 11.3, PAD = this.tight ? 2.6 : 3.4, ind = 19, cw = this.colWidth(), lines = this.wrap(s, F, false, cw - ind), h = lines.length * LEAD + PAD + 1;
       this.ensure(h); const x = this.colX();
       this.box(x + 1, this.y + PAD / 2 + 1.5, st);
       lines.forEach((l, i) => this.text(l, x + ind, this.y + PAD / 2 + 9 + i * LEAD, F, false, st === 3 ? 0.4 : 0));
@@ -6822,6 +6942,7 @@ function recVersion() {
 function recCollect(panelEl, includeAll) {  // the items on a tab, in order, as { name, rows: [{ txt, st }] } (st: 0 open, 1 checked, 2 needs attention, 3 N/A)
   let total = 0, done = 0, flagged = 0, nas = 0; const secs = [];
   panelEl.querySelectorAll('.section').forEach(sec => {
+    if (!includeAll && homeWaits(sec)) return;
     const hdr = sec.querySelector('.section-header');
     const name = hdr ? recClean(hdr.firstChild ? hdr.firstChild.textContent : hdr.textContent) : 'Items';
     const rows = [];
@@ -6867,9 +6988,13 @@ function pdfPaper() {                                  // remembered choice; fir
 }
 function pdfPrefText() { return (pdfLayout() === 'compact' ? 'Compact' : 'Large print') + ', ' + (pdfPaper() === 'a4' ? 'A4' : 'Letter'); }
 function pdfPrefSave(layout, paper) { try { localStorage.setItem(PDF_LAYOUT_KEY, layout); localStorage.setItem(PDF_PAPER_KEY, paper); } catch (e) {} }
-function buildChecklistPdf(panelEl, tabName, layout, paper) {
+function buildChecklistPdf(panelEl, tabName, layout, paper) {      // 4.6.3: compact pages close up a little when that saves a whole page
   layout = layout || pdfLayout(); paper = paper || pdfPaper();
-  const d = new PdfDoc(recPdfFoot(), 'Drone Preflight Checklist', { paper: paper, compact: layout === 'compact' });
+  const a = checklistPdfDoc(panelEl, tabName, layout, paper, false); if (layout !== 'compact') return a.finish();
+  const b = checklistPdfDoc(panelEl, tabName, layout, paper, true); return (b.pages.length < a.pages.length ? b : a).finish();
+}
+function checklistPdfDoc(panelEl, tabName, layout, paper, tight) {
+  const d = new PdfDoc(recPdfFoot(), 'Drone Preflight Checklist', { paper: paper, compact: layout === 'compact', tight: tight });
   d.h1('Drone Preflight Checklist');
   const v = recVersion();
   d.para('Weather, airspace and your checklist in one place' + (v ? ' · ' + v : ''), 9.5, { gray: 0.3 });
@@ -6883,7 +7008,7 @@ function buildChecklistPdf(panelEl, tabName, layout, paper) {
   const c = recCollect(panelEl, true);
   d.startCols();
   c.secs.forEach(s => { d.sub(s.name, 30); s.rows.forEach(r => d.item(r.st, r.txt + (r.st === 3 ? ' (N/A)' : ''))); });
-  return d.finish();
+  return d;
 }
 function recPdfName(prefix, o) {
   const d = new Date(), p = n => String(n).padStart(2, '0');
@@ -7555,12 +7680,15 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['Where are TFRs and NOTAMs?', 'On <b>Conditions</b>, tap <b>Airspace</b>. In the USA it has links to the official TFR, NOTAM and FAA map pages. In other countries it shows what is available there. Check them before every flight.', 'Open Airspace', 'air']]],
     ['Checklist and records', [
       ['How do I change the checklist?', 'On <b>Checklist</b>, tap the three dots beside the progress bar, then <b>Customize</b>. You can hide items, add your own, drag them into order and rename the tab. Tap <b>Done</b> when you finish, then back up.', 'Open Customize', 'cust'],
+      ['Can I move an item to another section?', 'Yes. Tap <b>Customize</b>, then <b>Move to…</b> on the item and pick the section. It goes to the bottom of that section, where you can drag it into place. It moves on this tab only, and <b>Undo</b> shows for a few seconds.'],
+      ['Can I open or close everything at once?', 'Yes, for the readings, the checklist sections (also while you customize them) and an open Shot Card. When you have scrolled down and something is open, <b>Collapse all</b> at the bottom left closes it, however many are open. The small arrow beside it has <b>Expand all</b>.'],
       ['Can I copy a list to another tab, or hide a tab?', 'Yes, both are in <b>Customize</b>. To copy, open the tab you want to replace and tap <b>Clone another tab onto this one</b>. It asks before it replaces anything. To hide a tab you do not use, tap <b>Hide this tab</b>. Its list is kept, and you can bring it back from <b>Customize</b> on any other tab.', 'Open Customize', 'cust'],
       ['How do I flag an item or skip it?', 'Press and hold the item. Choose <b>Needs attention</b> to mark it amber, or <b>N/A</b> to leave it out of this flight.'],
       ['When do my checks clear?', 'By themselves, 12 hours after your last tick, so the next flight starts clean. You can change the time. To clear them now, tap the three dots on the checklist, then <b>Uncheck all</b>.', 'Change the time', 'main', 'clear'],
       ['How do I save a flight record?', 'At the bottom of the checklist, tap <b>Save flight record</b>. Fill in what you want to keep, then save it as a PDF or text. The record is made on your device and is not sent to us.', 'Open Save flight record', 'record'],
       ['Can I track which battery I used?', 'Yes. In <b>Customize</b>, find <b>Battery installed</b> and tap <b>Pick list</b>. Type your battery names, and turn on <b>Count uses</b> if you want to rotate them evenly. SD cards and filters work the same way.', 'Open Customize at the battery', 'cust', 'batt'],
-      ['What are Shot Cards?', 'Short checklists for one kind of shot, like a sunset timelapse. On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to read and add ready-made ones. Tap more than one filter to narrow a long list.', 'Open Shot Cards', 'shots'],
+      ['What are Shot Cards?', 'A checklist and reference card for one kind of shot, like a sunset timelapse. A card can hold steps to tick off, camera settings to glance at, and notes to remember.<br><br>On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to add ready-made ones.', 'Open Shot Cards', 'shots'],
+      ['How do I find a card in a long list?', 'Tap a filter above the cards. Tap more than one to narrow the list.', 'Open Shot Cards', 'shots'],
       ['How do I make a Shot Card filter?', 'Filters come from the tags on your cards. On <b>Shot Cards</b>, tap the three dots, then <b>Tag several cards</b>. Pick a tag or type a new one, tick the cards and save.', 'Open Tag several cards', 'tagr']]],
     ['Your phone and backups', [
       ['How do I put it on my Home Screen?', 'On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Add to Home screen</b>. On an iPhone or iPad the icon keeps its own copy of your settings, so back up in Safari and restore in the icon.'],
@@ -7570,6 +7698,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['Does the app keep my information?', 'There is no account. Your checks, settings and records stay on your device. To get the weather, the app sends the location you are checking to the weather services. The public website counts visits, without cookies or personal information.'],
       ['Can I use it outside the USA?', 'Yes. Set <b>Where you fly</b> to Outside USA. The US-only items go away and the units change to metric. Check your own country\u2019s drone rules.', 'Open the setting', 'main', 'region']]]];
   const NEWS = [
+    ['A Back home section', 'For what you do after you get back: cool and charge the batteries, save your files, clear the SD cards, clean the drone. Charging moved there from Post-flight, so you can finish Post-flight at the site.'],
+    ['Move an item to another section', 'Tap Customize, then Move to\u2026 on the item and pick the section. Undo shows for a few seconds.'],
+    ['Fold sections while you customize', 'Tap a section heading to fold it, so you can work on one section at a time.'],
+    ['Collapse all from anywhere', 'When you scroll down with something open, Collapse all floats at the bottom left. The small arrow beside it has Expand all.'],
+    ['Fixed in 4.6.3', 'In the small-print PDF, one heading was printed on top of another.'],
     ['Help that takes you there', 'Most answers now have a link that opens the right page, and Back to Help returns you to the same answer. Backing up comes first.'],
     ['Compare two places', 'On the Forecast card, tap the place name to switch between your saved spots without going back to the top.'],
     ['A safer flight record', 'Closing Save flight record keeps what you typed for 12 hours. Clear the form is there when you want to start over.'],
@@ -7609,7 +7742,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     cust(mark) {
       const sh = shotsOn(), pn = document.querySelector('.panel.active'), was = pn.classList.contains('editing'); setView('ck', true); if (was) shotClose(); else toggleEdit(pn.querySelector('.cust-toggle'));
       if (mark === 'batt') setTimeout(() => {   // the battery line, with its section open
-        const it = [...pn.querySelectorAll('.item')].find(i => /^\s*Battery installed/.test((i.querySelector('.item-text') || i).textContent)); if (!it || !pn.classList.contains('editing') || at) return;
+        const it = [...pn.querySelectorAll('.item')].find(i => /^\s*Battery installed/.test((i.querySelector('.item-text') || i).textContent)); if (!it || !pn.classList.contains('editing') || at) return; edFold(it.closest('.section'), false);
         const sec = it.closest('.section'); if (sec && !it.offsetHeight) { const h = sec.querySelector('.section-header'); if (h) h.click(); }
         setTimeout(() => { if (at || !it.offsetHeight) return; window.scrollTo({ top: Math.max(0, it.getBoundingClientRect().top + window.scrollY - 190), behavior: 'instant' }); it.classList.remove('lim-flash-row'); void it.offsetWidth; it.classList.add('lim-flash-row'); }, 120);
       }, 450);
@@ -8271,30 +8404,42 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   sync();
 })();
 
-// 4.6.2: Expand all / Collapse all at the bottom left, across from Top, once the page's own link has scrolled away. It taps that link and keeps the card you were looking at in place.
+// 4.6.2: Expand all / Collapse all at the bottom left, across from Top, once the page's own link has scrolled away. It keeps the card you were looking at in place. 4.6.3: with any reading or section open it says Collapse all, so one tap closes it, and a small arrow beside it holds Expand all.
 (function () {
-  var b = document.getElementById('fabAll'), t = 0; if (!b) return;
+  var b = document.getElementById('fabAll'), m = document.getElementById('fabMore'), o = document.getElementById('fabOth'), t = 0; if (!b) return;
+  function other(on) { o.classList.toggle('show', on); o.tabIndex = on ? 0 : -1; m.textContent = on ? '\u25BE' : '\u25B4'; m.setAttribute('aria-expanded', String(on)); }
   function pos() { return Math.max(window.pageYOffset || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0); }
-  function link() { return [].slice.call(document.querySelectorAll('.x-all')).filter(function (x) { return x.offsetParent !== null; })[0] || null; }
-  function items(l) { return [].slice.call(l.id === 'cr-all' ? document.querySelectorAll('#wx-body .wx-item') : l.closest('.shot-head') ? l.closest('.shot-head').parentElement.querySelectorAll('details') : l.closest('.panel').querySelectorAll('.section:not(.all-hidden)')); }
+  function link() { return [].slice.call(document.querySelectorAll('.x-all')).filter(function (x) { return x.offsetParent !== null; })[0] || editing(); }
+  function editing() { var e = document.querySelector('.panel.active.editing'); return e && e.offsetParent !== null ? e.querySelector('.pc-top .x-all') : null; }   // 4.6.3: also while customizing, where the page's own link is hidden
+  function items(l) { return [].slice.call(l.id === 'cr-all' ? document.querySelectorAll('#wx-body .wx-item') : l.closest('.shot-head') ? l.closest('.shot-head').parentElement.querySelectorAll('details') : l.closest('.panel').querySelectorAll(l.closest('.editing') ? '.section' : '.section:not(.all-hidden)')); }
+  function isOpen(x) { if (x.tagName === 'DETAILS') return x.open; if (x.classList.contains('section')) return !x.classList.contains(x.closest('.editing') ? 'ed-fold' : 'collapsed'); x = x.querySelector('.cr-x'); return !!x && !x.hidden; }
+  function anyOpen(l) { return items(l).some(isOpen); }
   function cover() { var c = 0; [].slice.call(document.querySelectorAll('.header, .tabs')).forEach(function (x) { if (x.offsetParent === null) return; var p = getComputedStyle(x).position, r = x.getBoundingClientRect(); if ((p === 'sticky' || p === 'fixed') && r.top <= 2) c = Math.max(c, r.bottom); }); return Math.max(0, c); }
   function placeListUp() { return document.getElementById('to-top').textContent.indexOf('Close') >= 0; }
   function tick() {
-    t = 0; var on = false;
+    t = 0; var on = false, part = false;
     try {
-      var l = pos() > 60 && !placeListUp() ? link() : null, it = l ? items(l) : [], c = cover();
-      on = it.length > 1 && l.getBoundingClientRect().bottom <= c + 2 && it[it.length - 1].getBoundingClientRect().bottom > c + 40;
-      if (on && b.textContent !== l.textContent) b.textContent = l.textContent;
+      var l = pos() > 60 && !placeListUp() ? link() : null, it = l ? items(l) : [];
+      on = it.length > 1;   // 4.6.3: it comes and goes with Top, so it is there all the way up and all the way down
+      var n = it.filter(isOpen).length, w = n ? 'Collapse all' : 'Expand all'; if (on && b.textContent !== w) b.textContent = w; part = on && n > 0 && n < it.length;
     } catch (e) {}
     b.classList.toggle('show', on); b.tabIndex = on ? 0 : -1;
+    b.classList.toggle('sp', part); m.classList.toggle('show', on && part); m.tabIndex = on && part ? 0 : -1; if (on && part) m.style.left = (b.offsetLeft + b.offsetWidth - 1) + 'px'; else if (o.classList.contains('show')) other(false);
   }
   function soon() { if (!t) t = requestAnimationFrame(tick); }
-  b.addEventListener('click', function () {
-    var l = link(); if (!l) return; var c = cover(), a = items(l).filter(function (x) { return x.getBoundingClientRect().bottom > c + 4; })[0], y = a ? a.getBoundingClientRect().top : 0;
-    l.click(); b.blur();
-    function hold() { if (!a || !a.isConnected) return; var r = a.getBoundingClientRect(), d = r.top - y; if (r.bottom - d < cover() + 40) d = r.top - cover() - 8; if (Math.abs(d) > 1) window.scrollTo(0, pos() + d); }   // a long open card that closed goes to the top of the view
+  function go(want) {
+    var l = link(); if (!l) return; var c = cover(), a = items(l).filter(function (x) { return x.getBoundingClientRect().bottom > c + 4; })[0], y = a ? a.getBoundingClientRect().top : 0, H = document.documentElement.scrollHeight, P = pos();
+    if (l.id === 'cr-all') crAll(want); else if (l.closest('.shot-head')) items(l).forEach(function (d) { d.open = want; }); else setAllSections(l, !want);
+    other(false); b.blur(); o.blur();
+    function hold() { if (!a) { window.scrollTo(0, Math.max(0, P + document.documentElement.scrollHeight - H)); return; } if (!a.isConnected) return;   /* the cards are all above the screen: what you are looking at stays put */ var r = a.getBoundingClientRect(), d = r.top - y; if (r.bottom - d < cover() + 40) d = r.top - cover() - 8; if (Math.abs(d) > 1) window.scrollTo(0, pos() + d); }   // a long open card that closed goes to the top of the view
     hold(); requestAnimationFrame(function () { hold(); requestAnimationFrame(function () { hold(); tick(); }); });
-  });
+  }
+  b.addEventListener('click', function () { var l = link(); if (l) go(!anyOpen(l)); });
+  m.addEventListener('click', function () { other(!o.classList.contains('show')); });
+  o.addEventListener('click', function () { go(true); });
+  document.addEventListener('pointerdown', function (e) { if (o.classList.contains('show') && e.target !== o && e.target !== m) other(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && o.classList.contains('show')) { other(false); m.focus(); } });
+  window.addEventListener('scroll', function () { if (o.classList.contains('show')) other(false); }, { passive: true });
   window.addEventListener('scroll', soon, { passive: true }); ['resize', 'load', 'pageshow'].forEach(function (e) { window.addEventListener(e, soon); });
   setInterval(tick, 500);
 })();
