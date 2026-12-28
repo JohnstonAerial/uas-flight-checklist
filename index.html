@@ -1647,7 +1647,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   @media screen {
     .wx-updated .wu-t { display: none; } .wx-updated.wx-stale { color: var(--text-light); font-weight: 400; }
     #site-foot .foot-links { display: none; } #site-foot .coffee-note { padding-top: 0; }
-    body.info-on > :not(.header):not(#info-pg):not(.to-top):not(.toast):not(.rec-overlay):not(script):not(style), body.info-on .header .tabs, body.info-on .header .tabs-set, body.info-on .header .tabs-cond { display: none !important; }
+    body.info-on > :not(.header):not(#info-pg):not(.in-keep):not(.to-top):not(.toast):not(.rec-overlay):not(script):not(style), body.info-on .header .tabs, body.info-on .header .tabs-set, body.info-on .header .tabs-cond { display: none !important; }
     body.info-on .header { padding-bottom: 12px; }
     #info-pg { max-width: 576px; margin: 0 auto; padding: 14px 12px 96px; color: var(--text); text-align: left; }
     #info-pg h2 { margin: 0 4px 12px; font-size: 20px; } #info-pg h3 { margin: 18px 4px 7px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
@@ -1661,7 +1661,8 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
     .in-c details[open] summary { font-weight: 700; } .in-c details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
     .in-c p { margin: 0; padding: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); } .in-c p b { color: var(--text); font-weight: 600; }
     .in-bak { border: 1px solid var(--link); } .in-bak summary { font-size: 15.5px; font-weight: 700; } .in-bak summary svg { flex: none; width: 24px; height: 24px; } .in-bak summary::after { margin-top: -4px; } .in-bak[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
-    .in-bak ul { margin: 0; padding: 0 0 14px 18px; } .in-bak li { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); } .in-bak li b { color: var(--text); font-weight: 600; }
+    .in-top { display: flex; align-items: center; gap: 14px; padding-bottom: 8px; font-size: 16px; } .in-top img { flex: none; border-radius: 10px; } .in-top span { display: block; font-size: 13px; color: var(--text-muted); }
+    .in-c ul { margin: 0; padding: 0 0 14px 18px; } .in-c li { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); } .in-c li b { color: var(--text); font-weight: 600; }
     .in-n { padding: 12px 0 0; font-size: 14px; } .in-n p { padding: 4px 0 13px; }
     .in-go { display: block; min-height: 44px; margin: -8px 0 6px; padding: 0; border: 0; background: none; color: var(--link); font-family: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
     .in-l a, .in-s a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; box-sizing: border-box; color: var(--text); font-size: 14px; text-decoration: none; }
@@ -1710,7 +1711,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.6.3</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.6.4</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -7695,13 +7696,14 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['Does it send notifications?', 'No. The checklist never sends alerts, so there is nothing to turn on. Open it before each flight to see the weather as it is now.'],
       ['Does it work with no signal?', 'The checklist does, once you have opened the app with a signal. Weather, maps and place search need a signal. Open it once at home before a trip.'],
       ['How do I move to a new phone or tablet?', 'Tap <b>Save file</b> in Back up &amp; restore, send the file to the new phone, and restore it there. If the browser\u2019s data is cleared, a backup is the only way to get your setup back.', 'Open Back up & restore', 'bak'],
-      ['Does the app keep my information?', 'There is no account. Your checks, settings and records stay on your device. To get the weather, the app sends the location you are checking to the weather services. The public website counts visits, without cookies or personal information.'],
+      ['Does the app keep my information?', 'There is no account. Your checks, settings and records stay on your device. To get the weather, the app sends the location you are checking to the weather services. The public website counts visits, without cookies or personal information.', 'Read the privacy details', 'priv'],
       ['Can I use it outside the USA?', 'Yes. Set <b>Where you fly</b> to Outside USA. The US-only items go away and the units change to metric. Check your own country\u2019s drone rules.', 'Open the setting', 'main', 'region']]]];
   const NEWS = [
     ['A Back home section', 'For what you do after you get back: cool and charge the batteries, save your files, clear the SD cards, clean the drone. Charging moved there from Post-flight, so you can finish Post-flight at the site.'],
     ['Move an item to another section', 'Tap Customize, then Move to\u2026 on the item and pick the section. Undo shows for a few seconds.'],
     ['Fold sections while you customize', 'Tap a section heading to fold it, so you can work on one section at a time.'],
     ['Collapse all from anywhere', 'When you scroll down with something open, Collapse all floats at the bottom left. The small arrow beside it has Expand all.'],
+    ['Privacy, in plain words', 'About this app now says what stays on your device and what gets sent. The FAA is in the list of sources, too.'],
     ['Fixed in 4.6.3', 'In the small-print PDF, one heading was printed on top of another.'],
     ['Help that takes you there', 'Most answers now have a link that opens the right page, and Back to Help returns you to the same answer. Backing up comes first.'],
     ['Compare two places', 'On the Forecast card, tap the place name to switch between your saved spots without going back to the top.'],
@@ -7724,9 +7726,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       '<li><b>Keep the file somewhere else too,</b> like iCloud Drive, Google Drive or an email to yourself.</li></ul><button type="button" class="in-go" data-to="bak" data-mark="">Open Back up &amp; restore \u203A</button></details>' + Q.map((g, a) => '<h3>' + g[0] + '</h3><div class="in-c">' + g[1].map((q, b) => '<details data-q="' + a + '-' + b + '"><summary>' + q[0] + '</summary><p>' + q[1] + '</p>' + (q[2] ? '<button type="button" class="in-go" data-to="' + q[3] + '" data-mark="' + (q[4] || '') + '">' + q[2].replace('&', '&amp;') + ' \u203A</button>' : '') + '</details>').join('') + '</div>').join('') +
       '<div class="in-c in-l">' + ext(GUIDE_URL + '/blob/main/HOW-TO.md', 'Full guide on GitHub') + '</div>',
     new: () => '<h2>What\u2019s new in 4.6</h2><div class="in-c">' + NEWS.map(n => '<div class="in-n"><b>' + n[0] + '</b><p>' + n[1] + '</p></div>').join('') + '</div><div class="in-c in-l">' + ext(GUIDE_URL + '#readme', 'Earlier versions on GitHub') + '</div>',
-    about: () => '<h2>About this app</h2><div class="in-c"><div class="in-n"><b>Drone Preflight Checklist ' + appVer() + '</b><p>Made by Johnston Aerial. Built by a Part 107 pilot, for pilots. Free to use, no account, and open source.</p></div>' +
+    // 4.6.4: the same parts in the same order as Afterglow's About page
+    about: () => '<h2>About this app</h2><div class="in-c"><div class="in-n"><div class="in-top"><img src="icon-192.png" alt="" width="46" height="46"><div><b>Drone Preflight Checklist</b><span>Version ' + appVer().replace(/^v/, '') + '</span></div></div><p>A preflight checklist with live weather and airspace. Made by Johnston Aerial. Built by a Part 107 pilot, for pilots. Free to use, no account, and open source.</p></div>' +
       '<div class="in-n"><b>Guide only</b><p>Check your own weather sources, the airspace, the rules where you fly and the sky before you fly. The decision to fly is yours.</p></div></div>' +
-      '<h3>Where the information comes from</h3><div class="in-c in-s">' + [['https://open-meteo.com', 'Open-Meteo', 'Forecast and place search'], ['https://aviationweather.gov', 'Aviation Weather Center', 'Airport reports'], ['https://www.rainviewer.com', 'RainViewer', 'Rain radar'], ['https://www.swpc.noaa.gov', 'NOAA Space Weather', 'Kp index'], ['https://www.openstreetmap.org/copyright', 'OpenStreetMap', 'Parks and landmarks']].map(x => ext(x[0], '<span>' + x[1] + '<small>' + x[2] + '</small></span>')).join('') + '</div>' +
+      '<h3>Good to know</h3><div class="in-c"><details id="ab-priv"><summary>Privacy</summary><p>There is no account and there are no ads.</p><ul><li><b>Stays on your device:</b> your checks, lists, notes, drones and limits, saved spots, Shot Cards and settings.</li><li><b>Flight records and backups:</b> made on your device. They go only where you save or send them.</li><li><b>Weather and airspace:</b> the location you are checking goes to the services listed below, to get the readings for that spot.</li><li><b>Search:</b> the words or ZIP code you type go to a place search service.</li><li><b>Links to other sites:</b> Flightradar24, ADS-B Exchange, SkyVector, the FAA pages and others open on their own sites, most of them at the spot you are checking. Those sites have their own privacy rules.</li><li><b>Visits:</b> the public website counts visits, with rough details like country and type of device. No cookies and no personal information.</li></ul></details></div>' +
+      '<h3>Where the information comes from</h3><div class="in-c in-s">' + [['https://open-meteo.com', 'Open-Meteo', 'Forecast and place search'], ['https://aviationweather.gov', 'Aviation Weather Center', 'Airport reports'], ['https://www.rainviewer.com', 'RainViewer', 'Rain radar'], ['https://www.swpc.noaa.gov', 'NOAA Space Weather', 'Kp index'], ['https://www.faa.gov/uas', 'FAA', 'Grid altitudes near airports, in the USA'], ['https://www.openstreetmap.org/copyright', 'OpenStreetMap', 'Parks and landmarks']].map(x => ext(x[0], '<span>' + x[1] + '<small>' + x[2] + '</small></span>')).join('') + '</div>' +
       '<h3>More</h3><div class="in-c in-l">' + ext('https://afterglow.johnstonaerial.com/', 'Afterglow sky forecast and planner') + ext(GUIDE_URL, 'Source code on GitHub') + '</div>'
   };
   function close() { if (!at) return; at = ''; pg.hidden = true; document.body.classList.remove('info-on'); }
@@ -7734,9 +7738,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     at = k; pg.innerHTML = '<button type="button" class="sx-b in-b"><span class="g" aria-hidden="true"></span>Back</button>' + V[k](); pg.hidden = false; document.body.classList.add('info-on');
     pg.querySelector('.in-b').onclick = () => { close(); window.scrollTo(0, y0); };
   }
-  window.infoOpen = function (k) { if (!at) y0 = window.scrollY; show(k); window.scrollTo(0, 0); };
+  const noKeep = () => { const k = document.querySelector('.in-keep'); if (k) k.remove(); };   // moved on by yourself
+  window.infoOpen = function (k) { noKeep(); if (!at) y0 = window.scrollY; show(k); window.scrollTo(0, 0); };
   // 4.6.2: Help links to places outside Settings. Each one opens the place and returns what Back to Help has to put back.
   const shotsOn = () => document.body.classList.contains('shots-on'), PLACES = {
+    priv() { show('about'); pg.querySelector('.in-b').style.visibility = 'hidden'; const d = document.getElementById('ab-priv'); d.open = true; window.scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + window.scrollY - document.querySelector('.header').offsetHeight - 12), behavior: 'instant' }); return () => {}; },
     spot() { const air = document.body.classList.contains('cond-air'), pk = document.getElementById('wx-picker'), was = !pk.hidden; setView('wx', true); condGo('wx'); if (!was) toggleLocPicker(); window.scrollTo(0, 0); return () => { if (!was && !pk.hidden) toggleLocPicker(); if (air) condGo('air'); }; },
     air() { const air = document.body.classList.contains('cond-air'); setView('wx', true); condGo('air'); return () => { if (!air) condGo('wx'); }; },
     cust(mark) {
@@ -7758,11 +7764,11 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     if (old) old.remove();
     const undo = PLACES[to] ? PLACES[to](b.dataset.mark) : null;
     if (undo) ; else if (setView('set', true), to === 'bak') { setSection('tg-bak'); window.scrollTo(0, 0); } else { setSection('tg-set'); sxGo(b.dataset.to, b.dataset.mark); }
-    const bar = document.createElement('div'); bar.id = 'lim-back'; bar.className = 'lim-back'; bar.innerHTML = '<button type="button">\u2190 Back to Help</button>';
+    const bar = document.createElement('div'); bar.id = 'lim-back'; bar.className = 'lim-back' + (to === 'priv' ? ' in-keep' : ''); bar.innerHTML = '<button type="button">\u2190 Back to Help</button>';
     bar.querySelector('button').onclick = () => { bar.remove(); if (undo) undo(); setView(view, true); y0 = keep; show('help'); const d = pg.querySelector('[data-q="' + q + '"]'); if (d) d.open = true; window.scrollTo(0, y); };
     document.body.appendChild(bar);
   });
-  const _sv = setView; setView = function () { close(); return _sv.apply(this, arguments); };
+  const _sv = setView; setView = function () { noKeep(); close(); return _sv.apply(this, arguments); };
 })();
 </script>
 

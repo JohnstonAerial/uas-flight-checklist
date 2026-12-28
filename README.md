@@ -107,6 +107,8 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 - **Flight records** leave out Back home if you haven't started it.
 - **Fixed:** in the **Compact** PDF, one heading was printed on top of another. Some lists now fit on fewer pages.
 
+**Added in 4.6.4:** **About this app** has **Privacy** in plain words, and the FAA is in the list of where the information comes from. In **Help**, **Does the app keep my information?** links to it.
+
 ## What's new in v4.6.2
 
 - **Help takes you there.** Most answers in **Help** now have a link that opens the right page, and **Back to Help** returns you to the same answer. Backing up comes first, and there are new answers on copying or hiding a tab and on notifications (the checklist never sends any).
@@ -1178,7 +1180,7 @@ Yes. There's no app to buy, no subscription, no ads and no account. It's an open
 No. It's a memory aid. The pilot in command is responsible for knowing and following the rules where they fly. The default items and limits (for example the altitude number) reflect US FAA guidance, so check your local rules and use **Customize** to change anything that doesn't fit your operation.
 
 **What information does it collect?**
-None about you. There are no accounts and no ads, and nothing in the page identifies you. Your checks, settings and notes stay in your browser's storage on your device. To show weather, the page sends the coordinates of your location (or the flight site you choose) to the free weather services listed under *Built With*, and the text you type in "Change" to look up a place. If the normal place search finds nothing, that text is also sent to OpenStreetMap's Nominatim service (and, for a US ZIP code, the five digits to Zippopotam.us) to find it. The page also uses Cloudflare Web Analytics, a privacy-focused visit counter. It counts visits and rough details like country and device type, with no cookies and no personal information, so I can see whether the checklist is being used. It's hosted on GitHub Pages, which, like any web host, keeps its own standard server logs.
+None about you. There are no accounts and no ads, and nothing in the page identifies you. Your checks, settings and notes stay in your browser's storage on your device. To show weather, the page sends the coordinates of your location (or the flight site you choose) to the free weather services listed under *Built With*, and the text you type in "Change" to look up a place. If the normal place search finds nothing, that text is also sent to OpenStreetMap's Nominatim service (and, for a US ZIP code, the five digits to Zippopotam.us) to find it. The page also uses Cloudflare Web Analytics, a privacy-focused visit counter. It counts visits and rough details like country and device type, with no cookies and no personal information, so I can see whether the checklist is being used. Links such as Flightradar24, ADS-B Exchange, SkyVector and the FAA pages open on their own sites, most of them at the spot you are checking, and have their own privacy rules. It's hosted on GitHub Pages, which, like any web host, keeps its own standard server logs.
 
 **Why does it ask for my location?**
 To show weather for where you are. If you say no, tap **Change or save** and search for a town, postal code (ZIP code in the USA) or coordinates instead.
