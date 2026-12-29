@@ -1,0 +1,218 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "night-sky-milky-way-generic",
+ "title": "Night Sky and Milky Way (camera on a tripod)",
+ "intro": "Stars over a landscape with any camera that has manual settings. This one is shot from the ground, not from a drone. Get there in daylight: setting up and focusing are much harder in the dark.",
+ "tags": [
+  "Night",
+  "Stills",
+  "Sky and water"
+ ],
+ "settings": [
+  [
+   "Mode",
+   "Manual"
+  ],
+  [
+   "Lens",
+   "Your widest"
+  ],
+  [
+   "Aperture",
+   "f/2.8, or widest"
+  ],
+  [
+   "Shutter",
+   "15 s to start"
+  ],
+  [
+   "ISO",
+   "3200 to start"
+  ],
+  [
+   "WB",
+   "4000K"
+  ],
+  [
+   "Focus",
+   "Manual, far away"
+  ],
+  [
+   "Format",
+   "RAW"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Pick the night",
+   "items": [
+    {
+     "t": "step",
+     "v": "Find the hours that are fully dark with no Moon. Afterglow shows them on Today, under Dark sky, with the cloud forecast."
+    },
+    {
+     "t": "step",
+     "v": "Check when the bright middle of the Milky Way is up, and which way to look. North of the equator the season is about March through October."
+    },
+    {
+     "t": "step",
+     "v": "Choose a spot away from town lights, with a clear view the way you will point."
+    },
+    {
+     "t": "step",
+     "v": "Check that the place is open at night and whether it needs a permit."
+    },
+    {
+     "t": "step",
+     "v": "Tell someone where you will be, or bring them along. A second person can help with the light and watch for animals."
+    }
+   ]
+  },
+  {
+   "h": "Pack",
+   "items": [
+    {
+     "t": "step",
+     "v": "Tripod."
+    },
+    {
+     "t": "step",
+     "v": "Headlamp with a red light. Red keeps your eyes used to the dark."
+    },
+    {
+     "t": "step",
+     "v": "Shutter remote, or use the camera's timer."
+    },
+    {
+     "t": "step",
+     "v": "Spare batteries and a spare memory card. Cold drains batteries faster."
+    },
+    {
+     "t": "step",
+     "v": "Lens cloth. Check for dew through the night."
+    },
+    {
+     "t": "step",
+     "v": "Warm clothes, water and a snack."
+    }
+   ]
+  },
+  {
+   "h": "Before dark",
+   "items": [
+    {
+     "t": "step",
+     "v": "Walk the spot. Pick a foreground: a tree, a barn, rocks or water."
+    },
+    {
+     "t": "step",
+     "v": "Set the tripod up low and solid. Turn image stabilization off."
+    },
+    {
+     "t": "step",
+     "v": "Autofocus on something far away, then switch to manual focus so it stays there."
+    },
+    {
+     "t": "note",
+     "v": "Some lenses lose their focus when the camera turns off. Check it again any time you power back on."
+    },
+    {
+     "t": "step",
+     "v": "Frame it with more sky than ground, and get the horizon level."
+    }
+   ]
+  },
+  {
+   "h": "First shot",
+   "items": [
+    {
+     "t": "step",
+     "v": "Wait until it is fully dark. Turn the screen brightness down."
+    },
+    {
+     "t": "step",
+     "v": "Zoom the screen in on a bright star and fine-tune focus until it is the smallest dot."
+    },
+    {
+     "t": "step",
+     "v": "Fire with the remote or a 2 s timer, so nothing shakes."
+    },
+    {
+     "t": "step",
+     "v": "Look at the shot zoomed in, and at the histogram. The screen looks brighter than the file really is."
+    },
+    {
+     "t": "note",
+     "v": "Change one thing at a time: shutter first, then ISO. A very high ISO adds grain."
+    },
+    {
+     "t": "note",
+     "v": "Too long a shutter turns stars into short lines. For the longest one in seconds, divide 300 by your lens in mm on a full-frame camera, or 200 on a smaller sensor (APS-C). A 20 mm lens gives 15 s or 10 s."
+    },
+    {
+     "t": "note",
+     "v": "ISO to try:"
+    },
+    {
+     "t": "chips",
+     "v": [
+      "1600",
+      "3200",
+      "6400"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Try these",
+   "items": [
+    {
+     "t": "step",
+     "v": "Light the foreground: sweep a dim headlamp across it for a second or two while the shutter is open. Try white and red."
+    },
+    {
+     "t": "step",
+     "v": "Silhouette: leave the foreground dark against the sky."
+    },
+    {
+     "t": "step",
+     "v": "Star trails: many shots in a row, stacked later, or one long one on Bulb with the remote."
+    },
+    {
+     "t": "note",
+     "v": "The same row of shots makes a night timelapse. Keep the camera still and the settings fixed."
+    }
+   ]
+  },
+  {
+   "h": "Before you leave",
+   "items": [
+    {
+     "t": "step",
+     "v": "Zoom in on a few files: stars sharp, no dew on the lens."
+    },
+    {
+     "t": "step",
+     "v": "Take one shot with the lens cap on at the same settings. It helps remove noise later."
+    },
+    {
+     "t": "step",
+     "v": "Turn autofocus and stabilization back on."
+    },
+    {
+     "t": "step",
+     "v": "Look around with a white light for anything left behind."
+    },
+    {
+     "t": "note",
+     "v": "Editing: RAW lets you lift the dark foreground."
+    },
+    {
+     "t": "note",
+     "v": "Some of these tips come from the National Park Service page on dark sky photography, by Kevin Finnie."
+    }
+   ]
+  }
+ ]
+}

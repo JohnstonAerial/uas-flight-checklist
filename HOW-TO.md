@@ -33,7 +33,7 @@ While there is something in a text box, an **✕** at its right end clears it. N
 
 The app remembers the tab you used last on that device. Tapping **Customize a list** in Settings takes you to the checklist so you can edit it. Backing up and restoring work the same from any tab, because they save everything the app has stored on that device.
 
-**Change the place you're checking.** On **Conditions**, tap **Change or save**. The places you saved and the last 10 you looked up are listed; type in the search box to narrow them, or type a town, ZIP code, park or landmark name, or latitude, longitude and tap **Search**. Abbreviations work too: St Paul, Ft Worth, Mt Airy and N Charleston find Saint Paul, Fort Worth, Mount Airy and North Charleston. In Canada add the province (**Toronto ON**); in Australia add the state (**Sydney NSW**).
+**Change the place you're checking.** On **Conditions**, tap **Change or save**. Your saved spots and up to 10 recent places are listed; type in the search box to narrow them, or type a town, ZIP code, park or landmark name, or latitude, longitude and tap **Search**. Abbreviations work too: St Paul, Ft Worth, Mt Airy and N Charleston find Saint Paul, Fort Worth, Mount Airy and North Charleston. In Canada add the province (**Toronto ON**); in Australia add the state (**Sydney NSW**).
 
 **Save a spot with your own name.** Tap **Change or save**, then **Save this spot**. To save where you are standing, tap **Use my location** first, then **Save where I'm standing**; it asks for a name. You can also tap the ☆ beside a recent place to save it, or its ✕ to clear it from the list. You can keep 50. The ones you used last come first, and **Show all** opens the rest. Tap a saved spot to use it, the pencil to rename it, or the ✕ to remove it. When you are done looking, tap **Close**. The name also fills in as the site on your flight records, and saved spots are in your backup. **See this spot on a map** is in the same place, for **My location** too.
 
@@ -100,7 +100,7 @@ Back up on the first device, send the file or code to the second (AirDrop, email
 
 - **Progress expires, even in a backup.** Your ticks are kept for the time set under **Clear progress after** in Settings (12 hours unless you changed it), counted from the last time you ticked something. If you restore a backup after that time has passed, the app restores your setup, leaves the old ticks out and tells you the progress has expired. So a backup with progress works for moving to another device today, not for storing for later.
 - **Restoring replaces everything on that device:** tabs, hidden and added items, limits, units and saved spots. If you want to keep what you have, save a backup of it first. (A backup made before 4.6 has no saved spots in it, so the ones on the device stay.) After a restore, a message lists what came back.
-- **Each place keeps its own copy.** Safari and the Home Screen icon on the same iPhone store their settings separately. You can back up from one and restore into the other. That's an easy way to move to the Home Screen app.
+- **Each place keeps its own copy.** Safari and the Home Screen app on the same iPhone store their settings separately. You can back up from one and restore into the other. That's an easy way to move to the Home Screen app.
 - **You can restore on the same device too.** It's a quick way to undo a round of changes you regret, if you saved a backup first.
 - **Uncheck all and Restore original list are different.** **Uncheck all**, under the three dots on the checklist, clears only your ticks, flags and N/A marks on that tab. **Restore original list**, in the customize panel, undoes your customizing on that tab: hidden items come back, items you added are removed and the tab name and icon are reset.
 - **Your files are yours.** They're plain text files that stay on your device or wherever you put them. Nothing is sent to the website.
@@ -218,11 +218,11 @@ A **shot card** is a checklist and reference card for one kind of shot, like a s
 
 **Use a card.** Tap it, open a section and tick the steps as you go. A bar shows how many are done. **Uncheck all** clears them. Your ticks stay on that device.
 
-**Change or remove.** Open a card and tap **Edit** or **Remove**. Removing a card only removes it from this device.
+**Change or remove.** Open a card and tap **Edit** or **Remove**. Removing a card only removes it from this device. To remove several, tap the **three dots** on Shot Cards, then **Remove several cards**; **Undo** shows right after.
 
 **Move cards between devices, or share one.** Under the **three dots** on Shot Cards, **Export cards** saves all your cards as one .json file, and **Import cards…** reads one or more .json files. A card with the same id as one you already have replaces it, so you can fix a card in one place and import it again. A file can be up to 2 MB and you can keep up to 300 cards.
 
-**Your backup includes them.** **Save file**, **Copy code** and **Share** include your shot cards. **Restore** adds or updates cards and never deletes any you already have. Your ticks are not included.
+**Your backup includes them.** **Save file**, **Copy code** and **Share** include your shot cards. **Restore** adds or updates cards. If you have cards that are not in the backup, it asks whether to **Keep them too** or **Match the backup** to remove them. Your ticks are not included.
 
 **A card file looks like this** (you can write one in any text editor):
 
@@ -259,7 +259,7 @@ The checklist works with no signal. Once you've opened the app **once with a con
 1. Open the app once while you have a signal (home Wi-Fi is fine).
 2. Close it, switch on airplane mode, and open it again to check it loads.
 
-**iPhone and iPad:** a Home Screen icon has its own storage, separate from Safari. If you use the icon, open it once with a signal as well.
+**iPhone and iPad:** the Home Screen app has its own storage, separate from Safari. If you use it, open it once with a signal as well.
 
 Still worth doing: the checklist's own tip to screenshot your mission brief. The app is offline-ready, but your brief, airspace map and NOTAMs aren't.
 

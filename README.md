@@ -6,7 +6,7 @@ A free, mobile-friendly drone preflight checklist web app with live weather cond
 
 📘 **New here?** Start with the [How-to guides](HOW-TO.md). In the app, tap the **three dots** at the top right, then **Help**. It works with no signal once the app has loaded.
 
-🆕 **Already use it?** See [What's new in v4.6.3](#whats-new-in-v463), or scroll further down for earlier versions. **What's new** is also under the three dots in the app.
+🆕 **Already use it?** See [What's new in v4.6.5](#whats-new-in-v465), or scroll further down for earlier versions. **What's new** is also under the three dots in the app.
 
 ☕ **Free to use.** If it helps you, you can [buy me a coffee](https://buymeacoffee.com/JohnstonAerial).
 
@@ -97,6 +97,13 @@ Items you flagged are listed as **NEEDS ATTENTION**, items you hid are left out,
 
 ---
 
+## What's new in v4.6.5
+
+- **Two new sample Shot Cards:** Night Sky and Milky Way, and Drone Camera Settings. There are now 24.
+- **Remove several Shot Cards at once,** with **Undo**.
+- **Restore can match your backup.** If you have Shot Cards that are not in the backup, it asks whether to keep or remove them.
+- **Clearer Help,** with new answers on flying at night, your name and Reg. # on records, and text size.
+
 ## What's new in v4.6.3
 
 - **A Back home section** on every tab, for what you do after you get back. **Let batteries cool before charging** and **Put batteries on charger when home** moved there from Post-flight, so you can finish Post-flight at the site. On Mapping and Commercial, the upload and wrap-up steps moved there too.
@@ -179,7 +186,7 @@ Nothing you ticked, hid or moved is reset. **Log the flight** is still the last 
 - **Start from a sample.** Tap **Samples**, tick the ones you want and tap **Add**. There are 22 for any drone, including sunrise and sunset timelapses, a moving hyperlapse, the moon (night, and day or golden hour), fog, storms, water, night long exposures, panoramas, fireworks and more, plus a **Reference card** you look things up in (timelapse and exposure numbers). Edit them to fit your drone and your local rules.
 - **Make your own.** Tap **New card** to write a title, a short description, tags, up to eight quick settings (like *ISO 100*) and your own sections. A section can hold steps you tick off, notes with no check box, and rows of short chips such as *2 s, 3 s, 5 s*. Tick **Reference card** for a card you only look things up in, such as which lenses a mode offers. It skips the progress bar.
 - **Import and export cards.** **Import cards…** and **Export cards** are on the Shot Cards tab and in **Settings → Back up & restore**. A card is a small .json file, so you can share one with another pilot. A card with the same id updates in place.
-- **Cards are in your backup.** **Save file**, **Copy code** and **Share** now include your shot cards. **Restore** adds or updates cards and never removes any. Your ticks are not included.
+- **Cards are in your backup.** **Save file**, **Copy code** and **Share** now include your shot cards. **Restore** adds or updates cards. Your ticks are not included.
 - **Cards stay on your device.** Nothing is sent anywhere, and the samples are fetched from this site only when you open **Samples**.
 - **A one-time New bar** points to the new tab for people who already use the app.
 
@@ -1186,11 +1193,12 @@ None about you. There are no accounts and no ads, and nothing in the page identi
 To show weather for where you are. If you say no, tap **Change or save** and search for a town, postal code (ZIP code in the USA) or coordinates instead.
 
 **Does it work offline?**
-Yes. Open it once with a connection and it opens again with none, and your checks keep saving. Live weather, radar, KP index, airport reports and place search need a connection. When you're back online the app loads the newest version. On an iPhone or iPad, open the Home Screen icon once with a signal too, since it keeps its own storage. See [Use it with no signal](HOW-TO.md#use-it-with-no-signal).
+Yes. Open it once with a connection and it opens again with none, and your checks keep saving. Live weather, radar, KP index, airport reports and place search need a connection. When you're back online the app loads the newest version. On an iPhone or iPad, open the Home Screen app once with a signal too, since it keeps its own storage. See [Use it with no signal](HOW-TO.md#use-it-with-no-signal).
 
 **How do I put it on my Home Screen like an app?**
 - **iPhone / iPad (Safari):** tap Share → **Add to Home Screen**
 - **Android (Chrome):** tap the ⋮ menu → **Install app** (or **Add to Home screen**)
+- **Mac (Safari):** choose **File → Add to Dock**
 - **Computer (Chrome or Edge):** click the install icon at the right end of the address bar
 
 On an iPhone or iPad the Home Screen app keeps its own saved data, separate from Safari, so set it up once and use that one. Use **Back up & restore** to bring your settings across.

@@ -503,6 +503,10 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .rec-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.5); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 5vh 12px 24px; -webkit-overflow-scrolling: touch; }
   .rec-box { width: 100%; max-width: 420px; background: var(--card); color: var(--text); border-radius: 16px; padding: 18px 18px 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); }
   .rec-box h2 { font-size: 17px; margin: 0 0 12px; }
+  .ra .rec-box h2 { font-size: 19px; margin-bottom: 8px; } .ra p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.45; color: var(--text-muted); } .ra p.ra-b { margin-bottom: 8px; font-weight: 600; color: var(--text); }
+  .ra ul { margin: 0 0 14px; padding: 8px 12px 8px 30px; max-height: 26vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; background: var(--section-bg); font-size: 14px; line-height: 1.6; }
+  .ra .ra-x { display: block; width: 100%; box-sizing: border-box; min-height: 48px; margin-top: 8px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 12px; background: transparent; color: var(--link); font: inherit; text-align: center; cursor: pointer; }
+  .ra .ra-x b { display: block; font-size: 15.5px; font-weight: 600; } .ra .ra-x small { display: block; margin-top: 1px; font-size: 13px; color: var(--text-muted); } .ra .ra-x.bad b { color: #e5484d; } .ra .ra-x.no { border: 0; min-height: 44px; }
   /* 4.6.2: Save flight record: the title row with Close stays in sight while the form scrolls */
   .rec-overlay.rec-form { padding-top: 0; } .rec-form .rec-box { margin-top: 5vh; padding-top: 0; }
   .rec-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -18px; padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 6px 18px; background: var(--card); border-radius: 16px 16px 0 0; }
@@ -1700,6 +1704,9 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   .ed-bar { transition: transform .15s; } .ed-bar.kb { padding-bottom: 10px !important; } .ed-bar .shot-row { flex-wrap: nowrap; } .ed-bar .shot-btn { flex: none; min-height: 46px; } .ed-bar .pri { flex: 1; } .ed-bar .pri:disabled { opacity: .45; } .ed-bar .shot-ed-msg { padding: 0 2px 8px; }
   .tg-new { align-items: flex-end; flex-wrap: nowrap; margin: 0; } .tg-new label.f { flex: 1; min-width: 0; } .tg-new .shot-btn { flex: none; min-height: 0; height: 46px; } .shot-ed .tg-new input[type=text] { height: 46px; }
   .tg-box .shot-gh { margin-top: 14px; }
+  .rm-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 4px; font-size: 14.5px; color: var(--text-muted); } .rm-h button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--link); cursor: pointer; }
+  .ed-bar .rm-go:not(:disabled) { background: #c62828; border-color: #c62828; color: #fff; }
+  .shot-note .un { margin-left: auto; padding: 0 10px; font-weight: 700; color: var(--link); }
   .tg-row { display: flex; align-items: center; gap: 13px; min-height: 54px; padding: 8px 0; box-sizing: border-box; border-top: 1px solid var(--border); cursor: pointer; } .tg-row:first-child { border-top: 0; }
   .tg-row input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--blue); } .tg-row span { min-width: 0; } .tg-row b { display: block; font-size: 14.5px; font-weight: 600; } .tg-row small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--text-muted); } .tg-row.done { opacity: .55; cursor: default; }
 </style>
@@ -1711,7 +1718,7 @@ try { var t = JSON.parse(localStorage.getItem('uasTheme') || '""'); if (t === 'l
   <div class="header-top">
     <div>
       <h1>Drone Preflight Checklist</h1>
-      <p id="verTap">Weather, airspace and your checklist in one place · v4.6.4</p>
+      <p id="verTap">Weather, airspace and your checklist in one place · v4.6.5</p>
     </div>
     <div class="hdr-actions">
       <button type="button" class="hdr-dots" id="hdr-dots" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -4200,8 +4207,13 @@ function xferApply(el, obj) {
   if (typeof shotRaw === 'string' && shotRaw.length < 2500000 && window.shotMerge) { try { const a = JSON.parse(shotRaw); if (Array.isArray(a)) shotN = a.length; } catch (e) {} }
   const withProg = XFER_PROGRESS in data;
   const when = obj.at ? new Date(obj.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'an earlier time';
+  // 4.6.5: cards here that are not in the backup: ask whether to remove or keep them. Never asked when the backup has no cards.
+  let extra = []; if (shotN && window.shotExtra) { try { extra = window.shotExtra(JSON.parse(shotRaw)); } catch (e) {} }
+  if (extra.length) { xferAsk(el, when, withProg, note, shotN, extra, go); return; }
   if (!confirm('Replace this browser\'s settings' + (withProg ? ' and progress' : '') + ' with the backup from ' + when + '?' + (shotN ? ' Its ' + shotN + (shotN === 1 ? ' shot card' : ' shot cards') + ' will be added or updated. No cards here are removed.' : '') + note)) return;
-  if (shotN) { try { window.shotMerge(JSON.parse(shotRaw)); } catch (e) {} }
+  go(false);
+  function go(match) {
+  if (shotN) { try { window.shotMerge(JSON.parse(shotRaw), match); } catch (e) {} }
   XFER_KEYS.forEach(k => {
     if (k === XFER_PROGRESS && !withProg) return;               // no progress in the backup: keep what is here
     if (k === 'uasSpots' && !(k in data)) return;               // 4.6.0: a backup with no saved spots (any made before 4.6) leaves yours alone
@@ -4210,6 +4222,25 @@ function xferApply(el, obj) {
   const len = (k, f) => { try { const v = JSON.parse(data[k] || 'null'), a = f ? f(v) : v; return Array.isArray(a) ? a.length : 0; } catch (e) { return 0; } }, say = (n, w) => n ? n + ' ' + w + (n === 1 ? '' : 's') : '';
   try { sessionStorage.setItem('uasRestored', ['settings', withProg ? 'progress' : '', say(len('uasDrones', v => v && v.list), 'drone'), say(len('uasSpots'), 'saved spot'), say(shotN, 'shot card')].filter(Boolean).join(', ')); } catch (e) {}
   location.replace(location.pathname + location.search);       // fresh load, starts at the top
+  }
+}
+function xferAsk(el, when, withProg, note, n, extra, go) {
+  const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, many = (k) => k + (k === 1 ? ' shot card' : ' shot cards'), k = extra.length;
+  const back = document.activeElement, ov = E('div', 'rec-overlay ra'), bx = E('div', 'rec-box'); bx.setAttribute('role', 'dialog'); bx.setAttribute('aria-modal', 'true'); bx.setAttribute('aria-labelledby', 'ra-t');
+  const h = E('h2', null, 'Restore this backup?'); h.id = 'ra-t'; bx.append(h, E('p', null, 'It is from ' + when + '. It replaces this browser\'s settings' + (withProg ? ' and progress' : '') + '.' + note));
+  bx.append(E('p', 'ra-b', 'The backup has ' + many(n) + '. This device has ' + k + (k === 1 ? ' other that is' : ' others that are') + ' not in it:'));
+  const ul = E('ul'); ul.tabIndex = 0; ul.setAttribute('aria-label', 'Cards not in the backup'); extra.forEach(t => ul.append(E('li', null, t))); bx.append(ul);
+  const B = (t, sub, c, f) => { const b = E('button', 'ra-x ' + c); b.type = 'button'; b.append(E('b', null, t)); if (sub) b.append(E('small', null, sub)); b.onclick = f; bx.append(b); return b; };
+  const shut = () => { ov.remove(); document.removeEventListener('keydown', key, true); try { if (back && back.focus) back.focus({ preventScroll: true }); } catch (e) {} };
+  const first = B('Keep ' + (k === 1 ? 'it' : 'them') + ' too', 'Adds and updates cards. Removes none.', '', () => { shut(); go(false); });
+  B('Match the backup', 'Removes ' + (k === 1 ? 'that card' : 'those ' + k + ' cards') + ' from this device.', 'bad', () => { shut(); go(true); });
+  const last = B('Cancel', '', 'no', shut);
+  function key(e) {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(); return; }
+    if (e.key !== 'Tab') return; const a = document.activeElement;
+    if (e.shiftKey && (a === ul || !ov.contains(a))) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && (a === last || !ov.contains(a))) { e.preventDefault(); ul.focus(); }
+  }
+  ov.append(bx); ov.onclick = (e) => { if (e.target === ov) shut(); }; document.addEventListener('keydown', key, true); document.body.append(ov); first.focus({ preventScroll: true });
 }
 async function xferRestore(btn) {
   const box = btn.closest('.xfer').querySelector('.xfer-box');
@@ -7671,13 +7702,14 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   // Help: question, answer, and where it helps a button that goes to the setting
   const Q = [
     ['Weather and limits', [
-      ['What do green, amber and red mean?', 'Green is inside your limits. Amber is getting close. Red is at or over a limit. The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
-      ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from a nearby airport report when there is a recent one. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading, or <b>Expand all</b>, to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
-      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. Your last 10 places are kept in the list; tap the \u2715 to clear one.', 'Open Change or save', 'spot'],
+      ['What do green, amber and red mean?', '<b>Green</b> is inside your limits. <b>Amber</b> means take a closer look:</p><ul><li><b>Wind or gusts</b> at two-thirds of your limit or more. With the standard limits of 23 mph, gusts 25, that\u2019s <b>15 mph, gusts 17</b>.</li><li><b>Other readings</b> nearing trouble, such as rain possible, a low cloud ceiling or fog risk.</li></ul><p><b>Red</b> is at or over a limit, or a serious warning such as thunderstorms.<br><br>The card at the top says \u201CWeather within your limits\u201D only when nothing is amber, red or missing. It is about weather only. It does not know the airspace, and it never says it is safe to fly.'],
+      ['Where do the readings come from?', 'Wind, cloud ceiling, visibility and temperature come from the <b>nearest airport with a recent report</b>, when there is one. Other airports within about 30 miles are noted when they show <b>stronger wind, lower clouds or poor visibility</b>. Rain also uses live radar. The rest, and the forecast, come from a weather model for your spot. Tap a reading, or <b>Expand all</b>, to see its source and age. Trees, buildings and hills can make it windier where you fly.'],
+      ['How do I check another place?', 'On <b>Conditions</b>, tap <b>Change or save</b>. Type a town, a place name or coordinates, or paste a full map link. <b>Up to 10 recent places</b> you haven\u2019t saved are kept in the list; tap the \u2715 to clear one.', 'Open Change or save', 'spot'],
       ['How do I save a spot?', 'Tap <b>Change or save</b>, then <b>Save this spot</b>. Or tap the star beside a recent place. With My location showing, it saves where you are standing and asks for a name. You can keep 50; the ones you used last come first. Tap the pencil to rename one. The name also fills in as the site on your flight records.', 'Open Change or save', 'spot'],
-      ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone keeps its own limits.', 'Open Drones & limits', 'drones'],
+      ['How do I set my wind, cold and heat limits?', 'Go to <b>Settings</b>, then <b>Drones &amp; limits</b>, and tap <b>Edit</b>. Use minus and plus, or type a number. Each drone <b>can keep its own limits</b>.', 'Open Drones & limits', 'drones'],
       ['How do I add or switch drones?', 'In <b>Drones &amp; limits</b>, tap <b>Add a drone</b> and give it a name. Tap a drone to use its limits. Once you have added one, you can also switch under the place name on <b>Conditions</b>.', 'Open Drones & limits', 'drones'],
-      ['What is Kp, and can I turn it off?', 'Kp measures how disturbed the Earth\u2019s magnetic field is. A high Kp can affect GPS and the compass. You can turn it off, but then you get no warning, even in a solar storm.', 'Open the Kp switch', 'drones', 'kp'],
+      ['What changes if I fly at night?', 'Turn on <b>I fly at night</b> in <b>Settings</b>. Then:</p><ul><li>The best window and forecast <b>can include night hours</b>.</li><li>The sun-down warning becomes a calm reminder.</li></ul><p>Your limits and checklist stay the same. In the US you still need an <b>anti-collision light visible for 3 miles</b> and current night training. Elsewhere, check your local rules.', 'Open the night setting', 'main', 'night'],
+      ['What is Kp, and can I change it or turn it off?', 'Kp measures how disturbed the Earth\u2019s magnetic field is. A high Kp can affect GPS and the compass. In <b>Drones &amp; limits</b> you can change <b>Warn at</b> (amber, standard 4) and <b>Limit</b> (red, standard 5). You can also turn Kp off, but then you get no warning, even in a solar storm.', 'Open the Kp switch', 'drones', 'kp'],
       ['Where are TFRs and NOTAMs?', 'On <b>Conditions</b>, tap <b>Airspace</b>. In the USA it has links to the official TFR, NOTAM and FAA map pages. In other countries it shows what is available there. Check them before every flight.', 'Open Airspace', 'air']]],
     ['Checklist and records', [
       ['How do I change the checklist?', 'On <b>Checklist</b>, tap the three dots beside the progress bar, then <b>Customize</b>. You can hide items, add your own, drag them into order and rename the tab. Tap <b>Done</b> when you finish, then back up.', 'Open Customize', 'cust'],
@@ -7685,20 +7717,28 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
       ['Can I open or close everything at once?', 'Yes, for the readings, the checklist sections (also while you customize them) and an open Shot Card. When you have scrolled down and something is open, <b>Collapse all</b> at the bottom left closes it, however many are open. The small arrow beside it has <b>Expand all</b>.'],
       ['Can I copy a list to another tab, or hide a tab?', 'Yes, both are in <b>Customize</b>. To copy, open the tab you want to replace and tap <b>Clone another tab onto this one</b>. It asks before it replaces anything. To hide a tab you do not use, tap <b>Hide this tab</b>. Its list is kept, and you can bring it back from <b>Customize</b> on any other tab.', 'Open Customize', 'cust'],
       ['How do I flag an item or skip it?', 'Press and hold the item. Choose <b>Needs attention</b> to mark it amber, or <b>N/A</b> to leave it out of this flight.'],
-      ['When do my checks clear?', 'By themselves, 12 hours after your last tick, so the next flight starts clean. You can change the time. To clear them now, tap the three dots on the checklist, then <b>Uncheck all</b>.', 'Change the time', 'main', 'clear'],
-      ['How do I save a flight record?', 'At the bottom of the checklist, tap <b>Save flight record</b>. Fill in what you want to keep, then save it as a PDF or text. The record is made on your device and is not sent to us.', 'Open Save flight record', 'record'],
+      ['When do my checks clear?', '<b>Checks clear 12 hours after your last tick</b>, so your next flight starts fresh. To change that, use <b>Clear progress after</b> in <b>Settings</b>: 1, 4, 12 or 24 hours, or 3 days. To clear them right away, tap the three dots on the checklist, then <b>Uncheck all</b>.', 'Change the time', 'main', 'clear'],
+      ['How do I print, save a PDF or save a flight record?', 'Tap the <b>three dots</b> on the checklist, then <b>Print, PDF or save a flight record</b> to jump to the bottom.</p><ul><li><b>Print</b> or <b>PDF:</b> a copy of the checklist. In <b>Settings</b>, tap <b>PDF</b> to choose Compact or Large print, and Letter or A4. Printing is always in large type.</li><li><b>Save flight record:</b> fill in what you want to keep, then save it as a PDF or text. It is made on your device and is not sent to us.</li></ul><p>', 'Open Save flight record', 'record'],
+      ['How do I put my name and Reg. # on records?', 'In <b>Settings</b>, tap <b>Pilot and record details</b> and enter your name, drone and Reg. #. These are your <b>defaults</b>, printed at the top of saved records and PDFs.<br><br><b>A checklist can have its own.</b> Set a different pilot, drone or Reg. # under <b>Customize</b> on that list, and it uses those instead.<br><br>You can also choose how the file name starts.', 'Open Pilot and record details', 'rec'],
       ['Can I track which battery I used?', 'Yes. In <b>Customize</b>, find <b>Battery installed</b> and tap <b>Pick list</b>. Type your battery names, and turn on <b>Count uses</b> if you want to rotate them evenly. SD cards and filters work the same way.', 'Open Customize at the battery', 'cust', 'batt'],
       ['What are Shot Cards?', 'A checklist and reference card for one kind of shot, like a sunset timelapse. A card can hold steps to tick off, camera settings to glance at, and notes to remember.<br><br>On <b>Checklist</b>, open <b>Shot Cards</b>. Tap <b>New card</b> to write your own, or the three dots, then <b>Look at the sample cards</b>, to add ready-made ones.', 'Open Shot Cards', 'shots'],
       ['How do I find a card in a long list?', 'Tap a filter above the cards. Tap more than one to narrow the list.', 'Open Shot Cards', 'shots'],
-      ['How do I make a Shot Card filter?', 'Filters come from the tags on your cards. On <b>Shot Cards</b>, tap the three dots, then <b>Tag several cards</b>. Pick a tag or type a new one, tick the cards and save.', 'Open Tag several cards', 'tagr']]],
+      ['How do I make a Shot Card filter?', 'Filters come from the tags on your cards. On <b>Shot Cards</b>, tap the three dots, then <b>Tag several cards</b>. Pick a tag or type a new one, tick the cards and save.', 'Open Tag several cards', 'tagr'],
+      ['How do I remove several Shot Cards at once?', 'On <b>Shot Cards</b>, tap the three dots, then <b>Remove several cards</b>. Tap <b>Samples</b> or a tag to narrow the list, tick the cards, then tap <b>Remove</b>. They come off this device only, and <b>Undo</b> shows right after. On your other devices, restore a backup from this one and tap <b>Match the backup</b>.'],
+      ['Does restoring a backup remove my Shot Cards?', 'Only if you say so. If this device has cards that are not in the backup, it lists them and asks. <b>Keep them too</b> leaves them alone. <b>Match the backup</b> removes them, so you end up with just the cards in the backup.', 'Open Back up & restore', 'bak']]],
     ['Your phone and backups', [
-      ['How do I put it on my Home Screen?', 'On an iPhone or iPad, open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android, open it in Chrome, tap the menu, then <b>Add to Home screen</b>. On an iPhone or iPad the icon keeps its own copy of your settings, so back up in Safari and restore in the icon.'],
+      ['How do I put it on my Home Screen or Dock?', '</p><ul><li><b>iPhone or iPad:</b> open it in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li><b>Android:</b> open it in Chrome, tap the menu, then <b>Add to Home screen</b>.</li><li><b>Mac:</b> open it in Safari, then choose <b>File &gt; Add to Dock</b>.</li></ul><p>The Home Screen or Dock app keeps its own copy of your settings, so back up in the browser first, then restore in the app.'],
       ['Does it send notifications?', 'No. The checklist never sends alerts, so there is nothing to turn on. Open it before each flight to see the weather as it is now.'],
       ['Does it work with no signal?', 'The checklist does, once you have opened the app with a signal. Weather, maps and place search need a signal. Open it once at home before a trip.'],
-      ['How do I move to a new phone or tablet?', 'Tap <b>Save file</b> in Back up &amp; restore, send the file to the new phone, and restore it there. If the browser\u2019s data is cleared, a backup is the only way to get your setup back.', 'Open Back up & restore', 'bak'],
+      ['How do I move to a new phone or tablet?', 'On the old phone, open <b>Back up &amp; restore</b> and tap <b>Save file</b> or <b>Copy code</b>. Send the file or code to the new one, such as by AirDrop or email, and restore it there. If you use a Home Screen app on the new one, restore inside the app.', 'Open Back up & restore', 'bak'],
       ['Does the app keep my information?', 'There is no account. Your checks, settings and records stay on your device. To get the weather, the app sends the location you are checking to the weather services. The public website counts visits, without cookies or personal information.', 'Read the privacy details', 'priv'],
+      ['Can I change the text size or how it looks?', 'Yes. In <b>Settings</b>, you can change <b>Appearance</b>, <b>Text size</b> and <b>Units</b>, and turn on <b>Keep screen on</b> so your phone stays awake at the field.', 'Open Settings', 'main'],
       ['Can I use it outside the USA?', 'Yes. Set <b>Where you fly</b> to Outside USA. The US-only items go away and the units change to metric. Check your own country\u2019s drone rules.', 'Open the setting', 'main', 'region']]]];
   const NEWS = [
+    ['Clearer Help', 'Many answers are rewritten, with new ones on flying at night, your name and Reg. # on records, and text size.'],
+    ['Two new sample Shot Cards', 'Night Sky is for stars and the Milky Way with a camera on a tripod. Drone Camera Settings has starting numbers from full sun to fireworks. On Shot Cards, tap the three dots, then Look at the sample cards.'],
+    ['Remove several Shot Cards at once', 'On Shot Cards, tap the three dots, then Remove several cards. Tap Samples to see only the samples. Undo shows right after.'],
+    ['Restore can match your backup', 'If this device has Shot Cards that are not in the backup, restoring now asks whether to keep them or remove them.'],
     ['A Back home section', 'For what you do after you get back: cool and charge the batteries, save your files, clear the SD cards, clean the drone. Charging moved there from Post-flight, so you can finish Post-flight at the site.'],
     ['Move an item to another section', 'Tap Customize, then Move to\u2026 on the item and pick the section. Undo shows for a few seconds.'],
     ['Fold sections while you customize', 'Tap a section heading to fold it, so you can work on one section at a time.'],
@@ -7721,9 +7761,9 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     ['Fixed', 'Golden hour no longer stops at midnight in the far north, and \u201CSun is down\u201D no longer shows there while the sun is up.']];
   const V = {
     // 4.6.2: always open, and first: nothing else in Help matters as much if a phone is lost or a browser is cleared
-    help: () => '<h2>Help</h2><details class="in-c in-bak" data-q="bak" open><summary>' + BAK_IMG + '<span>Back up your setup</span></summary><p>Everything you set up lives only on this device. If it is lost, or the browser is cleared, a backup is the only way to get it back.</p><ul><li><b>Back up whenever you change something</b> you would hate to lose: a checklist, your drones and limits, saved spots or Shot Cards.</li>' +
-      '<li><b>Each browser and each Home Screen icon keeps its own copy.</b> They do not share with each other or with your other devices.</li><li><b>To match your devices,</b> save a file on one, send it to the other and restore it there. Restoring replaces the settings, tabs and lists there, and adds or updates Shot Cards.</li>' +
-      '<li><b>Keep the file somewhere else too,</b> like iCloud Drive, Google Drive or an email to yourself.</li></ul><button type="button" class="in-go" data-to="bak" data-mark="">Open Back up &amp; restore \u203A</button></details>' + Q.map((g, a) => '<h3>' + g[0] + '</h3><div class="in-c">' + g[1].map((q, b) => '<details data-q="' + a + '-' + b + '"><summary>' + q[0] + '</summary><p>' + q[1] + '</p>' + (q[2] ? '<button type="button" class="in-go" data-to="' + q[3] + '" data-mark="' + (q[4] || '') + '">' + q[2].replace('&', '&amp;') + ' \u203A</button>' : '') + '</details>').join('') + '</div>').join('') +
+    help: () => '<h2>Help</h2><details class="in-c in-bak" data-q="bak" open><summary>' + BAK_IMG + '<span>Back up your setup</span></summary><p>Everything you set up is saved only on this device, in the browser or installed app where you set it up. A backup is also how you <b>move your setup to another browser, app or device</b>. If the device is lost, or that browser or app is cleared or removed, a backup is the only way to get it back.</p><ul><li><b>Back up whenever you change something</b> you would hate to lose: a checklist, your drones and limits, saved spots or Shot Cards.</li>' +
+      '<li><b>Each browser and each Home Screen app keeps its own copy.</b> They do not share with each other or with your other devices.</li><li><b>To move or match your setup:</b> tap <b>Save file</b> or <b>Copy code</b>, then restore it on the other browser, app or device. Restoring replaces the settings, tabs and lists there, and adds or updates Shot Cards. If it has Shot Cards that aren\u2019t in the backup, you choose: <b>Keep them too</b>, or <b>Match the backup</b> to remove them.</li>' +
+      '<li><b>Keep a copy somewhere else too,</b> the file or the code, like iCloud Drive, Google Drive or an email to yourself.</li></ul><button type="button" class="in-go" data-to="bak" data-mark="">Open Back up &amp; restore \u203A</button></details>' + Q.map((g, a) => '<h3>' + g[0] + '</h3><div class="in-c">' + g[1].map((q, b) => '<details data-q="' + a + '-' + b + '"><summary>' + q[0] + '</summary>' + ('<p>' + q[1] + '</p>').split('<p></p>').join('') + (q[2] ? '<button type="button" class="in-go" data-to="' + q[3] + '" data-mark="' + (q[4] || '') + '">' + q[2].replace('&', '&amp;') + ' \u203A</button>' : '') + '</details>').join('') + '</div>').join('') +
       '<div class="in-c in-l">' + ext(GUIDE_URL + '/blob/main/HOW-TO.md', 'Full guide on GitHub') + '</div>',
     new: () => '<h2>What\u2019s new in 4.6</h2><div class="in-c">' + NEWS.map(n => '<div class="in-n"><b>' + n[0] + '</b><p>' + n[1] + '</p></div>').join('') + '</div><div class="in-c in-l">' + ext(GUIDE_URL + '#readme', 'Earlier versions on GitHub') + '</div>',
     // 4.6.4: the same parts in the same order as Afterglow's About page
@@ -7839,7 +7879,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
 (function () {
   'use strict';
   var KEY = 'uasShotCards', TKEY = 'uasShotTicks';
-  var cards = [], ticks = {}, st = { id: '', q: '', tags: [], edit: null, note: null, pick: null, tagr: null };
+  var cards = [], ticks = {}, st = { id: '', q: '', tags: [], edit: null, note: null, pick: null, tagr: null, rem: null };
   var host = document.getElementById('shotcards'), tabBtn = document.getElementById('tab-shot');
   if (!host || !tabBtn) return;
   function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -7913,7 +7953,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     var bk = el('button', 'shot-back', '\u2039 All cards'); bk.type = 'button';
     bk.onclick = function () { st.pick = null; st.note = null; render(); window.scrollTo(0, 0); }; wrap.appendChild(bk);
     var hd = el('div', 'shot-hd'); hd.appendChild(el('h2', 'shot-h', 'Sample cards'));
-    hd.appendChild(el('div', 'shot-intro', 'Starting points for any drone. Tap one to read it first, or tick the ones you want and tap Add. They add to the checklist, not replace it.')); wrap.appendChild(hd);
+    hd.appendChild(el('div', 'shot-intro', 'Starting points for any drone, and one for a camera on a tripod. Tap one to read it first, or tick the ones you want and tap Add. They add to the checklist, not replace it.')); wrap.appendChild(hd);
     noteBar(wrap);
     if (p.err) wrap.appendChild(el('div', 'shot-ed-msg', p.err));
     if (!p.list) { wrap.appendChild(el('div', 'shot-pick-note', 'Loading\u2026')); return; }
@@ -8111,6 +8151,45 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     }
     paint();
   }
+  // 4.6.5: remove several cards at once, with a Samples filter and Undo
+  function isSample(c) { return /-generic$/.test(c.id) || c.id === 'timelapse-exposure-reference' || c.id === 'drone-camera-settings-reference'; }
+  function openRemover() { st.note = null; st.id = ''; st.edit = null; st.rem = { f: '', sel: {} }; render(); window.scrollTo(0, 0); }
+  function remover(wrap) {
+    var R = st.rem, bk = el('button', 'shot-back', '\u2039 All cards'); bk.type = 'button'; wrap.appendChild(bk);
+    bk.onclick = function () { st.rem = null; render(); window.scrollTo(0, 0); };
+    var hd = el('div', 'shot-hd'); hd.appendChild(el('h2', 'shot-h', 'Remove several cards')); hd.appendChild(el('div', 'shot-intro', 'Tick the cards you want to remove from this device. Your card files and backups are not touched.')); wrap.appendChild(hd);
+    var tb = el('div', 'shot-tags'), box = el('div', 'tg-box'), bar = el('div', 'shot-pick-bar fix ed-bar'); wrap.appendChild(tb); wrap.appendChild(box); wrap.appendChild(bar);
+    var L = [], cnt, sa, fs = [['', 'All']].concat(cards.some(isSample) ? [['*', 'Samples']] : [], allTags().map(function (t) { return [t, t]; }));
+    fs.forEach(function (x) { var b = el('button', 'shot-tag', x[1]); b.type = 'button'; x.b = b; b.onclick = function () { R.f = x[0]; paint(); }; tb.appendChild(b); });
+    function paint() {
+      fs.forEach(function (x) { var on = x[0] === R.f; x.b.classList.toggle('on', on); x.b.setAttribute('aria-pressed', String(on)); });
+      L = cards.filter(function (c) { return !R.f || (R.f === '*' ? isSample(c) : hasTag(c, R.f)); }).sort(function (a, b) { return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1; });
+      box.textContent = ''; var h = el('div', 'rm-h'); cnt = el('span'); sa = el('button'); sa.type = 'button'; h.appendChild(cnt); h.appendChild(sa); box.appendChild(h);
+      var g = el('div', 'shot-card shot-group'), cbs = []; box.appendChild(g);
+      L.forEach(function (c) {
+        var t = split(c.title), l = el('label', 'tg-row'), cb = el('input'), d = el('span'); cb.type = 'checkbox'; cb.checked = !!R.sel[c.id]; cbs.push(cb);
+        d.appendChild(el('b', null, t.main)); var sub = [isSample(c) ? 'Sample' : '', t.sub && !hasTag(c, t.sub) ? t.sub : '', c.tags.join(', ')].filter(Boolean).join(' \u00B7 '); if (sub) d.appendChild(el('small', null, sub));
+        cb.onchange = function () { if (cb.checked) R.sel[c.id] = 1; else delete R.sel[c.id]; foot(); }; l.appendChild(cb); l.appendChild(d); g.appendChild(l);
+      });
+      sa.onclick = function () { var all = L.every(function (c) { return R.sel[c.id]; }); L.forEach(function (c, i) { if (all) delete R.sel[c.id]; else R.sel[c.id] = 1; cbs[i].checked = !all; }); foot(); };
+      foot();
+    }
+    function many(n) { return n + (n === 1 ? ' card' : ' cards'); }
+    function foot() {
+      var n = Object.keys(R.sel).length, r = el('div', 'shot-row'), cn = el('button', 'shot-btn', 'Cancel'), go = el('button', 'shot-btn pri rm-go', n ? 'Remove ' + many(n) : 'Remove'); cn.type = go.type = 'button'; cn.onclick = bk.onclick; go.disabled = !n;
+      cnt.textContent = many(L.length); sa.textContent = L.every(function (c) { return R.sel[c.id]; }) ? 'Clear all' : 'Select all'; bar.textContent = '';
+      go.onclick = function () {
+        if (!confirm('Remove ' + many(n) + ' from this device? Your card files are not touched.')) return;
+        var was = cards, wt = JSON.stringify(ticks); cards = was.filter(function (c) { return !R.sel[c.id]; }); Object.keys(R.sel).forEach(function (k) { delete ticks[k]; });
+        if (!persist()) { cards = was; ticks = JSON.parse(wt); persist(); bar.insertBefore(el('div', 'shot-ed-msg', 'This browser would not save. Storage may be full or blocked.'), bar.firstChild); return; }
+        sync(); st.rem = null; st.q = ''; st.tags = [];
+        st.note = { text: 'Removed ' + many(n) + '.', undo: function () { var old = JSON.parse(wt); was.forEach(function (c) { if (R.sel[c.id] && !cards.some(function (x) { return x.id === c.id; })) { cards.push(c); if (old[c.id]) ticks[c.id] = old[c.id]; } }); var ok = persist(); sync(); st.note = ok ? { text: many(n) + ' put back.' } : { text: 'This browser would not save. Storage may be full or blocked.', bad: true }; render(); } };
+        render(); window.scrollTo(0, 0);
+      };
+      r.appendChild(cn); r.appendChild(go); bar.appendChild(r); barLift();
+    }
+    paint();
+  }
   function saveDraft(d, msg) {
     var raw = { id: d.id, title: d.title, intro: d.intro,
       tags: (function () { var ex = []; cards.forEach(function (x) { if (x.id !== d.id) ex = ex.concat(x.tags); }); return splitTags(d.tags).map(function (t) { return sameTag(t, ex); }).filter(function (t, i, a) { return a.indexOf(t) === i; }); })(), settings: d.settings, ref: !!d.ref,
@@ -8137,6 +8216,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
     if (st.edit) { editor(wrap); return; }
     if (st.pick) { picker(wrap); return; }
     if (st.tagr) { tagger(wrap); return; }
+    if (st.rem) { remover(wrap); return; }
     var c = st.id && cards.filter(function (x) { return x.id === st.id; })[0];
     if (c) detail(wrap, c); else list(wrap);
   }
@@ -8153,6 +8233,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   function noteBar(wrap) {
     if (!st.note) return;
     var nt = el('div', 'shot-note' + (st.note.bad ? ' bad' : '')); nt.setAttribute('role', 'status'); nt.appendChild(el('span', null, st.note.text));
+    if (st.note.undo) { var un = el('button', 'un', 'Undo'); un.type = 'button'; un.onclick = st.note.undo; nt.appendChild(un); }
     var nx = el('button', null, '\u2715'); nx.type = 'button'; nx.setAttribute('aria-label', 'Dismiss'); nx.onclick = function () { st.note = null; render(); }; nt.appendChild(nx); wrap.appendChild(nt);
   }
   // In the list, a setting drops its name when the value says it all: f/2.8, 1/100, every 3s. Anything less obvious keeps it.
@@ -8172,7 +8253,7 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   function openCard(id) { jset(RKEY, [id].concat(recent().filter(function (x) { return x !== id; })).slice(0, 8)); st.y = window.scrollY; st.id = id; render(); window.scrollTo(0, 0); }
   function list(wrap) {
     var tr = el('div', 'shot-head'), nb = el('button', 'shot-btn pri', 'New card'); nb.type = 'button'; nb.onclick = newCard;
-    var mn = dots('More for shot cards', [['Look at the sample cards', openPicker], cards.length > 1 ? ['Tag several cards', openTagger] : null, ['Import cards\u2026', function () { fin.click(); }], cards.length ? ['Export cards', doExport] : null, ['Full back up & restore', goBackup]]);
+    var mn = dots('More for shot cards', [['Look at the sample cards', openPicker], cards.length > 1 ? ['Tag several cards', openTagger] : null, cards.length > 1 ? ['Remove several cards', openRemover] : null, ['Import cards\u2026', function () { fin.click(); }], cards.length ? ['Export cards', doExport] : null, ['Full back up & restore', goBackup]]);
     tr.appendChild(el('b', null, 'Shot Cards')); if (cards.length) { var cn = el('span', null, String(cards.length)); cn.setAttribute('aria-label', cards.length + ' cards on this device'); tr.appendChild(cn); }
     tr.appendChild(nb); tr.appendChild(mn.b); wrap.appendChild(tr); wrap.appendChild(mn.m); noteBar(wrap);
     if (!cards.length) {
@@ -8319,10 +8400,17 @@ document.querySelectorAll('.panel .pc-btns').forEach(col => {
   // 4.6.2: opened from Help. A card being edited is left as it is.
   window.shotShow = function (tag) { if (st.edit) { document.body.classList.add('shots-on'); return; } window.shotOpen(); if (tag && !st.tagr && cards.length > 1) openTagger(); };
   window.shotTagEnd = function () { if (st.tagr && !st.tagr.tag && !Object.keys(st.tagr.sel).some(function (k) { return st.tagr.sel[k]; })) { st.tagr = null; if (!st.edit) render(); } };
-  // Used by Restore: add or update cards by id, never remove any
-  window.shotMerge = function (arr) {
+  // Used by Restore: titles of the cards here that are not in the backup (none if the backup has no usable card)
+  function idsOf(arr) { var o = {}, n = 0; (Array.isArray(arr) ? arr : []).forEach(function (raw) { var c = clean(raw); if (c && !o[c.id]) { o[c.id] = 1; n++; } }); return n ? o : null; }
+  window.shotExtra = function (arr) {
+    var o = idsOf(arr), fresh = jget(KEY, []); if (!o || !Array.isArray(fresh)) return [];
+    return fresh.filter(function (c) { return c && c.id && !o[c.id]; }).map(function (c) { return String(c.title); }).sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+  };
+  // Used by Restore: add or update cards by id. Only with match are the cards that are not in the backup removed
+  window.shotMerge = function (arr, match) {
     if (!Array.isArray(arr)) return 0; var n = 0;
     var fresh = jget(KEY, []); if (Array.isArray(fresh)) cards = fresh;   // another tab may have changed the cards
+    var o = match && idsOf(arr); if (o) { cards = cards.filter(function (c) { if (o[c.id]) return true; delete ticks[c.id]; return false; }); }
     arr.forEach(function (raw) {
       var c = clean(raw); if (!c) return;
       var i = cards.findIndex(function (x) { return x.id === c.id; });

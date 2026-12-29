@@ -1,0 +1,259 @@
+{
+ "format": "shotcard",
+ "v": 1,
+ "id": "drone-camera-settings-reference",
+ "ref": true,
+ "title": "Drone Camera Settings (any drone)",
+ "intro": "Starting points by subject and light, not exact answers. Tap a section to open it. Take a test shot, then adjust.",
+ "tags": [
+  "Reference",
+  "Stills",
+  "Video"
+ ],
+ "settings": [
+  [
+   "Format",
+   "RAW if offered"
+  ],
+  [
+   "ISO",
+   "Lowest first"
+  ],
+  [
+   "WB",
+   "Fixed, not Auto"
+  ],
+  [
+   "Check",
+   "Histogram"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "Daylight",
+   "items": [
+    {
+     "t": "note",
+     "v": "Landscape, full sun. Sun high, clear sky."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/5.6",
+      "1/800",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Landscape, cloudy. Flat, even light."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/4",
+      "1/500",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Real estate. Sunny, 5-shot bracket."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/5.6",
+      "1/500",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Bracketing (AEB) helps when the sky is much brighter than the ground. Blend the frames later."
+    }
+   ]
+  },
+  {
+   "h": "Low sun and dusk",
+   "items": [
+    {
+     "t": "note",
+     "v": "Golden hour. Sun just above the horizon."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/4",
+      "1/250",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Sunset glow. Sun just down, sky lit."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/4",
+      "1/60",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Blue hour. City lights coming on."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/2.8",
+      "1/15",
+      "ISO 200"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "The light drops fast after sunset. Check the histogram every few minutes and slow the shutter as it gets darker."
+    }
+   ]
+  },
+  {
+   "h": "Night",
+   "items": [
+    {
+     "t": "note",
+     "v": "City lights. Steady hover, no wind."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/2.8",
+      "1/2 s",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Light trails. Traffic, steady hover."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/5.6",
+      "5 s",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Fireworks. From well back."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/5.6",
+      "2 s",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Full Moon. Longest zoom."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/2.8",
+      "1/1000",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "For anything slower than about 1/15, hover, let the drone settle, and take several. Wind is what ruins them."
+    },
+    {
+     "t": "note",
+     "v": "The Moon is in full sunlight, so it needs a fast shutter. A half Moon needs about 1/250."
+    }
+   ]
+  },
+  {
+   "h": "Video at 24 fps",
+   "items": [
+    {
+     "t": "note",
+     "v": "Full sun. Add ND16 or ND32."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/5.6",
+      "1/50",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Golden hour. Add ND4 or ND8."
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/4",
+      "1/50",
+      "ISO 100"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Shutter is about double the frame rate: 1/50 at 24 fps, 1/60 at 30 fps, 1/120 at 60 fps. Fix brightness with ND, not the shutter."
+    }
+   ]
+  },
+  {
+   "h": "If your aperture is fixed",
+   "items": [
+    {
+     "t": "note",
+     "v": "Many smaller drones are fixed at about f/1.8, which lets in more light. Keep the ISO and make the photo shutter faster than the number shown:"
+    },
+    {
+     "t": "chips",
+     "v": [
+      "f/5.6: 10×",
+      "f/4: 5×",
+      "f/2.8: 2.5×"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Example: 1/250 at f/4 becomes about 1/1250 at f/1.8. For light trails, fireworks and video, keep the shutter and use a stronger ND instead."
+    }
+   ]
+  },
+  {
+   "h": "Too bright or too dark?",
+   "items": [
+    {
+     "t": "note",
+     "v": "Take a test shot and look at the histogram, not only the screen."
+    },
+    {
+     "t": "note",
+     "v": "Too bright: a faster shutter, or a stronger ND for video and long exposures."
+    },
+    {
+     "t": "note",
+     "v": "Too dark: a slower shutter first, then a wider aperture (smaller f number). Raise ISO last, because it adds noise."
+    },
+    {
+     "t": "note",
+     "v": "Halving or doubling the shutter time or the ISO changes the brightness by one stop."
+    }
+   ]
+  }
+ ]
+}
